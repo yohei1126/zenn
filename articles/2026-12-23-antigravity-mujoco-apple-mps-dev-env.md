@@ -2,7 +2,7 @@
 title: "Antigravity × MuJoCo × Apple Silicon でロボット制御の開発環境を整える：モデル照合とインシデント駆動 preflight"
 emoji: "🤖"
 type: "tech"
-topics: ["so-arm101", "mujoco", "antigravity", "robotics"]
+topics: ["so101", "mujoco", "antigravity", "robotics"]
 published: false
 ---
 

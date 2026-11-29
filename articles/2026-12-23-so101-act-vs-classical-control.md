@@ -2,7 +2,7 @@
 title: "同一ロボット・同一条件で比較する模倣学習（ACT）と古典制御：SO-101 スポンジ搬送タスクの設計と検証"
 emoji: "🦾"
 type: "tech"
-topics: ["so-arm101", "mujoco", "lerobot", "robotics"]
+topics: ["so101", "mujoco", "lerobot", "robotics"]
 published: false
 ---
 
