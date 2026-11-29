@@ -77,3 +77,8 @@ published: false
 ## 学習ベースと古典制御の使い分けと今後の展望
 
 <!-- TODO(Step 4): 実験結果に基づく使い分けの指針（幾何構造が既知な工程は古典制御、接触や変形が複雑な局所操作は学習など）を整理し、次の一手としてまとめる。 -->
+
+## 参考
+
+- [yohei1126/so101-classical-control（古典制御・シミュレーション実装）](https://github.com/yohei1126/so101-classical-control)
+- [yohei1126/lerobot-so101-pick-and-place（模倣学習 ACT 実装）](https://github.com/yohei1126/lerobot-so101-pick-and-place)

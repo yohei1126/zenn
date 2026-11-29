@@ -191,6 +191,8 @@ mujoco.cgl.cgl.CGLError: invalid pixel format
 
 ## 参考
 
+- [yohei1126/so101-classical-control（古典制御・シミュレーション実装）](https://github.com/yohei1126/so101-classical-control)
+- [yohei1126/lerobot-so101-pick-and-place（模倣学習 ACT 実装）](https://github.com/yohei1126/lerobot-so101-pick-and-place)
 - [google-deepmind/robotics-antigravity-plugin](https://github.com/google-deepmind/robotics-antigravity-plugin)
 - [Antigravity Plugins ドキュメント](https://antigravity.google/docs/plugins/)
 - [mujoco_menagerie - robotstudio_so101](https://github.com/google-deepmind/mujoco_menagerie/tree/main/robotstudio_so101)
