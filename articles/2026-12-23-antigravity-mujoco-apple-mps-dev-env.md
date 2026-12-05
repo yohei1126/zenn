@@ -1,5 +1,5 @@
 ---
-title: "Antigravity × MuJoCo × Apple Silicon でロボット制御の開発環境を整える：モデル照合・preflight・エージェント運用"
+title: "Antigravity × MuJoCo × Apple Silicon で ACT 比較を見据えた事前検証基盤を整える：モデル照合・preflight・エージェント運用"
 emoji: "🤖"
 type: "tech"
 topics: ["so101", "mujoco", "antigravity", "robotics", "gemini"]
@@ -8,11 +8,13 @@ published: false
 
 シミュレーション上で動いたロボット制御コードが実機で崩れるとき、原因は制御則そのものではなく、手先基準点の定義ずれ、古いキャリブレーション結果の流用、参照元を誤ったレイアウト設定にあるケースが少なくありません。以前、低コストな卓上ロボットアーム（SO-101、5 軸＋グリッパ 1 軸）と模倣学習（ACT）で「スポンジを掴んで紙の上に置く」タスクに取り組みました（詳細は[前回の記事](https://zenn.dev/yohei/articles/2026-11-03-so101-sponge-paper-real-robot-walls)）。現在は同じ実機・同じタスクで模倣学習（ACT）と古典制御を比較するため、開発環境に MacBook Pro M4（学習には PyTorch の MPS を使用）を据え、まず MuJoCo 上で検証基盤を整えています。
 
+LeRobot の ACT でピック＆プレースを扱う場合でも、ACT を評価する前に、モデル照合・座標・カメラのずれを MuJoCo 側でつぶしておくための事前検証基盤が欠かせません。手先基準点や可動範囲、机上レイアウト、カメラ配置がずれたままでは、制御手法や学習方策の差を切り分けて評価できないためです。本稿では、公開リポジトリ [yohei1126/so101-manipulation](https://github.com/yohei1126/so101-manipulation) で進めた Antigravity（`agy`）と MuJoCo による事前検証の具体策をまとめます。
+
 :::message
 **取り組み全体の見取り図と現在地**
 - **達成したいこと**: 同一デバイス・同一条件で模倣学習（ACT）と古典制御を動かし、成功率・完了時間・外乱耐性・開発コストの違いを明らかにする。
 - **できていることと成果**: 公開リポジトリ [yohei1126/so101-manipulation](https://github.com/yohei1126/so101-manipulation) 上で、Antigravity（`agy`）と Robotics プラグインを用いた MuJoCo モデルの独立照合（手先基準点の 19.9 mm 差を事前に特定）、デモ実行で見つかった描画・可動域不具合の修正、macOS サンドボックスでのオフスクリーン描画切り分け、インシデント駆動の preflight 検査（条件定義の保留項目 0 件）、実機レイアウト合わせ込みの整合性テストまでを構築し、本構成時点（`71e31b1`）の Linux CI で全 402 件のテストが通過している。
-- **未計測・今後の予定**: 実機でのプラグイン各スキル動作、実機の手先基準点（`gripperframe`）の物理位置、上カメラの高さ・傾き・視野角、MuJoCo および PyTorch MPS の高速化効果・比較ベンチマーク、実機での古典制御・ACT 比較評価はいずれも未計測であり、2026 年 12 月末までは MuJoCo 上の検証を進め、実機計測は 1 月以降に実施する予定である。
+- **未計測・現在地**: 実機でのプラグイン各スキル動作、実機の手先基準点（`gripperframe`）の物理位置、上カメラの高さ・傾き・視野角、MuJoCo および PyTorch MPS の高速化効果・比較ベンチマーク、実機での古典制御・ACT 比較評価はいずれも未計測であり、本構成時点（`71e31b1`）では実機での実行はまだしていない。
 :::
 
 ## 古典制御の検証前に環境と照合の土台を分離する理由
@@ -25,7 +27,7 @@ published: false
 
 ## Antigravity を使った MuJoCo 検証の進め方と見つかった不具合
 
-公開リポジトリ `yohei1126/so101-manipulation` では、ドキュメント整備とシミュレーション検証に Antigravity（`agy`）を使い、通常のコーディング作業には OpenCode を使う形で役割を分けています（`AGENTS.md` に明記）。`AGENTS.md` には CI と完全一致するコマンド（`uv sync --locked`、`uv run --frozen ruff check .`、`uv run --frozen pytest`）、結果や数値を創作しない規則、`RobotBackend` 境界の維持、同梱アセットの由来記録を固定しました。
+公開リポジトリ `yohei1126/so101-manipulation` では、ドキュメント整備とシミュレーション検証に Antigravity（`agy`）を使い、通常のコーディング作業には OpenCode を使う形で役割を分けています（`AGENTS.md` に明記）。`AGENTS.md` には CI と完全一致するコマンド（`uv sync --locked`、`uv run --frozen ruff check .`、`uv run --frozen pytest`）、結果や数値を創作しない規則、`RobotBackend` 境界の維持、同梱アセットの由来記録を固定しました。調査・照合・テスト設計を `agy` 側に寄せ、実装を担う OpenCode 側と作業レーンを分けたことで、実装時の仮定をそのまま追認せずに固定コマンドと境界条件に沿って挙動を検証できました。
 
 実際の MuJoCo 検証でも、この分離された環境上で `agy` に未改変のデモコマンドを実行させたことで 2 件の不具合が見つかりました（merge commit [`7241b792`](https://github.com/yohei1126/so101-manipulation/commit/7241b792afc65937872d1f762b4c982fd0e3a681)、2026-11-20）。対象は `python -m so101_classical_control.sim.l03_demo --scenario all --render`（`src/so101_classical_control/sim/l03_demo.py`）です。
 
@@ -89,102 +91,13 @@ mujoco.cgl.cgl.CGLError: invalid pixel format
 
 ## インシデント駆動の preflight 設計と CLI 検証
 
-開発中に起きた前提崩れを口頭の注意点にとどめず、**リポジトリ内に実録のあるインシデントだけを自動検査へ落とす**方針で preflight（`so101-preflight`）を設計しました。
+開発中に起きた前提崩れを口頭の注意点にとどめず、**リポジトリ内に実録のあるインシデントだけを自動検査へ落とす**方針で preflight（`so101-preflight`）を設計しました。検査は次の 3 レイヤで構成しています。
 
-```html-embed
-<style>
-.pf-wrap {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 13px;
-  line-height: 1.5;
-  color: #1e293b;
-  background: #f8fafc;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  padding: 16px;
-}
-[data-theme="dark"] .pf-wrap {
-  color: #e2e8f0;
-  background: #0f172a;
-  border-color: #334155;
-}
-.pf-title {
-  font-weight: 700;
-  font-size: 14px;
-  margin: 0 0 12px 0;
-}
-.pf-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-}
-@media (max-width: 640px) {
-  .pf-grid {
-    grid-template-columns: 1fr;
-  }
-}
-.pf-card {
-  background: #ffffff;
-  border: 1px solid #cbd5e1;
-  border-radius: 6px;
-  padding: 10px 12px;
-}
-[data-theme="dark"] .pf-card {
-  background: #1e293b;
-  border-color: #475569;
-}
-.pf-badge {
-  display: inline-block;
-  font-size: 12px;
-  font-weight: 600;
-  padding: 2px 8px;
-  border-radius: 4px;
-  margin-bottom: 6px;
-  background: #dbeafe;
-  color: #1e40af;
-}
-[data-theme="dark"] .pf-badge {
-  background: #1e3a8a;
-  color: #bfdbfe;
-}
-.pf-card ul {
-  margin: 4px 0 0 0;
-  padding-left: 16px;
-}
-.pf-card li {
-  margin-bottom: 3px;
-}
-</style>
-<div class="pf-wrap">
-  <div class="pf-title">preflight（so101-preflight）の 3 つの検証レイヤ</div>
-  <div class="pf-grid">
-    <div class="pf-card">
-      <div class="pf-badge">1. 条件・モデル検証</div>
-      <ul>
-        <li>条件定義の出典と保留ゼロ検証（validate-conditions --strict）</li>
-        <li>MJCF 単体読み込み可否（mjcf.loads）</li>
-        <li>未判定実行を合格にしない厳格終了</li>
-      </ul>
-    </div>
-    <div class="pf-card">
-      <div class="pf-badge">2. 単一実行・動力学検証</div>
-      <ul>
-        <li>関節角の可動域厳密判定（許容誤差 0）</li>
-        <li>指令値の 1e-3 rad ソフトリミット余裕</li>
-        <li>キャリブレーション陳腐化・動画フレーム一致・逆動力学トルク検査</li>
-      </ul>
-    </div>
-    <div class="pf-card">
-      <div class="pf-badge">3. 比較可能性ゲート</div>
-      <ul>
-        <li>タスク・条件ファイル SHA-256 の一致</li>
-        <li>実行環境（sim / real 等）の一致</li>
-        <li>MJCF・キャリブレーションのハッシュ一致</li>
-      </ul>
-    </div>
-  </div>
-</div>
-```
+| 検証レイヤ | 主な検証内容 |
+| --- | --- |
+| 1. 条件・モデル検証 | 条件定義の出典と保留ゼロ検証（`validate-conditions --strict`）、MJCF 単体読み込み可否（`mjcf.loads`）、未判定実行を合格にしない厳格終了 |
+| 2. 単一実行・動力学検証 | 関節角の可動域厳密判定（許容誤差 0）、指令値の `1e-3 rad` ソフトリミット余裕、キャリブレーション陳腐化・動画フレーム一致・逆動力学トルク検査 |
+| 3. 比較可能性ゲート | タスク・条件ファイル SHA-256 の一致、実行環境（`sim` / `real` 等）の一致、MJCF・キャリブレーションのハッシュ一致 |
 
 | 検査 ID | 検知する異常 | きっかけとなった実録インシデント |
 | --- | --- | --- |
@@ -225,7 +138,7 @@ MuJoCo シーンの机上配置を実機の上カメラ画像（`640×480`、Log
 
 ## 次のステップ：実機での基準点計測と比較評価へ
 
-本稿は公開リポジトリの `71e31b1` 時点までを対象にしており、この時点（および 2026 年 12 月末までの計画）では実機での実行・評価はまだ行っていません。次に実施する予定なのは、2027 年 1 月以降の実機 SO-101 立ち上げと、未計測項目の確定です。具体的には、`mujoco_menagerie` 版と本家 `SO-ARM100` 版で 19.9 mm 異なっていた手先基準点（`gripperframe`）の物理位置、上カメラの高さ・傾き・視野角を実機で実測し、Robotics プラグインの各スキルやオフライン実装済みの LLM スキルループ、PyTorch MPS 等の計算速度差についても必要な条件を揃えたうえで検証を進めます。そのうえで、`RobotBackend` の境界と `so101-preflight` の比較ゲートを使い、同一条件のもとで模倣学習（ACT）と古典制御の実機比較評価へ進みます。
+本稿は公開リポジトリの `71e31b1` 時点までを対象にしており、この時点では実機での実行はまだしていません。次の段階では、未計測項目の確定を進めていきます。具体的には、`mujoco_menagerie` 版と本家 `SO-ARM100` 版で 19.9 mm 異なっていた手先基準点（`gripperframe`）の物理位置、上カメラの高さ・傾き・視野角を実機で実測し、Robotics プラグインの各スキルやオフライン実装済みの LLM スキルループ、PyTorch MPS 等の計算速度差についても必要な条件を揃えたうえで検証を進めます。そのうえで、`RobotBackend` の境界と `so101-preflight` の比較ゲートを使い、同一条件のもとで模倣学習（ACT）と古典制御の実機比較評価へ進みます。
 
 ## 参考
 
@@ -233,5 +146,5 @@ MuJoCo シーンの机上配置を実機の上カメラ画像（`640×480`、Log
 - [yohei1126/lerobot-so101-pick-and-place（模倣学習 ACT 実装）](https://github.com/yohei1126/lerobot-so101-pick-and-place)
 - [google-deepmind/robotics-antigravity-plugin](https://github.com/google-deepmind/robotics-antigravity-plugin)
 - [Gemini 4 Hydrogen for Robotics（Google Developers Blog）](https://developers.googleblog.com/gemini-hydrogen-for-robotics/)
-- [mujoco_menagerie - robotstudio_so101](https://github.com/google-deepmind/mujoco_menagerie/tree/main/robotstudio_so101)
-- [TheRobotStudio/SO-ARM100](https://github.com/TheRobotStudio/SO-ARM100)
+- [mujoco_menagerie - robotstudio_so101（commit 370c4396）](https://github.com/google-deepmind/mujoco_menagerie/tree/370c43965323c0944b433b202aac5058b5f907a9/robotstudio_so101)
+- [TheRobotStudio/SO-ARM100（commit a758567c）](https://github.com/TheRobotStudio/SO-ARM100/tree/a758567c)
