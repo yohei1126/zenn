@@ -1,5 +1,5 @@
 ---
-title: "Antigravity × MuJoCo × Apple Silicon で ACT 比較を見据えた事前検証基盤を整える：モデル照合・preflight・エージェント運用"
+title: "Antigravity × MuJoCo で ACT 比較に備える事前検証基盤：モデル照合・preflight・エージェント運用"
 emoji: "🤖"
 type: "tech"
 topics: ["so101", "mujoco", "antigravity", "robotics", "gemini"]
