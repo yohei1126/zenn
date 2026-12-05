@@ -3,7 +3,7 @@ title: "Antigravity × MuJoCo で ACT 比較に備える事前検証基盤：モ
 emoji: "🤖"
 type: "tech"
 topics: ["so101", "mujoco", "antigravity", "robotics", "gemini"]
-published: false
+published: true
 ---
 
 シミュレーション上で動いたロボット制御コードが実機で崩れるとき、原因は制御則そのものではなく、手先基準点の定義ずれ、古いキャリブレーション結果の流用、参照元を誤ったレイアウト設定にあるケースが少なくありません。以前、低コストな卓上ロボットアーム（SO-101、5 軸＋グリッパ 1 軸）と模倣学習（ACT）で「スポンジを掴んで紙の上に置く」タスクに取り組みました（詳細は[前回の記事](https://zenn.dev/yohei/articles/2026-11-03-so101-sponge-paper-real-robot-walls)）。現在は同じタスク・同一条件で模倣学習（ACT）と古典制御を比較するため、開発環境に MacBook Pro M4（学習には PyTorch の MPS を使用）を据え、まず MuJoCo 上で検証基盤を整えています。
