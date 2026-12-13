@@ -12,7 +12,7 @@ LLM に照会を組み立てさせると、データに存在しない関係名�
 
 まずは 3 つのデモを通して操作した動画をご覧ください。
 
-@[youtube](XJIYdl7AY3I)
+@[youtube](crKrPXSYfd8)
 
 ## デモが前提にしている設計と、2 つのツールの位置づけ
 
@@ -28,7 +28,7 @@ Ontographia と Priora は、EdgeSentry が独自に開発している独立し�
 グラフ照会の実行には、Neo4j が開発しているオープンソースの組み込みグラフデータベース Relate を使っています。Relate は WebAssembly 版も提供しているため、サーバーを置かずにブラウザのタブ内と CLI の両方で同じ Cypher を実行できます。詳細は [Relate の公式サイト](https://relatedb.ai/)と [GitHub リポジトリ](https://github.com/relatedb/relate)を参照してください。
 
 :::message
-3 つのデモはすべて、静的ブラウザアプリ（`@edgesentry/ontographia-wasm` と遅延ロードの `@relate/relate-wasm`）とローカル CLI で再現できます。ただし Demo 3 のブラウザ版は現時点で Stage 1（コミット済みフィクスチャを使う構成）であり、ライブの公開バケットへの接続は Stage 2 として残っています。
+3 つのデモはすべて、静的ブラウザアプリ（`@edgesentry/ontographia-wasm` と遅延ロードの `@relate/relate-wasm`）とローカル CLI で再現できます。Demo 3 のブラウザ版では、コミット済みフィクスチャを使うモードに加えて、公開中のスナップショットを `https://snapshots.edgesentry.io` から直接取得して検証するモードを選べます。
 :::
 
 ## Demo 1：LLM が作り出した語彙で照会が走ってしまう問題
@@ -85,36 +85,36 @@ CLI（`npm run ods:bom-check:two-org -- --comparison org-a-vs-org-b`）とブラ
 
 公開データセットのメタデータを集めたスナップショットを外部から取得して使う場合、ファイルが途中で書き換わっていないか、再利用してよいライセンスか、出典同士で食い違う主張がないかを、取り込む側で確かめる必要があります。照会結果だけを受け取ると、こうした判断材料が手元に残りません。
 
-Demo 3 では、Priora を使って、ロボティクス資産（SO-101 の公開データセットのメタデータ）のスナップショットを探し、受け入れ検査を通してから出典付きで照会します。カタログに一致するスナップショットがない場合は、近い候補を推測で返さず、終了コード 2 で止まります。
+Demo 3 では、Priora が公開しているロボティクス資産（SO-101 の公開データセットのメタデータ）のスナップショットをブラウザから HTTPS で直接取得し、受け入れ検査を通してから出典付きで照会します。カタログに一致するスナップショットがない場合は、近い候補を推測で返さず、終了コード 2 で止まります。
 
 ```text
 [1. カタログ検索] "SO-101" ──▶ so101-public (一致なしは推測せず exit 2 で停止)
        │
-[2. 受け入れ検査] manifest.json & *.parquet の SHA-256 を全件検証
+[2. 受け入れ検査] ポインタ・manifest.json・全 *.parquet の SHA-256 を Web Crypto で検証
        │            └── 1 バイトでも改ざんがあればクエリ結果を遮断（Simulate tamper で再現可）
        ▼
 [3. 出典付き返却] priora query 結果（Dataset ID / SPDX License / Asserting Source / Unresolved Conflicts）
 ```
 
-返却される結果行には、データセット ID に加えて SPDX ライセンス（`MIT`、`Apache-2.0`）、その関係を主張した出典 URL（`asserting_source`）、解決されていない競合（例：`conflict:so101-table-clean-mujoco-fps`）が含まれます。**未解決の競合を隠さずに結果へ含める**ことで、下流の利用者やエージェントは、そのまま使ってよいデータか、人が確認すべき競合があるかを判断できます。
+返却される結果行には、データセット ID に加えて SPDX 形式に正規化したライセンス（`Apache-2.0`、ライセンス表記がない場合は `NOASSERTION`）、その関係を主張した出典 URL（`asserting_source`）、解決されていない競合の ID（`unresolved_conflict_ids`、なければ `none`）が含まれます。**未解決の競合を隠さずに結果へ含める**ことで、下流の利用者やエージェントは、そのまま使ってよいデータか、人が確認すべき競合があるかを判断できます。
 
-![Demo 3 Web Crypto 検証通過と出典・競合・SPDX 表示](/images/2026-12-14-demo3-verified-results.png)
+![Demo 3 ライブ公開スナップショットの取得・Web Crypto 検証通過とブラウザ内 Parquet 照会結果](/images/2026-12-14-demo3-verified-results.png)
 
-ブラウザ版で「Simulate tamper」を有効にすると、`nodes.parquet` を 1 バイト書き換えた状態を再現できます。この場合は SHA-256 が一致しないため、照会結果は表示されません。
+ブラウザ版で「Simulate tamper」を有効にすると、取得した `nodes.parquet` をメモリ上で 1 バイト書き換えた状態を再現できます。この場合は SHA-256 が一致しないため、照会は実行されず、結果も表示されません。
 
-![Demo 3 改ざんシミュレーションによる結果遮断](/images/2026-12-14-demo3-tamper-reject.png)
+## Demo 3 のブラウザ版がライブの公開スナップショットを検証して照会する流れ
 
-## Demo 3 のブラウザ版で実行している処理と、まだ実行していない処理
+Demo 3 のブラウザ版には、コミット済みフィクスチャを使う「Offline Fixture (CI)」と、公開中のスナップショットを取得する「Live Public Snapshot (snapshots.edgesentry.io)」の 2 つのモードがあります。初期表示は Offline Fixture です。
 
-Demo 3 のブラウザ版は、現時点では Stage 1（コミット済みフィクスチャを使う構成）です。ブラウザで毎回実行している処理と、事前に生成した成果物を表示している処理を分けて説明します。
+Live Public Snapshot に切り替えると、ブラウザはまず `https://snapshots.edgesentry.io/v1/latest/manifest.json` にあるポインタを HTTPS で取得し、ポインタが指すスナップショットの `manifest.json` と Parquet ファイル（`nodes.parquet`、`edges.parquet`、`conflicts.parquet`、`search-index.parquet`、`skipped.parquet`）を取得します。取得したファイルは、照会の前に Web Crypto API（`crypto.subtle.digest`）で SHA-256 を計算し、記録されたダイジェストと照合します。ポインタに記録されたダイジェストと `manifest.json` が食い違う場合や、ファイルが 1 つでも一致しない場合は、照会を実行せずに結果を遮断します。
 
-ブラウザで毎回実行しているのは、カタログ検索とチェックサム検証です。コミット済みのカタログ（`catalog.json`）を検索し、スナップショット内の `manifest.json` と 4 つの Parquet ファイル（`nodes.parquet`、`edges.parquet`、`conflicts.parquet`、`search-index.parquet`）を取得して、Web Crypto API（`crypto.subtle.digest`）で全ファイルの SHA-256 を検証します。
+検証を通過した Parquet は、ブラウザのメモリ上でそのまま照会します。そのため、表示される結果表はビルド時に生成した成果物ではなく、取得して検証したスナップショットをブラウザ内で照会した結果です。結果表には、`asserting_source`、未解決の競合、SPDX 形式に正規化したライセンスが行ごとに並びます。
 
-一方、Parquet に対する `priora query` の実行にはネイティブバイナリ（`priora v0.1.8`）が必要なため、ブラウザでは実行していません。ブラウザに表示している結果は、ビルド時に実際の `priora` で生成した JSON 成果物（`so101-query-result.json`）です。この成果物が CLI の `ods:priora-query --query SO-101 --json` の出力と一致し続けていることを、CI のテストで確認しています。任意の Intent を照会したい場合や、ライブの公開バケットに接続したい場合は、現時点ではローカル CLI を使う必要があります。ブラウザからライブの公開バケットへ接続する構成は Stage 2 で扱う予定です。
+一方、Offline Fixture モードでは、カタログ検索とチェックサム検証をブラウザで毎回実行し、結果表にはビルド時に実際の `priora` で生成した JSON 成果物を表示します。この成果物が CLI の `ods:priora-query --query SO-101 --json` の出力と一致し続けていることは、CI のテストで確認しています。
 
 ## ブラウザと CLI で 3 つのデモを試す手順
 
-最初に [Ontographia & Priora — Deterministic Guardrails Demo](https://demo.edgesentry.io/ods/) を開き、Demo 1 で妥当な Intent と未定義語彙を含む Intent を順に実行して、拒否のされ方を比べてみてください。続いて Demo 2 で Stage 1 と Stage 2 を切り替え、`Supergland` が `UnmappedPart` として残ることを確認し、Demo 3 で Simulate tamper を有効にして結果が遮断されることを確かめられます。
+最初に [Ontographia & Priora — Deterministic Guardrails Demo](https://demo.edgesentry.io/ods/) を開き、Demo 1 で妥当な Intent と未定義語彙を含む Intent を順に実行して、拒否のされ方を比べてみてください。続いて Demo 2 で Stage 1 と Stage 2 を切り替え、`Supergland` が `UnmappedPart` として残ることを確認し、Demo 3 で Live Public Snapshot に切り替えて公開スナップショットの取得・検証とブラウザ内の照会結果を確認し、Simulate tamper を有効にして結果が遮断されることを確かめられます。
 
 手元で任意の Intent や Discovery Service との連携を試す場合は、[plm-relate-ontographia-demo](https://github.com/edgesentry/plm-relate-ontographia-demo) をクローンし、次の CLI スクリプトを実行します。手順は同リポジトリの `ods/README.md` にまとめています。
 
