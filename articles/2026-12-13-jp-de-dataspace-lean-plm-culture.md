@@ -41,7 +41,9 @@ published: false
 
    > Processes within Connectors are separated into two areas: the control plane and the data plane. The control plane is responsible for all processes leading up to and following a transaction: identity and access management; handling offers; creating, negotiating, and settling contracts; logging. The data plane’s sole responsibility is to transfer data after a successful contract negotiation (observed by the control plane).
 
-   Catena-X の中核を担う [Eclipse Dataspace Components（EDC）](https://eclipse-edc.github.io/) は、従来の Dataspace Connector の後継としてこの分離を実装へ落とし込みました。契約の交渉・合意・監査ログの記録はコントロールプレーンが担い、合意成立後の実データ転送だけをデータプレーンが担うため、巨大な製造データを中央サーバーに集約せず Peer-to-Peer でやり取りできます。
+   （要旨：コネクタ内の処理は、認証・オファー・契約交渉・ログを担うコントロールプレーンと、合意後の実データ転送のみを担うデータプレーンに分離される）
+
+   Catena-X の中核を担う [Eclipse Dataspace Components（EDC）](https://eclipse-edc.github.io/) は、従来の Dataspace Connector の後継としてこの分離を実装へ落とし込みました。契約管理と転送を分けることで、巨大な製造データを中央サーバーへ集約せずに Peer-to-Peer でやり取りできます。
 
 2. 機械可読な契約交渉と利用ポリシー執行（DSP ＋ ODRL）
    異なるベンダーのコネクタ同士が相互接続するための通信規約が、[Dataspace Protocol（DSP）](https://eclipse-dataspace-protocol-base.github.io/DataspaceProtocol/2025-1/) です。DSP は DCAT に基づくカタログ公開と、ODRL（Open Digital Rights Language）に基づく利用ポリシーの表現・契約交渉プロトコルを定めています。誰が、どの目的で、いつまでデータを使えるかという条件を、人間の契約書だけでなく機械が検証・執行できる形式へ落とし込んだ点が旧世代との決定的な違いです。
@@ -124,6 +126,13 @@ ODS の設計指針で特徴的なのは、フルスイートの仕様適合を�
 これに対し日本の製造業は、多品種少量や個別受注、あるいは設計（BOM）・工程（BOP）・設備（BOA）のあいだを密結合に反復調整する「すり合わせ」に競争力の源泉を置いてきました。現場の加工条件や検査ノウハウは、あらかじめ 100% の標準スキーマへ固定してしまうと強みそのものが失われます。だからこそ、IVI の Lean PLM は「8 割の協調領域だけをゆるやかにつなぎ、2 割の競争領域を現場に残す」設計を採り、IPA の ODS は「段階導入を許す分離可能性と、データ構造と意味を分ける DPQM」という設計へ辿り着きました。
 
 したがって、今後のグローバルな製造サプライチェーンは、どちらか一方の単一規格へ統合されるわけではありません。日独の産業はすでにサプライチェーン上で深く結びついているため、**「欧州の Catena-X / AAS / DSP スタック」と「日本の ODS / DPQM / Lean PLM」が、セマンティック層とプロトコル層の中間レイヤを介して共存・相互運用する形** が構造的に最も合理的になります。
+
+| 層・観点 | 欧州・ドイツ（Catena-X / AAS） | 日本（IPA ODS / IVI Lean PLM） | AI・利用側境界（Ontographia） |
+| :--- | :--- | :--- | :--- |
+| **主な対象** | 企業間のデータ流通と OT/IT 境界 | 現場のすり合わせと多層データ連携 | 知識グラフへの AI 問い合わせ経路 |
+| **境界の切り方** | 契約（DSP/ODRL）とアセット仕様を明文化 | 8 割を共通モデル化、2 割を現場に残す | 意図抽出（LLM）とクエリ生成を分離 |
+| **意味と構造** | 用途別 Aspect Model（SAMM） | 安定構造（Data）と変化する意味（Ontology） | 質問ごとに必要語彙を動的サブセット化 |
+| **検証ガードレール** | SHACL による境界ペイロード検証 | Data Product 側の選択的 CWA 検証 | オントロジー照合による決定論的検証 |
 
 ### 境界で機能する「制約としてのオントロジー」——実装で確かめた具体例
 
