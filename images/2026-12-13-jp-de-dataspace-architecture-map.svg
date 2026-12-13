@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" width="920" height="500" role="img" aria-labelledby="title desc">
+  <title id="title">日独の産業データ空間・PLM アーキテクチャ対応マップ</title>
+  <desc id="desc">欧州・ドイツの Catena-X / Manufacturing-X / Factory-X スタックと、日本の Open Data Spaces（ODS）および IVI Lean PLM がどの層で対応し相互運用するかを示す図</desc>
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; }
+      .title { font: 700 18px -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #0f172a; }
+      .subtitle { font: 400 12px -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #475569; }
+      .col-de-hdr { fill: #1e3a8a; }
+      .col-jp-hdr { fill: #115e59; }
+      .col-mid-hdr { fill: #92400e; }
+      .hdr-txt { font: 700 14px -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #ffffff; }
+      .hdr-sub { font: 400 11px -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #e2e8f0; }
+      .box-de { fill: #eff6ff; stroke: #93c5fd; stroke-width: 1.2; }
+      .box-jp { fill: #f0fdfa; stroke: #5eead4; stroke-width: 1.2; }
+      .box-mid { fill: #fffbeb; stroke: #fcd34d; stroke-width: 1.5; }
+      .box-title { font: 700 13px -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #0f172a; }
+      .box-body { font: 400 11.5px -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #334155; }
+      .tag { font: 600 10.5px -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #475569; }
+      .arrow { stroke: #64748b; stroke-width: 1.8; fill: none; }
+      .arrow-accent { stroke: #b45309; stroke-width: 2; stroke-dasharray: 4 3; fill: none; }
+    </style>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#64748b"/>
+    </marker>
+    <marker id="arrowhead-both-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto">
+      <polygon points="8 0, 0 3, 8 6" fill="#b45309"/>
+    </marker>
+    <marker id="arrowhead-both-end" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#b45309"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="4" y="4" width="912" height="492" rx="12" class="bg"/>
+  <text x="28" y="36" class="title">日独の産業データ空間・PLM アーキテクチャ対応マップ</text>
+  <text x="28" y="56" class="subtitle">単一規格への統合ではなく、意味・契約・アセットの中間層で相互運用する立体構造</text>
+
+  <!-- Column Headers -->
+  <rect x="28" y="74" width="320" height="44" rx="8" class="col-de-hdr"/>
+  <text x="188" y="94" text-anchor="middle" class="hdr-txt">欧州・ドイツ側（境界の明文化・制度化）</text>
+  <text x="188" y="110" text-anchor="middle" class="hdr-sub">Catena-X / Manufacturing-X / Factory-X</text>
+
+  <rect x="372" y="74" width="176" height="44" rx="8" class="col-mid-hdr"/>
+  <text x="460" y="94" text-anchor="middle" class="hdr-txt">相互運用の中間層</text>
+  <text x="460" y="110" text-anchor="middle" class="hdr-sub">接続点・共通レイヤ</text>
+
+  <rect x="572" y="74" width="320" height="44" rx="8" class="col-jp-hdr"/>
+  <text x="732" y="94" text-anchor="middle" class="hdr-txt">日本側（多様性許容・ゆるやかな標準）</text>
+  <text x="732" y="110" text-anchor="middle" class="hdr-sub">IPA ODS（LF 連携） / IVI Lean PLM</text>
+
+  <!-- Row 1: Governance & Ecosystem -->
+  <rect x="28" y="132" width="320" height="72" rx="8" class="box-de"/>
+  <text x="42" y="154" class="box-title">ガバナンス・エコシステム</text>
+  <text x="42" y="173" class="box-body">• Eclipse Foundation（EDC / Tractus-X / BaSyx）</text>
+  <text x="42" y="191" class="box-body">• IDTA / IDSA・PCF や EU DPP 等の規制駆動</text>
+
+  <rect x="372" y="132" width="176" height="72" rx="8" class="box-mid"/>
+  <text x="460" y="156" text-anchor="middle" class="box-title">中立 OSS 基盤</text>
+  <text x="460" y="175" text-anchor="middle" class="box-body">Eclipse ⇄ Linux Foundation</text>
+  <text x="460" y="192" text-anchor="middle" class="tag">特定ベンダー・国に依存しない連携</text>
+
+  <rect x="572" y="132" width="320" height="72" rx="8" class="box-jp"/>
+  <text x="586" y="154" class="box-title">ガバナンス・エコシステム</text>
+  <text x="586" y="173" class="box-body">• IPA ODS → Linux Foundation 傘下へ合流準備</text>
+  <text x="586" y="191" class="box-body">• IVI（Lean PLM）・ハノーバーメッセでの国際発信</text>
+
+  <!-- Row 2: Semantics & Ontology -->
+  <rect x="28" y="218" width="320" height="82" rx="8" class="box-de"/>
+  <text x="42" y="240" class="box-title">意味モデル・制約検証（Semantics）</text>
+  <text x="42" y="259" class="box-body">• SAMM（Semantic Aspect Meta Model：RDF＋SHACL）</text>
+  <text x="42" y="277" class="box-body">• AAS サブモデル（アセット仕様・状態の標準表現）</text>
+  <text x="42" y="292" class="tag">特徴：集約重視＋SHACL で境界スキーマを厳格検証</text>
+
+  <rect x="372" y="218" width="176" height="82" rx="8" class="box-mid"/>
+  <text x="460" y="242" text-anchor="middle" class="box-title">セマンティック相互運用</text>
+  <text x="460" y="261" text-anchor="middle" class="box-body">オントロジー対応付け</text>
+  <text x="460" y="279" text-anchor="middle" class="box-body">決定論的スキーマ検証</text>
+  <text x="460" y="293" text-anchor="middle" class="tag">OWA（意味）と CWA（制約）の橋渡し</text>
+
+  <rect x="572" y="218" width="320" height="82" rx="8" class="box-jp"/>
+  <text x="586" y="240" class="box-title">意味モデル・二層構造（Semantics）</text>
+  <text x="586" y="259" class="box-body">• DPQM：Ontology Product（OWA）＋Data Product（CWA）</text>
+  <text x="586" y="277" class="box-body">• データモデル（長期安定）と情報モデル（変化）の分離</text>
+  <text x="586" y="292" class="tag">特徴：意味の変化で既存スキーマを壊さない設計</text>
+
+  <!-- Row 3: Protocol & Connector -->
+  <rect x="28" y="314" width="320" height="76" rx="8" class="box-de"/>
+  <text x="42" y="336" class="box-title">契約・転送・コネクタ（Control / Data Plane）</text>
+  <text x="42" y="355" class="box-body">• Dataspace Protocol（DSP）＋ ODRL 利用ポリシー</text>
+  <text x="42" y="373" class="box-body">• Eclipse EDC：契約交渉（Control）と転送（Data）を分離</text>
+
+  <rect x="372" y="314" width="176" height="76" rx="8" class="box-mid"/>
+  <text x="460" y="338" text-anchor="middle" class="box-title">プロトコル互換・制御</text>
+  <text x="460" y="357" text-anchor="middle" class="box-body">データ主権・利用制御</text>
+  <text x="460" y="375" text-anchor="middle" class="tag">IDS-RAM との論理的互換性</text>
+
+  <rect x="572" y="314" width="320" height="76" rx="8" class="box-jp"/>
+  <text x="586" y="336" class="box-title">段階導入・分離可能レイヤ（ODS-RAM）</text>
+  <text x="586" y="355" class="box-body">• 4レイヤ（data / transaction / identity / semantics）</text>
+  <text x="586" y="373" class="box-body">• ODS-FDC：必要最小限（Minimal Yet Viable）で段階採用</text>
+
+  <!-- Row 4: Enterprise & Shop Floor -->
+  <rect x="28" y="404" width="320" height="76" rx="8" class="box-de"/>
+  <text x="42" y="426" class="box-title">企業システム・現場（ERP / PLM / OT）</text>
+  <text x="42" y="445" class="box-body">• SAP：ERP〜サプライチェーンを契約・DSP 境界で接続</text>
+  <text x="42" y="463" class="box-body">• Siemens：OT/IT を AAS・Industrial Operations X で統合</text>
+
+  <rect x="372" y="404" width="176" height="76" rx="8" class="box-mid"/>
+  <text x="460" y="428" text-anchor="middle" class="box-title">現場との接点</text>
+  <text x="460" y="447" text-anchor="middle" class="box-body">8割の協調領域を標準化</text>
+  <text x="460" y="465" text-anchor="middle" class="tag">2割の競争領域は内部に保持</text>
+
+  <rect x="572" y="404" width="320" height="76" rx="8" class="box-jp"/>
+  <text x="586" y="426" class="box-title">製造現場・PLM（IVI Lean PLM）</text>
+  <text x="586" y="445" class="box-body">• BOM（製品）・BOP（工程）・BOA（設備）の双方向構造化</text>
+  <text x="586" y="463" class="box-body">• 既存 ERP/PLM 改修を抑え、現場のすり合わせ力を維持</text>
+
+  <!-- Bidirectional arrows connecting left <-> middle <-> right -->
+  <line x1="348" y1="168" x2="372" y2="168" class="arrow-accent" marker-start="url(#arrowhead-both-start)" marker-end="url(#arrowhead-both-end)"/>
+  <line x1="548" y1="168" x2="572" y2="168" class="arrow-accent" marker-start="url(#arrowhead-both-start)" marker-end="url(#arrowhead-both-end)"/>
+
+  <line x1="348" y1="259" x2="372" y2="259" class="arrow-accent" marker-start="url(#arrowhead-both-start)" marker-end="url(#arrowhead-both-end)"/>
+  <line x1="548" y1="259" x2="572" y2="259" class="arrow-accent" marker-start="url(#arrowhead-both-start)" marker-end="url(#arrowhead-both-end)"/>
+
+  <line x1="348" y1="352" x2="372" y2="352" class="arrow-accent" marker-start="url(#arrowhead-both-start)" marker-end="url(#arrowhead-both-end)"/>
+  <line x1="548" y1="352" x2="572" y2="352" class="arrow-accent" marker-start="url(#arrowhead-both-start)" marker-end="url(#arrowhead-both-end)"/>
+
+  <line x1="348" y1="442" x2="372" y2="442" class="arrow-accent" marker-start="url(#arrowhead-both-start)" marker-end="url(#arrowhead-both-end)"/>
+  <line x1="548" y1="442" x2="572" y2="442" class="arrow-accent" marker-start="url(#arrowhead-both-start)" marker-end="url(#arrowhead-both-end)"/>
+</svg>
