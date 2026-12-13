@@ -51,7 +51,7 @@ Demo 1 では、外部に公開された SAMM（Semantic Aspect Meta Model）の
   └── 未定義語彙 (uasl-unknown-term.json)     ──▶ "unknown relationship: landsAt" で実行前拒否 (exit 3)
 ```
 
-妥当な Intent はパラメータ化された Cypher 25 にコンパイルされ、Relate で実行されて結果表が返ります。一方、語彙にない関係名 `landsAt` を含む Intent は、Cypher を生成する前に `unknown relationship: landsAt` という構造化エラーで拒否され、CLI は終了コード 3 で止まります。
+妥当な Intent はパラメータ化された Cypher 25 にコンパイルされ、Relate で実行されて結果表が返ります。一方、語彙にない関係名 `landsAt` を含む Intent は、Cypher を生成する前に `unknown relationship: landsAt` という構造化エラーで拒否され、CLI は終了コード 3（語彙不整合などの検証・入力エラー）で止まります。
 
 ![Demo 1 正常実行と未定義語彙の事前拒否](/images/2026-12-14-demo1-valid-vs-reject.png)
 
@@ -73,7 +73,7 @@ org-b グラフ (SHA-256 検証) ──┘                                      
   ※ 矛盾・重複のあるマッピング表は exit 3 で停止                    QuantityDifference / AbsenceDifference / UnmappedPart
 ```
 
-実際の結果から 2 つの例を挙げます。`Supergland` は組織 A と組織 B の双方に同じ名前で存在しますが、マッピング表にエントリがないため結合せず、双方とも `UnmappedPart` として報告されます。逆に、組織 A の `Seed Bin` と組織 B の `Seed Container` は名前が異なりますが、マッピング表で対応づけられているため、数量の差（`1` と `2`）を `QuantityDifference` として検出します。マッピング表そのものに矛盾や重複がある場合は、突合を始める前に終了コード 3 で止まります。
+実際の結果から 2 つの例を挙げます。`Supergland` は組織 A と組織 B の双方に同じ名前で存在しますが、マッピング表にエントリがないため結合せず、双方とも `UnmappedPart` として報告されます。逆に、組織 A の `Seed Bin` と組織 B の `Seed Container` は名前が異なりますが、マッピング表で対応づけられているため、数量の差（`1` と `2`）を `QuantityDifference` として検出します。マッピング表そのものに矛盾や重複がある場合は、突合を始める前に終了コード 3（マッピング不整合などの検証・入力エラー）で止まります。
 
 CLI（`npm run ods:bom-check:two-org -- --comparison org-a-vs-org-b`）とブラウザ版は同じ JavaScript のエンジン（`cross-org-core.mjs`）を共有しています。欠落差（`AbsenceDifference`）・数量差（`QuantityDifference`）・未マッピング（`UnmappedPart`）のそれぞれに、マッピング表の行番号、両組織の出典ファイルパス、実行した Cypher が紐づいて返ります。
 
@@ -85,7 +85,7 @@ CLI（`npm run ods:bom-check:two-org -- --comparison org-a-vs-org-b`）とブラ
 
 公開データセットのメタデータを集めたスナップショットを外部から取得して使う場合、ファイルが途中で書き換わっていないか、再利用してよいライセンスか、出典同士で食い違う主張がないかを、取り込む側で確かめる必要があります。照会結果だけを受け取ると、こうした判断材料が手元に残りません。
 
-Demo 3 では、Priora が公開しているロボティクス資産（SO-101 の公開データセットのメタデータ）のスナップショットをブラウザから HTTPS で直接取得し、受け入れ検査を通してから出典付きで照会します。カタログに一致するスナップショットがない場合は、近い候補を推測で返さず、終了コード 2 で止まります。
+Demo 3 では、Priora が公開しているロボティクス資産（SO-101 の公開データセットのメタデータ）のスナップショットをブラウザから HTTPS で直接取得し、受け入れ検査を通してから出典付きで照会します。カタログに一致するスナップショットがない場合は、近い候補を推測で返さず、終了コード 2（該当スナップショットなし）で止まります。
 
 ```text
 [1. カタログ検索] "SO-101" ──▶ so101-public (一致なしは推測せず exit 2 で停止)
@@ -110,7 +110,7 @@ Live Public Snapshot に切り替えると、ブラウザはまず `https://snap
 
 検証を通過した Parquet は、ブラウザのメモリ上でそのまま照会します。そのため、表示される結果表はビルド時に生成した成果物ではなく、取得して検証したスナップショットをブラウザ内で照会した結果です。結果表には、`asserting_source`、未解決の競合、SPDX 形式に正規化したライセンスが行ごとに並びます。
 
-一方、Offline Fixture モードでは、カタログ検索とチェックサム検証をブラウザで毎回実行し、結果表にはビルド時に実際の `priora` で生成した JSON 成果物を表示します。この成果物が CLI の `ods:priora-query --query SO-101 --json` の出力と一致し続けていることは、CI のテストで確認しています。
+一方、Offline Fixture モードでは、カタログ検索とチェックサム検証をブラウザで毎回実行したうえで、結果表にはビルド時に実際の `priora` で生成した JSON 成果物を表示します。外部ネットワークを使えない CI やオフライン環境でも決定論的に同じ結果を再現しつつ、ブラウザ側の改ざん検知ゲート（Simulate tamper を含む）を毎回通すための構成です。この成果物が CLI の `ods:priora-query --query SO-101 --json` の出力と一致し続けていることは、CI のテストで確認しています。
 
 ## ブラウザと CLI で 3 つのデモを試す手順
 
