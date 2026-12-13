@@ -4,19 +4,19 @@
   <defs>
     <style>
       .bg { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; }
-      .title { font: 700 20px -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #0f172a; }
-      .subtitle { font: 400 13.5px -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #475569; }
+      .title { font: 700 20px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #0f172a; }
+      .subtitle { font: 400 13.5px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #475569; }
       .col-de-hdr { fill: #1e3a8a; }
       .col-jp-hdr { fill: #115e59; }
       .col-mid-hdr { fill: #92400e; }
-      .hdr-txt { font: 700 15px -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #ffffff; }
-      .hdr-sub { font: 400 12.5px -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #e2e8f0; }
+      .hdr-txt { font: 700 15px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #ffffff; }
+      .hdr-sub { font: 400 11.5px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #e2e8f0; }
       .box-de { fill: #eff6ff; stroke: #93c5fd; stroke-width: 1.2; }
       .box-jp { fill: #f0fdfa; stroke: #5eead4; stroke-width: 1.2; }
       .box-mid { fill: #fffbeb; stroke: #fcd34d; stroke-width: 1.5; }
-      .box-title { font: 700 14.5px -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #0f172a; }
-      .box-body { font: 400 13px -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #334155; }
-      .tag { font: 600 12.5px -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #475569; }
+      .box-title { font: 700 14px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #0f172a; }
+      .box-body { font: 400 12px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #334155; }
+      .tag { font: 600 11.8px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #475569; }
       .arrow-accent { stroke: #b45309; stroke-width: 2; stroke-dasharray: 4 3; fill: none; }
     </style>
     <marker id="arrowhead-both-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto">
@@ -75,7 +75,7 @@
 
   <rect x="474" y="238" width="262" height="102" rx="8" class="box-jp"/>
   <text x="486" y="262" class="box-title">意味モデル・二層構造</text>
-  <text x="486" y="284" class="box-body">• DPQM：Ontology（OWA）＋Data（CWA）</text>
+  <text x="486" y="284" class="box-body">• DPQM: Ontology (OWA) + Data (CWA)</text>
   <text x="486" y="304" class="box-body">• 安定構造と変化する意味を分離</text>
   <text x="486" y="326" class="tag">意味変更で既存スキーマを壊さない</text>
 
