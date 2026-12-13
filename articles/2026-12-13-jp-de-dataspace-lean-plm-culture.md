@@ -115,7 +115,7 @@ ODS の設計指針で特徴的なのは、フルスイートの仕様適合を�
 
 そして 2026年12月7日、IPA と The Linux Foundation は、この ODS の仕様と OSS 群を特定ベンダーや特定国に依存しない中立的なガバナンスの下で運営するため、Linux Foundation 傘下の Directed Fund として「Open Data Spaces Foundation（仮称）」を設立する覚書（MOU）を締結しました（[IPA プレスリリース](https://www.ipa.go.jp/pressrelease/2026/press20261207.html)）。欧州の Eclipse Foundation 系エコシステムと並び立つ形で、日本発のアーキテクチャ思想が国際的な中立 OSS 基盤へ接続されました。
 
-![日独の産業データ空間・PLM アーキテクチャ対応マップ](/images/2026-12-13-jp-de-dataspace-architecture-map.svg)
+![日独の産業データ空間・PLM アーキテクチャ対応マップ](/images/2026-12-13-jp-de-dataspace-architecture-map.png)
 
 ## 日独の産業構造はデータ空間の設計をどう分けたのか
 
@@ -138,7 +138,7 @@ ODS の設計指針で特徴的なのは、フルスイートの仕様適合を�
 
 では、この「内側の柔軟性（日本の現場の 2 割、OWA）」と「境界の厳格さ（欧州の契約・規制対応、CWA）」を、エンジニアリングの現場ではどう橋渡しできるのでしょうか。ここで冒頭の私の実務——知識グラフにおける「制約としてのオントロジー」——がそのまま重なります。
 
-![境界で機能する OWA と CWA の二層構造](/images/2026-12-13-owa-cwa-boundary-guardrail.svg)
+![境界で機能する OWA と CWA の二層構造](/images/2026-12-13-owa-cwa-boundary-guardrail.png)
 
 欧州の SAMM が RDF 上で SHACL を使って Aspect Model の適合性を検証していること、日本の ODS が DPQM で Ontology Product（OWA）と Data Product（選択的 CWA）を分けていることは、どちらも「意味の拡張は許すが、システム境界を跨ぐ実行時には決定論的なスキーマ制約で不正を止める」という同一のアーキテクチャパターンに行き着いています。
 
