@@ -1,21 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" width="920" height="420" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" width="760" height="470" role="img" aria-labelledby="title desc">
   <title id="title">境界で機能する OWA と CWA の二層構造</title>
   <desc id="desc">意味の拡張を許容する OWA 側と、決定論的検証で証跡を担保する CWA 側の責務分離を、IPA ODS の DPQM・Catena-X の SAMM/SHACL・Ontographia で対比した図</desc>
   <defs>
     <style>
       .bg { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; }
-      .title { font: 700 18px -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #0f172a; }
-      .subtitle { font: 400 12px -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #475569; }
+      .title { font: 700 20px -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #0f172a; }
+      .subtitle { font: 400 13.5px -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #475569; }
       .panel-owa { fill: #f0fdfa; stroke: #14b8a6; stroke-width: 1.5; }
       .panel-cwa { fill: #eff6ff; stroke: #3b82f6; stroke-width: 1.5; }
       .panel-gate { fill: #fffbeb; stroke: #d97706; stroke-width: 2; }
-      .hdr-owa { font: 700 15px -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #0f766e; }
-      .hdr-cwa { font: 700 15px -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #1d4ed8; }
-      .hdr-gate { font: 700 14px -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #92400e; }
+      .hdr-owa { font: 700 15.5px -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #0f766e; }
+      .hdr-cwa { font: 700 15.5px -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #1d4ed8; }
+      .hdr-gate { font: 700 15px -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #92400e; }
       .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; }
-      .card-t { font: 700 12.5px -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #0f172a; }
-      .card-b { font: 400 11.5px -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #334155; }
-      .gate-b { font: 400 11.5px -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #78350f; }
+      .card-t { font: 700 13.5px -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #0f172a; }
+      .card-b { font: 400 13px -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #334155; }
+      .gate-b { font: 400 12.5px -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #78350f; }
       .arrow { stroke: #475569; stroke-width: 2; fill: none; }
     </style>
     <marker id="arr" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
@@ -23,65 +23,65 @@
     </marker>
   </defs>
 
-  <rect x="4" y="4" width="912" height="412" rx="12" class="bg"/>
-  <text x="28" y="36" class="title">境界で機能する OWA（意味の拡張）と CWA（決定論的検証）の二層構造</text>
-  <text x="28" y="56" class="subtitle">内部の多様性を保ったまま、組織・システム境界でスキーマと利用条件を機械検証する共通パターン</text>
+  <rect x="4" y="4" width="752" height="462" rx="12" class="bg"/>
+  <text x="24" y="38" class="title">境界で機能する OWA（意味の拡張）と CWA（決定論的検証）</text>
+  <text x="24" y="60" class="subtitle">内部の多様性を保ったまま、組織・システム境界でスキーマと利用条件を機械検証する</text>
 
   <!-- Left Panel: OWA -->
-  <rect x="28" y="76" width="320" height="316" rx="10" class="panel-owa"/>
-  <text x="46" y="104" class="hdr-owa">内側・意味層：OWA（開世界仮説）</text>
-  <text x="46" y="122" class="card-b">「書いていない＝偽」とみなさず、変化・拡張を許容</text>
+  <rect x="24" y="78" width="262" height="366" rx="10" class="panel-owa"/>
+  <text x="38" y="106" class="hdr-owa">内側・意味層：OWA</text>
+  <text x="38" y="126" class="card-b">「未記述＝偽」にせず拡張を許容</text>
 
-  <rect x="44" y="138" width="288" height="72" rx="6" class="card"/>
-  <text x="56" y="158" class="card-t">IPA ODS（DPQM）：Ontology Product</text>
-  <text x="56" y="177" class="card-b">• 規制や品質基準の変化に伴う「意味」を独立更新</text>
-  <text x="56" y="195" class="card-b">• 異業種・異組織の語彙拡張を前提にする</text>
+  <rect x="36" y="142" width="238" height="86" rx="6" class="card"/>
+  <text x="48" y="164" class="card-t">ODS（DPQM）：Ontology Product</text>
+  <text x="48" y="186" class="card-b">• 規制や品質基準の意味を独立更新</text>
+  <text x="48" y="206" class="card-b">• 異業種間の語彙拡張を前提にする</text>
 
-  <rect x="44" y="222" width="288" height="72" rx="6" class="card"/>
-  <text x="56" y="242" class="card-t">IVI Lean PLM：2割の競争領域</text>
-  <text x="56" y="261" class="card-b">• 現場固有のすり合わせ・治具条件・暗黙知</text>
-  <text x="56" y="279" class="card-b">• 100% 画一化せず、自社の強みとして内部保持</text>
+  <rect x="36" y="240" width="238" height="86" rx="6" class="card"/>
+  <text x="48" y="262" class="card-t">IVI Lean PLM：2割の競争領域</text>
+  <text x="48" y="284" class="card-b">• 現場固有のすり合わせ・治具条件</text>
+  <text x="48" y="304" class="card-b">• 100% 画一化せず内部に保持</text>
 
-  <rect x="44" y="306" width="288" height="72" rx="6" class="card"/>
-  <text x="56" y="326" class="card-t">LLM による意図解釈（Intent 抽出）</text>
-  <text x="56" y="345" class="card-b">• 自然言語の揺れや多様な問いを柔軟に受け止める</text>
-  <text x="56" y="363" class="card-b">• ただしそのまま DB 実行すると未知語混入の恐れ</text>
+  <rect x="36" y="338" width="238" height="86" rx="6" class="card"/>
+  <text x="48" y="360" class="card-t">LLM による意図解釈（Intent）</text>
+  <text x="48" y="382" class="card-b">• 自然言語の多様な問いを受容</text>
+  <text x="48" y="402" class="card-b">• 直接実行すると未知語混入の恐れ</text>
 
   <!-- Middle Gate: Deterministic Boundary -->
-  <rect x="372" y="116" width="176" height="236" rx="10" class="panel-gate"/>
-  <text x="460" y="146" text-anchor="middle" class="hdr-gate">境界ガードレール</text>
-  <text x="460" y="166" text-anchor="middle" class="gate-b">制約としてのオントロジー</text>
-  <line x1="392" y1="180" x2="528" y2="180" stroke="#f59e0b" stroke-width="1.2"/>
-  <text x="460" y="204" text-anchor="middle" class="card-t">1. スキーマ検証</text>
-  <text x="460" y="222" text-anchor="middle" class="gate-b">未知プロパティ・型不整合を</text>
-  <text x="460" y="238" text-anchor="middle" class="gate-b">実行前に決定論的に遮断</text>
-  <text x="460" y="266" text-anchor="middle" class="card-t">2. 契約・ポリシー執行</text>
-  <text x="460" y="284" text-anchor="middle" class="gate-b">誰が・どの目的で使えるかを</text>
-  <text x="460" y="300" text-anchor="middle" class="gate-b">機械可読ルールで制御</text>
-  <text x="460" y="328" text-anchor="middle" class="card-t">3. 証跡・トレーサビリティ</text>
-  <text x="460" y="344" text-anchor="middle" class="gate-b">検証済み結果のみ流通</text>
+  <rect x="304" y="120" width="152" height="278" rx="10" class="panel-gate"/>
+  <text x="380" y="150" text-anchor="middle" class="hdr-gate">境界ガードレール</text>
+  <text x="380" y="172" text-anchor="middle" class="gate-b">制約としてのオントロジー</text>
+  <line x1="320" y1="186" x2="440" y2="186" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="380" y="212" text-anchor="middle" class="card-t">1. スキーマ検証</text>
+  <text x="380" y="232" text-anchor="middle" class="gate-b">未知語・型不整合を</text>
+  <text x="380" y="250" text-anchor="middle" class="gate-b">実行前に遮断</text>
+  <text x="380" y="282" text-anchor="middle" class="card-t">2. 契約・ポリシー</text>
+  <text x="380" y="302" text-anchor="middle" class="gate-b">目的・期限・主体を</text>
+  <text x="380" y="320" text-anchor="middle" class="gate-b">機械可読ルールで制御</text>
+  <text x="380" y="352" text-anchor="middle" class="card-t">3. 証跡・追跡性</text>
+  <text x="380" y="372" text-anchor="middle" class="gate-b">検証済みのみ流通</text>
 
   <!-- Right Panel: CWA -->
-  <rect x="572" y="76" width="320" height="316" rx="10" class="panel-cwa"/>
-  <text x="590" y="104" class="hdr-cwa">境界・実行層：CWA（閉世界仮説）</text>
-  <text x="590" y="122" class="card-b">「定義に無いものはエラー」として厳格に検証</text>
+  <rect x="474" y="78" width="262" height="366" rx="10" class="panel-cwa"/>
+  <text x="488" y="106" class="hdr-cwa">境界・実行層：CWA</text>
+  <text x="488" y="126" class="card-b">「定義外はエラー」として厳格検証</text>
 
-  <rect x="588" y="138" width="288" height="72" rx="6" class="card"/>
-  <text x="600" y="158" class="card-t">IPA ODS（DPQM）：Data Product</text>
-  <text x="600" y="177" class="card-b">• 選択的 CWA により欠損や不整合をエラー返却</text>
-  <text x="600" y="195" class="card-b">• 長期利用する設備・部品データ構造の整合性を担保</text>
+  <rect x="486" y="142" width="238" height="86" rx="6" class="card"/>
+  <text x="498" y="164" class="card-t">ODS（DPQM）：Data Product</text>
+  <text x="498" y="186" class="card-b">• 選択的 CWA で欠損・不整合を拒否</text>
+  <text x="498" y="206" class="card-b">• 長期利用する設備構造の整合担保</text>
 
-  <rect x="588" y="222" width="288" height="72" rx="6" class="card"/>
-  <text x="600" y="242" class="card-t">Catena-X / SAMM ＋ SHACL</text>
-  <text x="600" y="261" class="card-b">• RDF で記述した Aspect Model を SHACL で検証</text>
-  <text x="600" y="279" class="card-b">• 8割の協調領域（PCF / DPP 等）を境界で固定</text>
+  <rect x="486" y="240" width="238" height="86" rx="6" class="card"/>
+  <text x="498" y="262" class="card-t">Catena-X / SAMM ＋ SHACL</text>
+  <text x="498" y="284" class="card-b">• RDF の Aspect Model を検証</text>
+  <text x="498" y="304" class="card-b">• 共有すべきデータ仕様を境界で固定</text>
 
-  <rect x="588" y="306" width="288" height="72" rx="6" class="card"/>
-  <text x="600" y="326" class="card-t">Ontographia：決定論的パイプライン</text>
-  <text x="600" y="345" class="card-b">• Intent JSON をオントロジーと照合し未知語を遮断</text>
-  <text x="600" y="363" class="card-b">• 通過分のみパラメータ化 Cypher へコンパイル</text>
+  <rect x="486" y="338" width="238" height="86" rx="6" class="card"/>
+  <text x="498" y="360" class="card-t">Ontographia：決定論的パイプライン</text>
+  <text x="498" y="382" class="card-b">• Intent をオントロジー照合で検証</text>
+  <text x="498" y="402" class="card-b">• 通過分のみパラメータ化 Cypher 生成</text>
 
   <!-- Arrows -->
-  <line x1="348" y1="234" x2="370" y2="234" class="arrow" marker-end="url(#arr)"/>
-  <line x1="548" y1="234" x2="570" y2="234" class="arrow" marker-end="url(#arr)"/>
+  <line x1="286" y1="260" x2="302" y2="260" class="arrow" marker-end="url(#arr)"/>
+  <line x1="456" y1="260" x2="472" y2="260" class="arrow" marker-end="url(#arr)"/>
 </svg>

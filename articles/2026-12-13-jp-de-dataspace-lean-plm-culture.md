@@ -18,38 +18,38 @@ published: false
 
 こうした現場で生成 AI と知識グラフを組み合わせようとすると、プロンプトに自由なクエリ生成を任せた瞬間に存在しないプロパティ名や誤った関係が紛れ込みます。そのため私は、「LLM には質問の意図抽出だけを担わせ、データベースへのクエリ組み立てはオントロジーで拘束した決定論的パイプラインで行う」という設計を検証し、技術記事の執筆や OSS（[Ontographia](https://github.com/edgesentry/ontographia)）の開発を続けてきました。
 
-そんな折、独立行政法人情報処理推進機構（IPA）が推進する [Open Data Spaces（ODS）](https://www.ipa.go.jp/en/digital/opendataspaces/) の定例ミートアップにオンライン枠で招待されたことが転機になりました。ODS の技術構成を調べていくと、内部で [Eclipse Dataspace Components（EDC）](https://eclipse-edc.github.io/) や [Eclipse BaSyx](https://eclipse.dev/basyx/) といった Eclipse 系の OSS 群や、オントロジーによる意味連携の仕組みが組み込まれていることが見えてきました。
+そんな折、独立行政法人情報処理推進機構（IPA）が推進する [Open Data Spaces（ODS）](https://www.ipa.go.jp/en/digital/opendataspaces/) の定例ミートアップにオンライン枠で招待されたことが転機になりました。ミートアップでの議論を通じて、欧州の [Eclipse Dataspace Components（EDC）](https://eclipse-edc.github.io/) や [Eclipse BaSyx](https://eclipse.dev/basyx/) といった OSS 群や、オントロジーによる意味連携との接点が見えてきました。
 
-さらに視野を広げると、日本発のコンソーシアムである [IVI](https://iv-i.org/)（理事長：西岡靖之・法政大学教授）から「ゆるやかな標準」を掲げる **Lean PLM** が提唱・白書化され、ドイツのハノーバーメッセの場で ODS や Lean PLM が発信されて欧州エコシステムとの相互接続が進み始めています。そして 2026年12月7日には、IPA と The Linux Foundation が中立的な OSS ガバナンス組織「Open Data Spaces Foundation（仮称）」の設立に向けた覚書（MOU）を締結しました（[IPA プレスリリース](https://www.ipa.go.jp/pressrelease/2026/press20261207.html)）。
+日本のコンソーシアムである [IVI](https://iv-i.org/)（理事長：西岡靖之・法政大学教授）からも「ゆるやかな標準」を掲げる **Lean PLM** が提唱・白書化され、ドイツのハノーバーメッセの場で ODS や Lean PLM が発信されて欧州エコシステムとの相互接続が進み始めています。そして 2026年12月7日には、IPA と The Linux Foundation が中立的な OSS ガバナンス組織「Open Data Spaces Foundation（仮称）」の設立に向けた覚書（MOU）を締結しました（[IPA プレスリリース](https://www.ipa.go.jp/pressrelease/2026/press20261207.html)）。
 
-なぜ今、欧州の規格群と日本の ODS・Lean PLM が、単一規格への統合ではなく「相互運用するエコシステム」として接続し始めているのでしょうか。その理由を、ドイツ側の仕様進化、SAP・Siemens の製品思想、そして日本の ODS・Lean PLM の設計原理から順に解き明かします。
+なぜ今、欧州の規格群と日本の ODS・Lean PLM が、単一規格への統合ではなく「相互運用するエコシステム」として接続し始めているのでしょうか。以下では、ドイツ側の仕様進化、SAP・Siemens の製品思想、日本の ODS・Lean PLM の設計原理を順に比較します。
 
 ## ドイツ仕様の転換——RAMI 4.0・IDS-RAM から実運用スタックへ
 
 ドイツの産業デジタル化を振り返ると、2010年代の「概念・参照モデルの時代」から、2020年代の「分散実行スタックの時代」へと明確な転換が起きています。
 
-初期の [Plattform Industrie 4.0](https://www.plattform-i40.de/) が打ち出した RAMI 4.0（Reference Architecture Model Industrie 4.0）は、工場の階層・製品ライフサイクル・アーキテクチャ層の 3 軸で産業システムを整理する参照モデルでした。同時期に構想された初期の AAS（Asset Administration Shell：資産管理シェル）や、[IDSA（International Data Spaces Association）](https://docs.internationaldataspaces.org/ids-knowledgebase/ids-ram-4) の IDS-RAM（International Data Spaces Reference Architecture Model）も、企業間データ共有の役割分担やセキュリティ要件を体系化する上で大きな意味を持ちました。
+初期の [Plattform Industrie 4.0](https://www.plattform-i40.de/) が打ち出した RAMI 4.0（Reference Architecture Model Industrie 4.0）は、工場の階層・製品ライフサイクル・アーキテクチャ層の 3 軸で産業システムを整理する参照モデルでした。同時期に構想された初期の AAS（Asset Administration Shell：資産管理シェル）や、[IDSA（International Data Spaces Association）](https://kb.internationaldataspaces.org/external/ram/) の IDS-RAM（International Data Spaces Reference Architecture Model）も、企業間データ共有の役割分担やセキュリティ要件を体系化する上で大きな意味を持ちました。
 
-しかし、参照アーキテクチャだけでは企業間のデータ流通は動きません。初期のコネクタ実装では、契約管理とデータ転送が密結合になりやすく、データ形式も業界ごとの合意形成に時間がかかりました。実際に [Gaia-X の EDC 概要文書](https://eclipse-edc.github.io/) でも、従来のコネクタにはコントロールプレーンとデータプレーンの結合に起因する制約があったと指摘されています。
+しかし、参照アーキテクチャだけでは企業間のデータ流通は動きません。Gaia-X Hub Austria の技術白書 [Building a Dataspace: Technical Overview](https://www.gaia-x.at/wp-content/uploads/2023/04/WhitepaperGaiaX.pdf)（2023年、1.4.1 節）でも指摘されているように、初期の参照実装（Dataspace Connector）にはコントロールプレーンとデータプレーンの結合に起因する制約がありました。
 
-この停滞を打ち破ったのが、自動車産業のサプライチェーンを水平につなぐ [Catena-X](https://catena-x.net/) です。さらにその成果を製造業全体へ横展開する Manufacturing-X、工場のショップフロア（設備・OT 領域）を垂直統合する [Factory-X](https://factory-x.org/) へと展開が広がりました。ここで仕様は「概念図」から、次の 3 つの実装レイヤへ明確にモジュール化されています。
+この停滞を打ち破ったのが、自動車産業のサプライチェーンを水平につなぐ [Catena-X](https://catena-x.net/) です。続いてその成果を製造業全体へ横展開する Manufacturing-X、工場のショップフロア（設備・OT 領域）を垂直統合する [Factory-X](https://factory-x.org/) へと展開が広がりました。ここで仕様は「概念図」から、次の 3 つの実装レイヤへ明確にモジュール化されています。
 
 1. コントロールプレーンとデータプレーンの分離（Eclipse EDC）
-   Catena-X の中核を担う [Eclipse Dataspace Components（EDC）](https://eclipse-edc.github.io/) は、コネクタの責務を二つに明確に分けました。Gaia-X の EDC 技術解説では、この分離を次のように定義しています。
+   先述の [Gaia-X Hub Austria 白書](https://www.gaia-x.at/wp-content/uploads/2023/04/WhitepaperGaiaX.pdf)（1.4.1 節）は、IDS-RAM における Connector の構成を次のように説明しています。
 
-   > within Connectors are separated into two areas: the control plane and the data plane. The control plane is ... handling offers; creating, negotiating, and settling contracts; logging. The data plane's sole responsibility is to transfer data after a successful contract negotiation (observed by the control plane).
+   > Processes within Connectors are separated into two areas: the control plane and the data plane. The control plane is responsible for all processes leading up to and following a transaction: identity and access management; handling offers; creating, negotiating, and settling contracts; logging. The data plane’s sole responsibility is to transfer data after a successful contract negotiation (observed by the control plane).
 
-   契約の交渉・合意・監査ログの記録はコントロールプレーンが担い、合意が成立した後の実データ転送だけをデータプレーンが担います。この分離により、巨大な製造データや機密データを中央サーバーに集約せず、Peer-to-Peer で安全にやり取りできる構造が整いました。
+   Catena-X の中核を担う [Eclipse Dataspace Components（EDC）](https://eclipse-edc.github.io/) は、従来の Dataspace Connector の後継としてこの分離を実装へ落とし込みました。契約の交渉・合意・監査ログの記録はコントロールプレーンが担い、合意成立後の実データ転送だけをデータプレーンが担うため、巨大な製造データを中央サーバーに集約せず Peer-to-Peer でやり取りできます。
 
 2. 機械可読な契約交渉と利用ポリシー執行（DSP ＋ ODRL）
-   異なるベンダーのコネクタ同士が相互接続するための通信規約が、[Dataspace Protocol（DSP）](https://docs.internationaldataspaces.org/ids-knowledgebase/dataspace-protocol) です。DSP は DCAT に基づくカタログ公開と、ODRL（Open Digital Rights Language）に基づく利用ポリシーの表現・契約交渉プロトコルを定めています。誰が、どの目的で、いつまでデータを使えるかという条件を、人間の契約書だけでなく機械が検証・執行できる形式へ落とし込んだ点が旧世代との決定的な違いです。
+   異なるベンダーのコネクタ同士が相互接続するための通信規約が、[Dataspace Protocol（DSP）](https://eclipse-dataspace-protocol-base.github.io/DataspaceProtocol/2025-1/) です。DSP は DCAT に基づくカタログ公開と、ODRL（Open Digital Rights Language）に基づく利用ポリシーの表現・契約交渉プロトコルを定めています。誰が、どの目的で、いつまでデータを使えるかという条件を、人間の契約書だけでなく機械が検証・執行できる形式へ落とし込んだ点が旧世代との決定的な違いです。
 
 3. 制約としての意味モデル（SAMM ＋ AAS サブモデル）
-   データ転送の仕組みが整っても、送られてきた JSON の項目が何を意味するかが揃わなければ相互運用はできません。ここで使われているのが、[Eclipse ESMF](https://eclipse-esmf.github.io/samm-specification/) が仕様化する Semantic Aspect Meta Model（SAMM）と、[IDTA（Industrial Digital Twin Association）](https://industrialdigitaltwin.org/en/content-hub/aasspecifications) が標準化する AAS サブモデルです。
+   データ転送の仕組みが整っても、送られてきた JSON の項目が何を意味するかが揃わなければ相互運用はできません。ここで使われているのが、[Eclipse ESMF](https://eclipse-esmf.github.io/samm-specification/2.1.0/) が仕様化する Semantic Aspect Meta Model（SAMM）と、[IDTA（Industrial Digital Twin Association）](https://industrialdigitaltwin.org/en/content-hub/aasspecifications) が標準化する AAS サブモデルです。
 
-   オントロジーの実装者として注目すべきは、SAMM の設計判断にあります。SAMM は RDF（Turtle）を基盤にしながらも、OWL のような複雑な継承階層を多用するアプローチを避け、**集約（aggregation）を重視し、SHACL（Shapes Constraint Language）による厳格な構造検証**を組み込んでいます。つまり、意味モデルを「概念の辞書」にとどめず、境界を通過するデータが仕様に適合しているかを決定論的に弾くバリデータとして機能させているのです。
+   オントロジーの実装者として注目すべきは、SAMM の設計判断にあります。SAMM は RDF（Turtle）を基盤にしながらも、OWL や RDFS を基盤とせず独立した語彙を定義し、**SHACL（Shapes Constraint Language）による厳格な構造検証**を組み込んでいます。つまり、意味モデルを「概念の辞書」にとどめず、境界を通過するデータが仕様に適合しているかを決定論的に弾くバリデータとして機能させているのです。
 
-こうしたモジュール化を現場へ押し出した駆動力は、理念だけではありません。PCF（製品カーボンフットプリント）の算定や、EU のデジタル製品パスポート（DPP）といった規制・取引要件が「サプライチェーンを跨いで証跡付きデータを渡さなければならない」という実務上の強制力を生み、参照モデルを実運用スタックへと鍛え上げました。実際、Catena-X と OPC Foundation の統合アーキテクチャ白書でも、Factory-X においてショップフロアとデータスペースをつなぐ統合概念 MX Port（Discovery / Access & Usage Control / Gate / Converter / Adapter の 5 層）が整理され、既存の ERP・PLM・MES・OPC UA 投資を活かした接続設計が具体化されています。
+こうしたモジュール化を現場へ押し出した駆動力は、理念だけではありません。PCF（製品カーボンフットプリント）の算定や、EU のデジタル製品パスポート（DPP）といった規制・取引要件が「サプライチェーンを跨いで証跡付きデータを渡さなければならない」という実務上の強制力を生み、参照モデルを実運用スタックへと鍛え上げました。実際、[Catena-X と OPC Foundation の統合アーキテクチャ白書](https://catena-x.net/wp-content/uploads/2025/08/OPCF-Catena-X-Architecture-Whitepaper-v1.0.pdf)でも、Factory-X においてショップフロアとデータスペースをつなぐ統合概念 [MX Port](https://factory-x.org/)（Discovery / Access & Usage Control / Gate / Converter / Adapter の 5 層）が整理され、既存の ERP・PLM・MES・OPC UA 投資を活かした接続設計が具体化されています。
 
 ## SAP と Siemens の製品思想に表れる「境界を明文化する」設計
 
@@ -65,7 +65,7 @@ ERP やサプライチェーン管理を軸とする SAP にとって、かつ�
 
 一方、工場のオートメーション機器・制御（OT）と PLM を両輪に持つ Siemens が向き合うのは、現場の無数の機械・設備・部品と、クラウドや AI を含む IT 領域の断絶です。
 
-Siemens は、RAMI 4.0 と AAS を基盤に、ハードウェア製品や設備の仕様・状態・インターフェースを標準化されたデジタルツインとして外へ公開する取り組みを進めています。さらに Siemens Xcelerator の中核ポートフォリオである [Industrial Operations X](https://www.siemens.com/global/en/products/automation/topic-areas/industrial-operations-x.html) では、固定的な自動生産から適応型・モジュール型・データ駆動型の生産へ移行するため、フィールド・エッジ・クラウドを貫く IT/OT コンバージェンスを掲げています。ここでは、個々の設備の内部制御ロジックを画一化するのではなく、AAS サブモデルやオープン API によって **アセットの境界を明文化し、ソフトウェア開発手法と同じようにモジュールとして組み替えられる状態を作ること** を狙っています。
+Siemens は、RAMI 4.0 と AAS を基盤に、ハードウェア製品や設備の仕様・状態・インターフェースを標準化されたデジタルツインとして外へ公開する取り組みを進めています。加えて Siemens Xcelerator の中核ポートフォリオである [Industrial Operations X](https://www.siemens.com/global/en/products/automation/topic-areas/industrial-operations-x.html) では、固定的な自動生産から適応型・モジュール型・データ駆動型の生産へ移行するため、フィールド・エッジ・クラウドを貫く IT/OT コンバージェンスを掲げています。ここでは、個々の設備の内部制御ロジックを画一化するのではなく、AAS サブモデルやオープン API によって **アセットの境界を明文化し、ソフトウェア開発手法と同じようにモジュールとして組み替えられる状態を作ること** を狙っています。
 
 ### 両社に共通するドイツ的システム設計
 
@@ -81,13 +81,13 @@ SAP が担う「企業間契約・DSP の境界」と、Siemens が担う「OT/I
 
 従来の海外大手ベンダー主導の PLM は、設計（CAD/PDM）を上流から下流へ厳格に流す分業モデルを前提とする場合が多く、日本の製造現場が持つ「設計と生産技術・工場設備のあいだを何度も往復して作り込む」慣習と噛み合いにくい面がありました。これに対し IVI が一貫して掲げてきたのが「ゆるやかな標準」です。
 
-ゆるやかな標準の発想は明快です。業務やデータベースを 100% 画一化するのではなく、**他社や他部門と共通化すべき協調領域（約 8 割）を軽量な標準モデルでつなぎ、現場固有の治具条件や暗黙知のすり合わせといった競争領域（残り約 2 割、「最後のネジ止め」にあたる部分）は各社の強みとして残す** というアプローチです。
+ゆるやかな標準の発想は明快です。西岡氏が 2016 年のインタビューで「全体の 8 割ぐらいをつなげられて、最後のネジ止め部分は自分たちでやれる」と語ったように、業務やデータベースを 100% 画一化するのではなく、**他社や他部門と共通化すべき協調領域（約 8 割）を軽量な標準モデルでつなぎ、現場固有の治具条件や暗黙知のすり合わせといった競争領域（残り約 2 割）は各社の強みとして残す** というアプローチを採っています。
 
 Lean PLM ではこの思想を具体的なデータ構造へ落とし込み、製品構成の BOM（Bill of Materials）、製造工程の BOP（Bill of Process）、そして工場設備・治工具の BOA（Bill of Assets）の三者を双方向に結びつけます。設計から生産への一方通行ではなく、設備制約や環境・循環型社会の要件を設計側へ戻せる構造を、巨大なモノリシック PLM に頼らず軽量に作ろうとする点に特徴があります。この仕様はハノーバーメッセの場でも発表され、欧州の標準化動向と対話する日本発の提案として位置づけられています。
 
 ### IPA の Open Data Spaces：DPQM と Linux Foundation 合流
 
-一方、企業間・異業種間のデータ連携基盤として IPA デジタルアーキテクチャ・デザインセンター（DADC）が 2026年4月に設計思想を公開した [Why Open Dataspaces: 設計思想とアーキテクチャパラダイム](https://www.ipa.go.jp/digital/architecture/reports/open-dataspaces-design-philosophy.html)（著：津田通隆氏）は、データスペースを別の角度から再定義しています。
+一方、企業間・異業種間のデータ連携基盤として IPA デジタルアーキテクチャ・デザインセンター（DADC、なお同組織は 2026年8月1日以降「デジタル＆AIシステムズ・デザインセンター」へ改編）が 2026年4月に設計思想を公開した [Why Open Dataspaces: 設計思想とアーキテクチャパラダイム](https://www.ipa.go.jp/digital/architecture/reports/open-dataspaces-design-philosophy.html)（著：津田通隆氏）は、データスペースを別の角度から再定義しています。
 
 ODS の設計指針で特徴的なのは、フルスイートの仕様適合を参加企業に一括で強制しない「必要最小限（Minimal Yet Viable）」の原則です。同書では次のように述べられています。
 
@@ -99,6 +99,8 @@ ODS の設計指針で特徴的なのは、フルスイートの仕様適合を�
 
 > Open Dataspaces では、データメッシュの AQ である Data Product の相互運用性の問題を解決するため、Data Product と表裏一体の関係性である「Ontology Product」という概念を新たに導入し、Data Product と Ontology Product を併せて構成単位の AQ とする。（中略）Open Dataspaces において導入されたこの AQ のパラダイムを Double-Product Quanta Model（DPQM）と呼称する。
 
+この二層構造における前提の使い分けについて、同書は次のように整理しています。
+
 > 従って、Open Dataspaces では、Ontology Product で OWA を前提としながら、Data Product で CWA を選択的に導入するという二層構造を取っている。
 
 ここでいう OWA（Open World Assumption：開世界仮説）は「記述されていない事実を直ちに偽とはみなさず、意味の拡張を許容する前提」であり、CWA（Closed World Assumption：閉世界仮説）は「定義に無いものや欠損をエラーとして厳格に検証する前提」です。製造業でこの分離が意味を持つ理由として、同書は次の事実を挙げています。
@@ -107,11 +109,11 @@ ODS の設計指針で特徴的なのは、フルスイートの仕様適合を�
 
 従来の情報システムではデータ構造と意味が単一のスキーマに混在していたため、品質基準や規制の意味が変わるたびに過去データや下流アプリケーションへ改修が連鎖しました。DPQM は「長期に安定するデータ構造（Data Product）」と「変化し続ける意味（Ontology Product）」を切り離すことで、この連鎖を断ち切ろうとしています。
 
-さらに 2026年12月7日、IPA と The Linux Foundation は、この ODS の仕様と OSS 群を特定ベンダーや特定国に依存しない中立的なガバナンスの下で運営するため、Linux Foundation 傘下の Directed Fund として「Open Data Spaces Foundation（仮称）」を設立する覚書（MOU）を締結しました（[IPA プレスリリース](https://www.ipa.go.jp/pressrelease/2026/press20261207.html)）。欧州の Eclipse Foundation 系エコシステムと並び立つ形で、日本発のアーキテクチャ思想が国際的な中立 OSS 基盤へ接続されました。
+そして 2026年12月7日、IPA と The Linux Foundation は、この ODS の仕様と OSS 群を特定ベンダーや特定国に依存しない中立的なガバナンスの下で運営するため、Linux Foundation 傘下の Directed Fund として「Open Data Spaces Foundation（仮称）」を設立する覚書（MOU）を締結しました（[IPA プレスリリース](https://www.ipa.go.jp/pressrelease/2026/press20261207.html)）。欧州の Eclipse Foundation 系エコシステムと並び立つ形で、日本発のアーキテクチャ思想が国際的な中立 OSS 基盤へ接続されました。
 
 ![日独の産業データ空間・PLM アーキテクチャ対応マップ](/images/2026-12-13-jp-de-dataspace-architecture-map.svg)
 
-## 単一規格への統合ではなく「中間層での共存」になる理由
+## 日独の産業構造はデータ空間の設計をどう分けたのか
 
 ここまで並べると、日独の違いを「ドイツはデジタルで進んでおり、日本はアナログで遅れている」といった紋切り型で片付けるのがいかに不正確かが分かります。両者の違いはデジタル化の遅速ではなく、産業構造とものづくりの競争力の源泉の違いから自然に生じた設計選択の差です。
 
@@ -131,30 +133,27 @@ ODS の設計指針で特徴的なのは、フルスイートの仕様適合を�
 
 これは机上の整理ではなく、私が開発している [Ontographia](https://github.com/edgesentry/ontographia) の実機検証でも同じ構造の重要性を確かめました。Ontographia は ODS や Catena-X とは独立した社内の知識グラフ問い合わせ向け OSS ですが、LLM に生の Cypher クエリを書かせず、質問の意図を表す Intent JSON だけを出力させ、Rust 製の決定論的パイプラインでオントロジーと照合・検証してからパラメータ化 Cypher を組み立てます。
 
-実際に公開パッケージ（`ontographia[llm]==0.1.6`）を Gemini 3.7 Flash とローカルの Neo4j につないで end-to-end で流した検証（[検証ログ](https://github.com/edgesentry/ontographia/tree/main/examples/e2e/v0.1.6-gemini)）では、次のような挙動を確認しています。
+実際に公開パッケージ（`ontographia[llm]==0.1.6`）を Gemini 3.7 Flash とローカルの Neo4j につないで end-to-end で流した検証（[CLI 検証ログ](https://github.com/edgesentry/ontographia/blob/main/examples/e2e/v0.1.6-gemini/cli_run2_output.txt)）では、次のような挙動を確認しています。
 
 ```text
-[LLM が出力した Intent JSON の一部]
-  property: "name激as_name"   # name と as_name の間に無関係な文字が混入した未知プロパティ名
-
-[決定論的バリデーション（オントロジー照合）]
-  -> 判定: REJECT（オントロジー定義に存在しないプロパティ名）
-  -> 結果: Cypher は発行されず、不正なクエリは Neo4j へ到達する前に遮断
+[Ontographia CLI（v0.1.6 / Gemini 3.7 Flash）の検証結果]
+  エラー: validation error: unknown property 'name Chad - wait, fix to name: supplier_name' on class 'Supplier'
+  結果: Cypher は発行されず、不正なクエリは Neo4j へ到達する前に遮断
 ```
 
-もちろん、この種の検証には明確な限界もあります。スキーマ検証が止められるのは「オントロジーに存在しない名前や型不整合」に限られ、オントロジーに実在する別のプロパティを誤って選んでしまった場合（サイレント誤答）や、元のデータ自体の事実誤認までは防げません。また、日独のデータスペース相互運用においても、語彙マッピングの維持コストや、中小サプライヤーがコネクタやポリシー管理を運用する負荷、企業間の契約実務の摩擦は現実の壁として残ります。
+もちろん、この種の検証には明確な限界もあります。スキーマ検証が止められるのは「オントロジーに存在しない名前や型不整合」に限られ、オントロジーに実在する別のプロパティを誤って選んでしまった場合（サイレント誤答）や、元のデータ自体の事実誤認までは防げません。また、日独のデータスペース相互運用では、語彙マッピングの維持コストや、中小サプライヤーがコネクタやポリシー管理を運用する負荷、企業間の契約実務の摩擦が現実の壁として残ります。
 
 それでも、**「境界の内側では自然言語や現場固有のモデルで柔軟性を保ち、境界を跨ぐ直前だけはオントロジー制約で決定論的に検証して証跡を残す」** という分離は、AI エージェントが製造データへアクセスする時代において、日独どちらのエコシステムと接続する場合にも共通する土台になります。
 
-## 現場のアーキテクチャ設計へ持ち帰る3つの視点
+## 設計レビューで確認したい 3 つの判断基準
 
-日独の仕様進化と製造業文化の対比は、国際標準の動向を追うだけでなく、自社内の PLM・SPDM・知識グラフ・データ基盤を設計する際にもそのまま指針になります。明日のアーキテクチャ判断へ持ち帰れる視点は次の 3 つです。
+自社内の PLM・SPDM・知識グラフ・データ基盤を設計する際、日独の仕様対比は次の 3 つの判断基準としてそのまま使えます。
 
-1. **長期に安定するデータ構造と、変化し続ける意味を分離する**
-   部品・設備・工程の物理的なデータ構造に、品質基準や規制ごとの解釈を直接埋め込むと、ルールが変わるたびにスキーマ改修が全社へ波及します。ODS の DPQM が示すように、データの器（Data Product）と意味の定義（Ontology Product / サブモデル）を疎結合に分けておくと、将来の規制変更や AI 活用に耐える基盤になります。
+1. **「器のスキーマ変更」と「意味の改訂」を別のリポジトリ／ライフサイクルに分けているか**
+   部品・設備・工程の物理的なデータ構造（Data Product）に、品質基準や法規制ごとの解釈（Ontology Product / サブモデル）を直接埋め込むと、規制改訂のたびに下流の集計やアプリケーションまで改修が連鎖します。意味の定義だけを独立して更新できる境界を用意しておくと、既存データを壊さずに新しい規制や AI 活用へ対応できます。
 
-2. **ツール選定より先に「8 割の協調領域」と「2 割の競争領域」の境界を引く**
-   巨大な単一プラットフォームへ全業務を押し込もうとすると、現場のすり合わせノウハウがこぼれ落ちるか、逆にカスタマイズ地獄に陥ります。IVI の Lean PLM が示すように、BOM・BOP・BOA のうち外部や他部門と共通言語でつなぐ 8 割と、現場固有の調整力として内部に留める 2 割の境界を先に定義することが、過剰なシステム投資を防ぐ近道になります。
+2. **システム導入の前に「共通化する 8 割」と「現場に残す 2 割」の線引きを合意しているか**
+   BOM・BOP・BOA のすべてを単一の標準スキーマへ押し込めば、現場のすり合わせノウハウが失われるか、過度なカスタマイズで保守不能になります。外部や他部門と受け渡す項目だけを最小限の標準（8 割）として切り出し、加工条件や治具調整（2 割）は現場の裁量に残す線引きを先に決めることが、投資対効果を決めます。
 
-3. **組織・システム境界には決定論的な検証ガードレールを配置する**
-   生成 AI や自由形式のデータ連携は探索には便利ですが、品質保証やサプライチェーンのトレーサビリティでは「検証済みの証跡」が求められます。欧州の SAMM（SHACL）や DSP（ODRL）、あるいは知識グラフの Intent 検証のように、境界を通過するデータとクエリだけはオントロジー制約と利用ポリシーで決定論的に検証する層を挟むことで、柔軟性と信頼性を両立できます。
+3. **LLM や自由形式データの出口に、決定論的バリデータを挟んでいるか**
+   生成 AI による意図解釈や検索は探索には有効ですが、品質保証やサプライチェーン証跡の経路ではそのまま DB や相手先システムへ通せません。境界を通過する直前に、SHACL・ODRL・オントロジー照合といった決定論的な検証層を置き、未知語や契約違反を実行前に止める設計にしておくことで、柔軟性と監査可能性を両立できます。
