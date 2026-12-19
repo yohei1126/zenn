@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 368" width="760" height="368" role="img" aria-labelledby="title desc">
+  <title id="title">V 字モデルにおける双方向フィードバックのデータ分断</title>
+  <desc id="desc">標準的なV字モデルの左側（定義・分解）と右側（検証・品質保証）の間で、左から右の確認だけでなく右から左への評価フィードバックもデータで辿れず人手照合になる構造を示す図</desc>
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; }
+      .title { font: 700 18.2px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #0f172a; }
+      .subtitle { font: 400 12px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #475569; }
+      .section-box { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; stroke-dasharray: 5 3; }
+      .side-lbl-l { font: 700 11.4px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #1e3a8a; }
+      .side-lbl-r { font: 700 11.4px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #0f766e; }
+      .node-l { fill: #eff6ff; stroke: #1e3a8a; stroke-width: 1.5; }
+      .node-r { fill: #f0fdfa; stroke: #0f766e; stroke-width: 1.5; }
+      .node-b { fill: #f1f5f9; stroke: #64748b; stroke-width: 1.4; }
+      .node-title-l { font: 700 12px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #1e3a8a; }
+      .node-title-r { font: 700 12px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #0f766e; }
+      .node-title-b { font: 700 11.6px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #334155; }
+      .node-sub { font: 400 10.3px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #475569; }
+      .v-line-l { stroke: #1e3a8a; stroke-width: 1.9; fill: none; }
+      .v-line-r { stroke: #0f766e; stroke-width: 1.9; fill: none; }
+      .cut-line { stroke: #dc2626; stroke-width: 1.6; stroke-dasharray: 4 3; fill: none; }
+      .cut-badge { fill: #fef2f2; stroke: #fca5a5; stroke-width: 1.1; }
+      .cut-badge-txt { font: 700 10px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #b91c1c; }
+      .dir-lbl { font: 600 9.8px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #64748b; }
+      .bottom-box { fill: #fef2f2; stroke: #fca5a5; stroke-width: 1.4; }
+      .bottom-title { font: 700 12.2px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #991b1b; }
+      .bottom-body { font: 400 11.2px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #1e293b; }
+    </style>
+    <marker id="arr-navy" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto">
+      <polygon points="0 0, 7 3, 0 6" fill="#1e3a8a"/>
+    </marker>
+    <marker id="arr-teal" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto">
+      <polygon points="0 0, 7 3, 0 6" fill="#0f766e"/>
+    </marker>
+    <marker id="arr-red-r" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+      <polygon points="0 0, 7 2.5, 0 5" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-red-l" markerWidth="7" markerHeight="5" refX="1" refY="2.5" orient="auto">
+      <polygon points="7 0, 0 2.5, 7 5" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="752" height="360" rx="12" class="bg"/>
+  <text x="28" y="36" class="title">V 字モデルにおける双方向フィードバックのデータ分断</text>
+  <text x="28" y="57" class="subtitle">左→右の確認だけでなく、右→左の評価フィードバックもデータで辿れない構造</text>
+
+  <!-- Main V-model box -->
+  <rect x="24" y="72" width="712" height="218" rx="10" class="section-box"/>
+  <text x="40" y="93" class="side-lbl-l">左：定義・分解（要件・設計）</text>
+  <text x="720" y="93" text-anchor="end" class="side-lbl-r">右：検証・品質保証（V&amp;V）</text>
+
+  <rect x="282" y="80" width="196" height="20" rx="10" class="cut-badge"/>
+  <text x="380" y="94" text-anchor="middle" class="cut-badge-txt">双方向ともデータで辿れない（×）</text>
+
+  <!-- Left V-model arrows -->
+  <path d="M 118 148 L 154 162" class="v-line-l" marker-end="url(#arr-navy)"/>
+  <path d="M 186 206 L 222 220" class="v-line-l" marker-end="url(#arr-navy)"/>
+  <path d="M 284 262 L 320 268" class="v-line-l" marker-end="url(#arr-navy)"/>
+
+  <!-- Right V-model arrows -->
+  <path d="M 440 268 L 476 262" class="v-line-r" marker-end="url(#arr-teal)"/>
+  <path d="M 538 220 L 574 206" class="v-line-r" marker-end="url(#arr-teal)"/>
+  <path d="M 606 162 L 642 148" class="v-line-r" marker-end="url(#arr-teal)"/>
+
+  <!-- Left Nodes -->
+  <rect x="38" y="106" width="206" height="42" rx="7" class="node-l"/>
+  <text x="50" y="124" class="node-title-l">要件定義</text>
+  <text x="50" y="139" class="node-sub">仕様・法規・性能目標</text>
+
+  <rect x="82" y="164" width="206" height="42" rx="7" class="node-l"/>
+  <text x="94" y="182" class="node-title-l">システム設計・部品表（BOM）</text>
+  <text x="94" y="197" class="node-sub">構成管理・フロントローディング</text>
+
+  <rect x="126" y="220" width="206" height="42" rx="7" class="node-l"/>
+  <text x="138" y="238" class="node-title-l">詳細設計・変更（ECN/ECO）</text>
+  <text x="138" y="253" class="node-sub">適用版・関連部品・設計意図</text>
+
+  <!-- Right Nodes -->
+  <rect x="516" y="106" width="206" height="42" rx="7" class="node-r"/>
+  <text x="528" y="124" class="node-title-r">品質保証・妥当性確認（QA）</text>
+  <text x="528" y="139" class="node-sub">合否判定・監査証跡・市場適合</text>
+
+  <rect x="472" y="164" width="206" height="42" rx="7" class="node-r"/>
+  <text x="484" y="182" class="node-title-r">物理テスト・評価結果</text>
+  <text x="484" y="197" class="node-sub">試験データ・計測履歴・不具合</text>
+
+  <rect x="428" y="220" width="206" height="42" rx="7" class="node-r"/>
+  <text x="440" y="238" class="node-title-r">仮想評価・解析検証（V&amp;V）</text>
+  <text x="440" y="253" class="node-sub">解析結果・再現条件の確認</text>
+
+  <!-- Center Bottom Node -->
+  <rect x="322" y="254" width="116" height="28" rx="6" class="node-b"/>
+  <text x="380" y="272" text-anchor="middle" class="node-title-b">試作・実装</text>
+
+  <!-- Bidirectional disconnected links -->
+  <!-- Row 1 -->
+  <line x1="246" y1="122" x2="365" y2="122" class="cut-line"/>
+  <line x1="395" y1="122" x2="514" y2="122" class="cut-line" marker-end="url(#arr-red-r)"/>
+  <line x1="514" y1="133" x2="395" y2="133" class="cut-line"/>
+  <line x1="365" y1="133" x2="246" y2="133" class="cut-line" marker-end="url(#arr-red-l)"/>
+  <circle cx="380" cy="127.5" r="10" fill="#ffffff" stroke="#dc2626" stroke-width="1.3"/>
+  <path d="M 376 123.5 L 384 131.5 M 384 123.5 L 376 131.5" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="306" y="117" text-anchor="middle" class="dir-lbl">影響確認 →</text>
+  <text x="454" y="144" text-anchor="middle" class="dir-lbl">← 評価フィードバック</text>
+
+  <!-- Row 2 -->
+  <line x1="290" y1="180" x2="365" y2="180" class="cut-line"/>
+  <line x1="395" y1="180" x2="470" y2="180" class="cut-line" marker-end="url(#arr-red-r)"/>
+  <line x1="470" y1="191" x2="395" y2="191" class="cut-line"/>
+  <line x1="365" y1="191" x2="290" y2="191" class="cut-line" marker-end="url(#arr-red-l)"/>
+  <circle cx="380" cy="185.5" r="10" fill="#ffffff" stroke="#dc2626" stroke-width="1.3"/>
+  <path d="M 376 181.5 L 384 189.5 M 384 181.5 L 376 189.5" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="326" y="175" text-anchor="middle" class="dir-lbl">検証依頼 →</text>
+  <text x="428" y="203" text-anchor="middle" class="dir-lbl">← 不具合・手戻り</text>
+
+  <!-- Row 3 -->
+  <line x1="334" y1="234" x2="366" y2="234" class="cut-line"/>
+  <line x1="394" y1="234" x2="426" y2="234" class="cut-line" marker-end="url(#arr-red-r)"/>
+  <line x1="426" y1="244" x2="394" y2="244" class="cut-line"/>
+  <line x1="366" y1="244" x2="334" y2="244" class="cut-line" marker-end="url(#arr-red-l)"/>
+  <circle cx="380" cy="239" r="9.5" fill="#ffffff" stroke="#dc2626" stroke-width="1.3"/>
+  <path d="M 376.5 235.5 L 383.5 242.5 M 383.5 235.5 L 376.5 242.5" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- Bottom takeaway -->
+  <rect x="24" y="304" width="712" height="50" rx="8" class="bottom-box"/>
+  <text x="42" y="325" class="bottom-title">設計変更（左→右）と評価フィードバック（右→左）のたびに人手照合が発生</text>
+  <text x="42" y="343" class="bottom-body">部門間で ID・版・根拠が結び付いていないため、影響範囲の確認と手戻りの原因特定に待ち時間が生じます。</text>
+</svg>

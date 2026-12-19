@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="760" height="400" role="img" aria-labelledby="title desc">
+  <title id="title">マニュファクチャリングチェーンにおける4領域とデータ連携の壁</title>
+  <desc id="desc">2026年版ものづくり白書 第1部第4章第3節が整理する4つのチェーン（エンジニアリング、サプライ、プロダクション、サービス）と、チェーン内にとどまるデータ連携を横断的に繋ぐ課題を示す図</desc>
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; }
+      .title { font: 700 18.5px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #0f172a; }
+      .subtitle { font: 400 12.2px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #475569; }
+      .card { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.3; }
+      .hdr-eng { fill: #1e3a8a; }
+      .hdr-sup { fill: #0f766e; }
+      .hdr-prd { fill: #b45309; }
+      .hdr-srv { fill: #6d28d9; }
+      .hdr-txt { font: 700 12.5px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #ffffff; }
+      .hdr-sub { font: 400 10.2px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #e2e8f0; }
+      .body { font: 400 11.2px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #334155; }
+      .tag-ok { fill: #ecfdf5; stroke: #6ee7b7; stroke-width: 1; }
+      .tag-ok-txt { font: 600 10.2px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #047857; }
+      .wall { stroke: #dc2626; stroke-width: 1.8; stroke-dasharray: 4 3; }
+      .wall-pill { fill: #fef2f2; stroke: #fca5a5; stroke-width: 1; }
+      .wall-txt { font: 700 9.8px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #b91c1c; }
+      .bottom-box { fill: #eff6ff; stroke: #60a5fa; stroke-width: 1.4; }
+      .bottom-title { font: 700 13px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #1e3a8a; }
+      .bottom-body { font: 400 11.3px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #1e293b; }
+      .cross-arr { stroke: #2563eb; stroke-width: 2.2; fill: none; }
+    </style>
+    <marker id="arr-blue-r" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-blue-l" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto">
+      <polygon points="8 0, 0 3, 8 6" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="752" height="392" rx="12" class="bg"/>
+  <text x="28" y="38" class="title">マニュファクチャリングチェーンの 4 領域とデータ連携の壁</text>
+  <text x="28" y="59" class="subtitle">2026年版ものづくり白書（第1部 第4章 第3節）の構成をもとに整理した概念図</text>
+
+  <!-- Card 1: Engineering Chain -->
+  <rect x="24" y="84" width="160" height="176" rx="8" class="card"/>
+  <rect x="24" y="84" width="160" height="44" rx="8" class="hdr-eng"/>
+  <rect x="24" y="114" width="160" height="14" class="hdr-eng"/>
+  <text x="104" y="104" text-anchor="middle" class="hdr-txt">エンジニアリング</text>
+  <text x="104" y="120" text-anchor="middle" class="hdr-sub">Engineering Chain</text>
+  <text x="36" y="150" class="body">・要件定義・設計</text>
+  <text x="36" y="168" class="body">・CAD / BOM / ECN</text>
+  <text x="36" y="186" class="body">・解析・vCAE・試験</text>
+  <text x="36" y="204" class="body">・設計変更履歴</text>
+  <rect x="36" y="224" width="136" height="24" rx="5" class="tag-ok"/>
+  <text x="104" y="240" text-anchor="middle" class="tag-ok-txt">チェーン内改善は進行</text>
+
+  <!-- Wall 1-2 -->
+  <line x1="196" y1="90" x2="196" y2="256" class="wall"/>
+  <rect x="182" y="160" width="28" height="20" rx="4" class="wall-pill"/>
+  <text x="196" y="174" text-anchor="middle" class="wall-txt">壁</text>
+
+  <!-- Card 2: Supply Chain -->
+  <rect x="208" y="84" width="160" height="176" rx="8" class="card"/>
+  <rect x="208" y="84" width="160" height="44" rx="8" class="hdr-sup"/>
+  <rect x="208" y="114" width="160" height="14" class="hdr-sup"/>
+  <text x="288" y="104" text-anchor="middle" class="hdr-txt">サプライ</text>
+  <text x="288" y="120" text-anchor="middle" class="hdr-sub">Supply Chain</text>
+  <text x="220" y="150" class="body">・材料調達・発注</text>
+  <text x="220" y="168" class="body">・在庫管理・物流</text>
+  <text x="220" y="186" class="body">・Tier 1〜N 連携</text>
+  <text x="220" y="204" class="body">・納期・供給リスク</text>
+  <rect x="220" y="224" width="136" height="24" rx="5" class="tag-ok"/>
+  <text x="288" y="240" text-anchor="middle" class="tag-ok-txt">チェーン内改善は進行</text>
+
+  <!-- Wall 2-3 -->
+  <line x1="380" y1="90" x2="380" y2="256" class="wall"/>
+  <rect x="366" y="160" width="28" height="20" rx="4" class="wall-pill"/>
+  <text x="380" y="174" text-anchor="middle" class="wall-txt">壁</text>
+
+  <!-- Card 3: Production Chain -->
+  <rect x="392" y="84" width="160" height="176" rx="8" class="card"/>
+  <rect x="392" y="84" width="160" height="44" rx="8" class="hdr-prd"/>
+  <rect x="392" y="114" width="160" height="14" class="hdr-prd"/>
+  <text x="472" y="104" text-anchor="middle" class="hdr-txt">プロダクション</text>
+  <text x="472" y="120" text-anchor="middle" class="hdr-sub">Production Chain</text>
+  <text x="404" y="150" class="body">・工場の加工・組立</text>
+  <text x="404" y="168" class="body">・設備稼働・保全</text>
+  <text x="404" y="186" class="body">・現場ノウハウ・OT</text>
+  <text x="404" y="204" class="body">・工程品質・検査</text>
+  <rect x="404" y="224" width="136" height="24" rx="5" class="tag-ok"/>
+  <text x="472" y="240" text-anchor="middle" class="tag-ok-txt">チェーン内改善は進行</text>
+
+  <!-- Wall 3-4 -->
+  <line x1="564" y1="90" x2="564" y2="256" class="wall"/>
+  <rect x="550" y="160" width="28" height="20" rx="4" class="wall-pill"/>
+  <text x="564" y="174" text-anchor="middle" class="wall-txt">壁</text>
+
+  <!-- Card 4: Service Chain -->
+  <rect x="576" y="84" width="160" height="176" rx="8" class="card"/>
+  <rect x="576" y="84" width="160" height="44" rx="8" class="hdr-srv"/>
+  <rect x="576" y="114" width="160" height="14" class="hdr-srv"/>
+  <text x="656" y="104" text-anchor="middle" class="hdr-txt">サービス</text>
+  <text x="656" y="120" text-anchor="middle" class="hdr-sub">Service Chain</text>
+  <text x="588" y="150" class="body">・顧客接点・運用</text>
+  <text x="588" y="168" class="body">・保守・故障履歴</text>
+  <text x="588" y="186" class="body">・フィールド品質</text>
+  <text x="588" y="204" class="body">・改善・新事業企画</text>
+  <rect x="588" y="224" width="136" height="24" rx="5" class="tag-ok"/>
+  <text x="656" y="240" text-anchor="middle" class="tag-ok-txt">チェーン内改善は進行</text>
+
+  <!-- Bidirectional Cross-Chain Arrow -->
+  <path d="M 36 286 L 724 286" class="cross-arr" marker-start="url(#arr-blue-l)" marker-end="url(#arr-blue-r)"/>
+  <rect x="234" y="274" width="292" height="24" rx="12" fill="#2563eb"/>
+  <text x="380" y="290" text-anchor="middle" style="font: 700 11.2px 'Hiragino Sans', sans-serif; fill: #ffffff;">目指す姿：チェーン間を横断するデータ連携</text>
+
+  <!-- Bottom takeaway -->
+  <rect x="24" y="314" width="712" height="64" rx="8" class="bottom-box"/>
+  <text x="42" y="337" class="bottom-title">なぜ「横断連携」と「AIの安全な接続」が課題か</text>
+  <text x="42" y="356" class="bottom-body">個々の工程（チェーン内）では効率化が進んでも、チェーンをまたいだ ID・意味・出典の接続が不足していると、</text>
+  <text x="42" y="372" class="bottom-body">設計変更の影響確認や市場故障の逆引きに人手がかかり、全体最適・AI 活用・事業多角化へ進みにくくなります。</text>
+</svg>
