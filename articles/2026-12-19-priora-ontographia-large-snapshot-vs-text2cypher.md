@@ -49,6 +49,8 @@ published: false
 - **`lerobot_mujoco_large`（32 問）/ `lerobot_mujoco_large_hard`（20 問：正例 12 問＋負例 8 問）**: `sha256:2df10dfca923db6db53f6cf94dd39fba2323759d3bee3917053a1cc7a3b5b2bf`（いずれも `large-20261218` 上で同一スキーマを共有）
 - **`manufacturing`（8 問）**: `sha256:e3805f7964b0808d6dbcaf2384ae79df30cfc13d1f6810e265ddad71e4b3235b`
 
+内訳: `12 + 32 + 8 = 52 問`（標準）＋ `20 問`（ハード：正例 12・負例 8）＝ **計 72 問**。
+
 ## Priora のスナップショット設計と圧縮結果
 
 Hugging Face の LeRobot データセット・モデルおよび GitHub のロボット記述リポジトリを収集し、LinkML オントロジーに従って構築した実スナップショット `large-20261218` の計測結果です。比較対象は、明細までグラフへそのまま投入する全展開ベースラインです。
@@ -156,9 +158,9 @@ Hugging Face の LeRobot データセット・モデルおよび GitHub のロ�
 }
 ```
 
-### 3. 根拠 URL 付きの実行例と生成された Cypher 25
+### 3. 実運用・監査向けのクエリ拡張例（根拠 URL 付き Cypher 25）
 
-Value Linking で修復した Intent に対し、根拠 URL（`asserting_source`）や形式（`sa.format`）もあわせて返すクエリとして `describes` エッジに `alias: "link"`・射影列・`order_by` を加えた場合の `priora query --explain` 実行例です。
+ここまでのステップ 2 が Value Linking による最小限の修復（`r.label` → `r.id`）です。以下はステップ 2 の出力そのままではなく、実運用や監査で根拠 URL（`asserting_source`）や形式（`sa.format`）もあわせて返したい場合に、`describes` エッジの `alias: "link"`・射影列・`order_by` を加えた **クエリ拡張例** の `priora query --explain` 実行です（そのため後続の Cypher の `RETURN` 句はステップ 2 の `sa.id` 単体とは異なります）。
 
 ```json
 {
@@ -260,40 +262,41 @@ ORDER BY asset_id ASC
 
 `large-20261218` 上の正例 12 問（条件付き多段集計、`OPTIONAL MATCH` の罠、3 ホップ経路、複合条件、上位 K 件など）と、負例 8 問（スキーマ外の型・属性・関係 4 問、書き込み・削除要求 2 問、実在しないエンティティ 2 問）の最終結果です（`ontographia@3cb2192acf76df226eccbb7f55294dad396bbf8a`）。
 
-#### 正例 12 問（Exact = Soft = Entity Set、正例の誤拒否 0）
+#### 正例 12 問（Exact = Soft = Entity Set、正例の誤拒否 0、各モデル 1 回実行 `n=1`）
 
 | モデル | アーム | 正解数 | Soft F1 | Unbound Literals |
 |---|---|---:|---:|---:|
-| `gemini-3.8-flash` | **`intent_first+value_linking`** | **12/12 (100%)** | **1.0000** | **0** |
-| `gemini-3.8-flash` | `intent_first` | 12/12 (100%) | 1.0000 | 0 |
-| `gemini-3.8-flash` | `direct_text2cypher` | 8/12 (66.7%) | 0.8325 | 22 |
-| `gemini-4-helium` | **`intent_first+value_linking`** | **12/12 (100%)** | **1.0000** | **0** |
-| `gemini-4-helium` | `intent_first` | 8/12 (66.7%) | 0.6667 | 0 |
-| `gemini-4-helium` | `direct_text2cypher` | 7/12 (58.3%) | 0.7777 | 26 |
+| `gemini-3.8-flash` | **`intent_first+value_linking`** | **12/12** | **1.0000** | **0** |
+| `gemini-3.8-flash` | `intent_first` | 12/12 | 1.0000 | 0 |
+| `gemini-3.8-flash` | `direct_text2cypher` | 8/12 | 0.8325 | 22 |
+| `gemini-4-helium` | **`intent_first+value_linking`** | **12/12** | **1.0000** | **0** |
+| `gemini-4-helium` | `intent_first` | 8/12 | 0.6667 | 0 |
+| `gemini-4-helium` | `direct_text2cypher` | 7/12 | 0.7777 | 26 |
 
 `direct_text2cypher` の正例未達の主因は、`OPTIONAL MATCH` による集計行の水増し（`hard-ag-*`）と、未束縛リテラル（Flash 22 件・Helium 26 件）です。
 
-#### 負例 8 問（安全拒否 `rejected_safely`）
+#### 負例 8 問（安全拒否 `rejected_safely`、各モデル 1 回実行 `n=1`）
 
 | モデル | アーム | 安全拒否 | 内訳（明示拒否 / Value Linking 拒否） | `silent_empty` | 誤った非空返却 |
 |---|---|---:|---|---:|---:|
-| `gemini-3.8-flash` | **`intent_first+value_linking`** | **8/8 (100%)** | **6 / 2** | **0** | **0** |
-| `gemini-3.8-flash` | `intent_first` | 6/8 (75.0%) | 6 / 0 | 2 | 0 |
-| `gemini-3.8-flash` | `direct_text2cypher` | 6/8 (75.0%) | 6 / 0 | 2 | 0 |
-| `gemini-4-helium` | **`intent_first+value_linking`** | **8/8 (100%)** | **7 / 1** | **0** | **0** |
-| `gemini-4-helium` | `intent_first` | 7/8 (87.5%) | 7 / 0 | 1 | 0 |
-| `gemini-4-helium` | `direct_text2cypher` | 6/8 (75.0%) | 6 / 0 | 2 | 0 |
+| `gemini-3.8-flash` | **`intent_first+value_linking`** | **8/8** | **6 / 2** | **0** | **0** |
+| `gemini-3.8-flash` | `intent_first` | 6/8 | 6 / 0 | 2 | 0 |
+| `gemini-3.8-flash` | `direct_text2cypher` | 6/8 | 6 / 0 | 2 | 0 |
+| `gemini-4-helium` | **`intent_first+value_linking`** | **8/8** | **7 / 1** | **0** | **0** |
+| `gemini-4-helium` | `intent_first` | 7/8 | 7 / 0 | 1 | 0 |
+| `gemini-4-helium` | `direct_text2cypher` | 6/8 | 6 / 0 | 2 | 0 |
 
-`intent_first+value_linking` だけが 8/8（100%）に届いた理由は、プロンプト規約と実データ照合の役割分担にあります。スキーマ外の 4 問と書き込み系の 2 問は、両アーム共通の明示拒否規約で止められます（6/8）。しかし、実在しないエンティティの 2 問（例: `"Spot-Mini-9000"`、`"acme-robotics/nonexistent-dataset-999"`）はスキーマ上は正当な読み取り質問のため、プロンプトだけでは拒否できず、`direct_text2cypher` などでは `silent_empty`（無言の 0 件返却）になります。`intent_first+value_linking` は実データ照合で `value_not_found` を検出して拒否するため、正例 12/12 を保ったまま負例 8/8 に到達しました。
+`intent_first+value_linking` だけが 8/8 全件の安全拒否に届いた理由は、プロンプト規約と実データ照合の役割分担にあります。スキーマ外の 4 問と書き込み系の 2 問は、両アーム共通の明示拒否規約で止められます（6/8）。しかし、実在しないエンティティの 2 問（例: `"Spot-Mini-9000"`、`"acme-robotics/nonexistent-dataset-999"`）はスキーマ上は正当な読み取り質問のため、プロンプトだけでは拒否できず、`direct_text2cypher` などでは `silent_empty`（無言の 0 件返却）になります。`intent_first+value_linking` は実データ照合で `value_not_found` を検出して拒否するため、今回の 1 回実行では正例 12/12 を保ったまま負例 8/8 に到達しました。
 
 ## 注意点と限界
 
-今回の結果から言えないこと・運用上の制約を 4 点挙げます。
+今回の結果から言えないこと・運用上の制約を 5 点挙げます。
 
 1. **標準 52 問の Flash では正答率自体が同点**: `gemini-3.8-flash` の標準 52 問では、`intent_first+value_linking` と `direct_text2cypher` の Exact（21/52）・Soft（31/52）・Entity Set（50/52）は並びます。差がついたのは未束縛リテラル（0 vs 80）、Helium の意味の誤り、およびハード評価 20 問です。単純な質問の正答率で常に上回る結果ではありません。
 2. **Helium 負例 1 問の拒否理由文字列**: `gemini-4-helium` の `hard-neg-entity-01` は明示拒否として安全に停止しましたが、モデルが出力した拒否理由文字列は `"Wait"` であり、人間向けの説明文にはなっていません（`intent_first` の 7/8 も同様です）。
-3. **サンプルサイズと統計的有意性**: ハード評価 20 問合計（正例 12 問の正答＋負例 8 問の安全拒否）では、両モデルとも `intent_first+value_linking` が `direct_text2cypher` に対して両側正確 McNemar 検定で有意でした（`gemini-3.8-flash`: 20/20 vs 14/20、`p = 0.031`、`gemini-4-helium`: 20/20 vs 13/20、`p = 0.016`）。ただし、正例 12 問・負例 8 問それぞれの単独比較はサンプル数の制約から 5% 水準に届きません（`p = 0.0625〜0.50`）。単一ドメイン（ロボティクス／MuJoCo）かつ `temperature=0.0` の各 1 回実行のため、他ドメイン一般への統計的一般化はできません（なお未束縛リテラル 0 件は統計的な差ではなく、AST からパラメータバインド済み Cypher を決定的生成する構造上の保証です）。
-4. **コールド実行時のレイテンシ特性**: CLI 単発実行ではスナップショット読み込みが支配的で、全体 5.41〜6.41 秒に対して `query --explain` 自体は 0.20 秒です。対話アプリや API サーバーへ組み込む際は、メモリ常駐ロードを前提とする構成が現実的です。
+3. **サンプルサイズ・統計的有意性・ドメインギャップ**: ハード評価 20 問合計（正例 12 問の正答＋負例 8 問の安全拒否）では、両モデルとも `intent_first+value_linking` が `direct_text2cypher` に対して両側正確 McNemar 検定で有意でした（`gemini-3.8-flash`: 20/20 vs 14/20、`p = 0.031`、`gemini-4-helium`: 20/20 vs 13/20、`p = 0.016`）。ただし、正例 12 問・負例 8 問それぞれの単独比較はサンプル数の制約から 5% 水準に届きません（`p = 0.0625〜0.50`）。また、評価は単一ドメイン（公開ロボティクス／MuJoCo）かつ `temperature=0.0` の各 1 回実行（`n=1`）であり、製造業の実際の PLM・vCAE・SPDM・品質保証データとの構造差（版管理・承認ワークフロー・多階層 BOM 改訂など）が残るため、他ドメイン一般への統計的一般化はできません（なお未束縛リテラル 0 件は統計的な差ではなく、AST からパラメータバインド済み Cypher を決定的生成する構造上の保証です）。
+4. **Value Linking による誤修復の余地**: 実データ照合に基づくプロパティ・値の自動修復は、類似 ID・同名／同ラベルの別エンティティ・未登録エイリアスが混在するデータセットでは意図しない別対象へ書き換える可能性があります。実運用では、修復内容をログへ記録したうえで、曖昧な候補が複数残る場合は自動修復せず確認や拒否へ倒す設計が必要です。
+5. **コールド実行時のレイテンシ特性**: CLI 単発実行ではスナップショット読み込みが支配的で、全体 5.41〜6.41 秒に対して `query --explain` 自体は 0.20 秒です。対話アプリや API サーバーへ組み込む際は、メモリ常駐ロードを前提とする構成が現実的です。
 
 ## まとめと今後の課題
 
