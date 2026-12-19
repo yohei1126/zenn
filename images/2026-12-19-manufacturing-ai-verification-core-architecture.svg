@@ -50,13 +50,16 @@
   <text x="426" y="161" class="box-body">計算履歴・QA検証証跡（大規模・非均質になりやすい）</text>
 
   <!-- Disconnection indicator -->
-  <line x1="354" y1="136" x2="406" y2="136" stroke="#b91c1c" stroke-width="2" stroke-dasharray="4 3"/>
-  <rect x="357" y="123" width="46" height="24" rx="4" fill="#fef2f2" stroke="#fca5a5"/>
-  <text x="380" y="139" text-anchor="middle" style="font: 700 10.5px 'Hiragino Sans', sans-serif; fill: #b91c1c;">分断</text>
+  <rect x="357" y="109" width="46" height="22" rx="4" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="380" y="124" text-anchor="middle" style="font: 700 10.5px 'Hiragino Sans', sans-serif; fill: #b91c1c;">分断</text>
+  <line x1="350" y1="146" x2="371" y2="146" stroke="#b91c1c" stroke-width="2" stroke-dasharray="4 3"/>
+  <line x1="389" y1="146" x2="410" y2="146" stroke="#b91c1c" stroke-width="2" stroke-dasharray="4 3"/>
+  <line x1="374" y1="140" x2="386" y2="152" stroke="#b91c1c" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="386" y1="140" x2="374" y2="152" stroke="#b91c1c" stroke-width="2.2" stroke-linecap="round"/>
 
   <!-- Arrows down to Cloud and Local Core -->
-  <path d="M 189 170 L 189 202" class="arrow" marker-end="url(#arr)"/>
-  <path d="M 571 170 L 571 202" class="arrow" marker-end="url(#arr)"/>
+  <path d="M 189 170 L 189 204" class="arrow" marker-end="url(#arr)"/>
+  <path d="M 571 170 L 571 204" class="arrow" marker-end="url(#arr)"/>
 
   <!-- Middle Left: Cloud SaaS -->
   <rect x="28" y="206" width="322" height="162" rx="10" class="box-cloud"/>
@@ -93,9 +96,8 @@
   <text x="380" y="273" text-anchor="middle" class="badge">補完</text>
 
   <!-- Arrows down to outcome -->
-  <path d="M 189 368 L 189 392 L 310 392" class="arrow"/>
-  <path d="M 571 368 L 571 392 L 450 392" class="arrow"/>
-  <path d="M 380 392 L 380 402" class="arrow" marker-end="url(#arr)"/>
+  <path d="M 189 368 L 189 384 L 571 384 L 571 368" class="arrow"/>
+  <path d="M 380 384 L 380 403" class="arrow" marker-end="url(#arr)"/>
 
   <!-- Bottom outcome bar -->
   <rect x="28" y="405" width="704" height="40" rx="8" class="box-out"/>

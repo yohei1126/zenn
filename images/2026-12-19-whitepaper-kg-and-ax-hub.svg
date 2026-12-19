@@ -49,9 +49,8 @@
   <text x="280" y="154" text-anchor="middle" class="node-title">OTデータ・保全記録</text>
   <text x="280" y="170" text-anchor="middle" class="node-body">＋原因分析プロセス</text>
 
-  <path d="M 113 182 L 113 200 L 176 200" class="arr-l"/>
-  <path d="M 280 182 L 280 200 L 218 200" class="arr-l"/>
-  <path d="M 197 200 L 197 210" class="arr-l" marker-end="url(#m-teal)"/>
+  <path d="M 113 182 L 113 194 L 280 194 L 280 182" class="arr-l"/>
+  <path d="M 197 194 L 197 211" class="arr-l" marker-end="url(#m-teal)"/>
 
   <rect x="40" y="213" width="314" height="48" rx="6" class="node-hl-l"/>
   <text x="197" y="233" text-anchor="middle" class="node-title" style="fill:#0f766e;">関係性（図面構造）× 現場知識の統合</text>
@@ -82,9 +81,8 @@
   <text x="671" y="154" text-anchor="middle" class="node-title">協力工場群</text>
   <text x="671" y="170" text-anchor="middle" class="node-body">多様な現場情報</text>
 
-  <path d="M 455 182 L 455 200 L 542 200" class="arr-r"/>
-  <path d="M 563 182 L 563 210" class="arr-r" marker-end="url(#m-blue)"/>
-  <path d="M 671 182 L 671 200 L 584 200" class="arr-r"/>
+  <path d="M 455 182 L 455 194 L 671 194 L 671 182" class="arr-r"/>
+  <path d="M 563 182 L 563 211" class="arr-r" marker-end="url(#m-blue)"/>
 
   <rect x="406" y="213" width="314" height="48" rx="6" class="node-hl-r"/>
   <text x="563" y="233" text-anchor="middle" class="node-title" style="fill:#1e40af;">統合された製造データベース整備</text>
