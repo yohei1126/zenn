@@ -1,5 +1,5 @@
 ---
-title: "数万件規模の根拠付き検索 vs 直接Text2Cypher——Priora × Ontographiaの設計と72問定量評価（第2部）"
+title: "製造業の「認知ボトルネック」を解消するAI検証基盤——Priora × Ontographiaの設計と72問定量評価（第2部）"
 emoji: "⚙️"
 type: "tech"
 topics: ["knowledgegraph", "ontology", "cypher", "llm", "evaluation"]
