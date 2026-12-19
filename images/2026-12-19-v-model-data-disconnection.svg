@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 426" width="760" height="426" role="img" aria-labelledby="title desc">
+  <title id="title">V 字モデルにおけるデータ分断と人手照合の発生</title>
+  <desc id="desc">エンジニアリングチェーン内の左側（PLM：要件定義・設計・設計変更）と右側（vCAE / HPC / SPDM・品質保証）が分断されているため、仕様変更の影響確認のたびに人手の照合が発生する構造を示す図</desc>
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; }
+      .title { font: 700 18.5px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #0f172a; }
+      .subtitle { font: 400 12.2px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #475569; }
+      .panel-l { fill: #eff6ff; stroke: #93c5fd; stroke-width: 1.2; stroke-dasharray: 5 3; }
+      .panel-r { fill: #f0fdfa; stroke: #5eead4; stroke-width: 1.2; stroke-dasharray: 5 3; }
+      .panel-hdr-l { font: 700 12.2px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #1e3a8a; }
+      .panel-hdr-r { font: 700 12.2px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #0f766e; }
+      .node-l { fill: #ffffff; stroke: #1e3a8a; stroke-width: 1.5; }
+      .node-r { fill: #ffffff; stroke: #0f766e; stroke-width: 1.5; }
+      .node-b { fill: #f1f5f9; stroke: #64748b; stroke-width: 1.4; }
+      .node-title-l { font: 700 12.2px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #1e3a8a; }
+      .node-title-r { font: 700 12.2px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #0f766e; }
+      .node-title-b { font: 700 12px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #334155; }
+      .node-sub { font: 400 10.6px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #475569; }
+      .v-line-l { stroke: #1e3a8a; stroke-width: 2; fill: none; }
+      .v-line-r { stroke: #0f766e; stroke-width: 2; fill: none; }
+      .cut-line { stroke: #dc2626; stroke-width: 1.8; stroke-dasharray: 5 4; fill: none; }
+      .cut-wall { stroke: #dc2626; stroke-width: 1.6; stroke-dasharray: 4 3; opacity: 0.7; }
+      .cut-badge { fill: #fef2f2; stroke: #fca5a5; stroke-width: 1.1; }
+      .cut-badge-txt { font: 700 10.5px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #b91c1c; }
+      .bottom-box { fill: #fef2f2; stroke: #fca5a5; stroke-width: 1.4; }
+      .bottom-title { font: 700 12.8px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #991b1b; }
+      .bottom-body { font: 400 11.4px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #1e293b; }
+    </style>
+    <marker id="arr-navy" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#1e3a8a"/>
+    </marker>
+    <marker id="arr-teal" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#0f766e"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="752" height="418" rx="12" class="bg"/>
+  <text x="28" y="37" class="title">V 字モデルにおけるデータ分断と人手照合の発生</text>
+  <text x="28" y="58" class="subtitle">エンジニアリングチェーン内の PLM（左）と vCAE / HPC / SPDM・品質保証（右）が分断された構造</text>
+
+  <!-- Left Panel (PLM) -->
+  <rect x="24" y="76" width="330" height="256" rx="10" class="panel-l"/>
+  <text x="40" y="98" class="panel-hdr-l">PLM（管理・ビジネスプロセス領域）</text>
+
+  <!-- Right Panel (vCAE / SPDM / QA) -->
+  <rect x="406" y="76" width="330" height="256" rx="10" class="panel-r"/>
+  <text x="720" y="98" text-anchor="end" class="panel-hdr-r">vCAE / HPC / SPDM・品質保証（技術領域）</text>
+
+  <!-- Center Wall Line (behind badges/X) -->
+  <line x1="380" y1="84" x2="380" y2="294" class="cut-wall"/>
+  <rect x="333" y="76" width="94" height="22" rx="11" class="cut-badge"/>
+  <text x="380" y="91" text-anchor="middle" class="cut-badge-txt">データ分断</text>
+
+  <!-- V-model connector arrows (Left down) -->
+  <path d="M 118 158 L 160 176" class="v-line-l" marker-end="url(#arr-navy)"/>
+  <path d="M 192 222 L 234 240" class="v-line-l" marker-end="url(#arr-navy)"/>
+  <path d="M 278 286 L 318 310" class="v-line-l" marker-end="url(#arr-navy)"/>
+
+  <!-- V-model connector arrows (Right up) -->
+  <path d="M 442 310 L 482 286" class="v-line-r" marker-end="url(#arr-teal)"/>
+  <path d="M 526 240 L 568 222" class="v-line-r" marker-end="url(#arr-teal)"/>
+  <path d="M 600 176 L 642 158" class="v-line-r" marker-end="url(#arr-teal)"/>
+
+  <!-- Left Nodes -->
+  <rect x="38" y="112" width="214" height="46" rx="7" class="node-l"/>
+  <text x="52" y="132" class="node-title-l">要件定義</text>
+  <text x="52" y="148" class="node-sub">仕様・法規・性能目標の管理</text>
+
+  <rect x="82" y="176" width="214" height="46" rx="7" class="node-l"/>
+  <text x="96" y="196" class="node-title-l">システム設計・部品表（BOM）</text>
+  <text x="96" y="212" class="node-sub">ID・版管理・調達先情報</text>
+
+  <rect x="128" y="240" width="214" height="46" rx="7" class="node-l"/>
+  <text x="142" y="260" class="node-title-l">設計変更通知（ECN / ECO）</text>
+  <text x="142" y="276" class="node-sub">変更承認・適用版・関連部品</text>
+
+  <!-- Right Nodes -->
+  <rect x="508" y="112" width="214" height="46" rx="7" class="node-r"/>
+  <text x="522" y="132" class="node-title-r">品質保証・検証（QA）</text>
+  <text x="522" y="148" class="node-sub">合否判定・品質リスク・監査証跡</text>
+
+  <rect x="464" y="176" width="214" height="46" rx="7" class="node-r"/>
+  <text x="478" y="196" class="node-title-r">物理テスト・評価結果</text>
+  <text x="478" y="212" class="node-sub">試験データ・計測履歴・検証記録</text>
+
+  <rect x="418" y="240" width="214" height="46" rx="7" class="node-r"/>
+  <text x="432" y="260" class="node-title-r">解析モデル・条件（vCAE/HPC）</text>
+  <text x="432" y="276" class="node-sub">解析条件・計算履歴（SPDM）</text>
+
+  <!-- Bottom center node (Prototype / Implementation) -->
+  <rect x="320" y="294" width="120" height="34" rx="7" class="node-b"/>
+  <text x="380" y="315" text-anchor="middle" class="node-title-b">試作・実装</text>
+
+  <!-- Horizontal Disconnected Links + X marks -->
+  <!-- Top row: Requirements <-> QA -->
+  <line x1="252" y1="135" x2="365" y2="135" class="cut-line"/>
+  <line x1="395" y1="135" x2="508" y2="135" class="cut-line"/>
+  <circle cx="380" cy="135" r="11" fill="#ffffff" stroke="#dc2626" stroke-width="1.4"/>
+  <path d="M 375 130 L 385 140 M 385 130 L 375 140" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Middle row: Design/BOM <-> Physical test -->
+  <line x1="296" y1="199" x2="365" y2="199" class="cut-line"/>
+  <line x1="395" y1="199" x2="464" y2="199" class="cut-line"/>
+  <circle cx="380" cy="199" r="11" fill="#ffffff" stroke="#dc2626" stroke-width="1.4"/>
+  <path d="M 375 194 L 385 204 M 385 194 L 375 204" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Bottom row: ECN/ECO <-> vCAE/HPC -->
+  <line x1="342" y1="263" x2="365" y2="263" class="cut-line"/>
+  <line x1="395" y1="263" x2="418" y2="263" class="cut-line"/>
+  <circle cx="380" cy="263" r="11" fill="#ffffff" stroke="#dc2626" stroke-width="1.4"/>
+  <path d="M 375 258 L 385 268 M 385 258 L 375 268" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Bottom Takeaway Box -->
+  <rect x="24" y="346" width="712" height="62" rx="8" class="bottom-box"/>
+  <text x="42" y="368" class="bottom-title">分断によって生じる「人手の照合」と認知ボトルネック</text>
+  <text x="42" y="386" class="bottom-body">ある部品の仕様変更（ECN / ECO）が起きたとき、「過去のどの解析モデル・評価結果・品質リスクに影響するか」を</text>
+  <text x="42" y="401" class="bottom-body">データで辿れず、部門をまたぐ人手の突き合わせと確認待ちが毎回発生します。</text>
+</svg>
