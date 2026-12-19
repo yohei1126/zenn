@@ -43,11 +43,11 @@ published: false
 | 実行条件 | `temperature=0.0`、各モデル 1 回限りの事前宣言ライブ実行（リトライ・チェリーピックなし）、API エラー 0 件 |
 | 公平性条件 | 全ドメイン・全アームで `same_model=True`, `same_settings=True`, `same_schema_text=True` |
 
-各ドメインで両アーム・両モデルへ渡したスキーマテキストの `schema_text_sha256` は完全に一致しています。
+各ドメインで両アーム・両モデルへ渡したスキーマテキストの `schema_text_sha256` は完全に一致しています。評価セットは **標準 52 問（3 ドメイン）＋ハード評価 20 問（1 ドメイン）＝計 72 問** の構成です。
 
-- `lerobot_mujoco`: `sha256:23d253f0e786a554dd2a33833624e10668d8129bdf04b973dd39dbb88d1c3189`
-- `lerobot_mujoco_large` / `lerobot_mujoco_large_hard`: `sha256:2df10dfca923db6db53f6cf94dd39fba2323759d3bee3917053a1cc7a3b5b2bf`
-- `manufacturing`: `sha256:e3805f7964b0808d6dbcaf2384ae79df30cfc13d1f6810e265ddad71e4b3235b`
+- **`lerobot_mujoco`（12 問）**: `sha256:23d253f0e786a554dd2a33833624e10668d8129bdf04b973dd39dbb88d1c3189`
+- **`lerobot_mujoco_large`（32 問）/ `lerobot_mujoco_large_hard`（20 問：正例 12 問＋負例 8 問）**: `sha256:2df10dfca923db6db53f6cf94dd39fba2323759d3bee3917053a1cc7a3b5b2bf`（いずれも `large-20261218` 上で同一スキーマを共有）
+- **`manufacturing`（8 問）**: `sha256:e3805f7964b0808d6dbcaf2384ae79df30cfc13d1f6810e265ddad71e4b3235b`
 
 ## Priora のスナップショット設計と圧縮結果
 
@@ -90,7 +90,7 @@ Hugging Face の LeRobot データセット・モデルおよび GitHub のロ�
 
 構造化 Intent JSON では、「どのノード型のどのプロパティに対する検索値か」が構文上確定しています。そのため、インデックス照合・プロパティ修復・`value_not_found` 拒否を決定論的に差し込めます。
 
-一方、自由生成された Cypher 文字列へ同じ検査を組み込もうとすると、Cypher の AST を逆パースして変数ごとの型推論を行う必要があります。クエリ表現の揺れやサブクエリに追随する実装は脆く、保守コストも膨らみます。Value Linking が安全に動作すること自体が、Intent-first を採用する構造上の利点です。
+一方、自由生成された Cypher 文字列に対してプロンプトや後段バリデータで検査を後付けする方式は、エスケープ・別表現・サブクエリなどの構文バリエーションが増えるたびに抜け穴が生じやすく、AST 逆パースや変数ごとの型推論の保守コストも膨らみます。Intent JSON という閉じたスキーマ段階で検証・パラメータバインド・実データ照合を完結させれば、「構造的に不正クエリを通さない」設計にできます。Value Linking が安全に動作すること自体が、Intent-first を採用する構造上の利点です。
 
 ### なぜ未束縛リテラル 0 件がリードオンリー DB でも必要なのか
 
@@ -139,7 +139,26 @@ Hugging Face の LeRobot データセット・モデルおよび GitHub のロ�
 }
 ```
 
-修復後（`r.label` → `r.id` に修復。なお、根拠 URL 付きの出力を示すため、下の Priora 実行例では `describes` エッジに `alias: "link"` を付けて `sa.format` と `link.asserting_source` も射影しています）:
+修復後（Value Linking による最小限の修復差分。LLM 出力から変わったのは `filter[0].property` の `"label"` → `"id"` だけです）:
+
+```json
+{
+  "start": { "alias": "sa", "class": "SimulationAsset" },
+  "traverse": [
+    { "direction": "out", "relationship": "describes", "to": { "alias": "r", "class": "Robot" } }
+  ],
+  "filter": [
+    { "alias": "r", "op": "eq", "property": "id", "value": "Unitree-G1" }
+  ],
+  "return": [
+    { "alias": "sa", "property": "id" }
+  ]
+}
+```
+
+### 3. 根拠 URL 付きの実行例と生成された Cypher 25
+
+Value Linking で修復した Intent に対し、根拠 URL（`asserting_source`）や形式（`sa.format`）もあわせて返すクエリとして `describes` エッジに `alias: "link"`・射影列・`order_by` を加えた場合の `priora query --explain` 実行例です。
 
 ```json
 {
@@ -158,8 +177,6 @@ Hugging Face の LeRobot データセット・モデルおよび GitHub のロ�
   "order_by": { "alias": "asset_id", "descending": false }
 }
 ```
-
-### 3. 決定論的に生成された Cypher 25 とパラメータ
 
 `priora query --explain` による実出力です。検索値は `$param_0` に束縛されています。
 
