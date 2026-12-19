@@ -1,37 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 478" width="760" height="478" role="img" aria-labelledby="title desc">
-  <title id="title">V 字モデル全体を支える基盤の分断と、双方向フィードバックの停滞</title>
-  <desc id="desc">標準的なV字モデル（左：定義・分解、右：検証・品質保証）と、その全体を下支えするPLM基盤およびvCAE/HPC/SPDM基盤の分断により、左から右の確認だけでなく右から左への設計フィードバックも人手照合になる構造を示す図</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 368" width="760" height="368" role="img" aria-labelledby="title desc">
+  <title id="title">V 字モデルにおける双方向フィードバックのデータ分断</title>
+  <desc id="desc">標準的なV字モデルの左側（定義・分解）と右側（検証・品質保証）の間で、左から右の確認だけでなく右から左への評価フィードバックもデータで辿れず人手照合になる構造を示す図</desc>
   <defs>
     <style>
       .bg { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; }
-      .title { font: 700 18px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #0f172a; }
-      .subtitle { font: 400 11.8px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #475569; }
+      .title { font: 700 18.2px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #0f172a; }
+      .subtitle { font: 400 12px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #475569; }
       .section-box { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; stroke-dasharray: 5 3; }
-      .section-lbl { font: 700 11.6px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #334155; }
-      .side-lbl-l { font: 700 11.2px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #1e3a8a; }
-      .side-lbl-r { font: 700 11.2px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #0f766e; }
-      .node-l { fill: #eff6ff; stroke: #1e3a8a; stroke-width: 1.4; }
-      .node-r { fill: #f0fdfa; stroke: #0f766e; stroke-width: 1.4; }
+      .side-lbl-l { font: 700 11.4px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #1e3a8a; }
+      .side-lbl-r { font: 700 11.4px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #0f766e; }
+      .node-l { fill: #eff6ff; stroke: #1e3a8a; stroke-width: 1.5; }
+      .node-r { fill: #f0fdfa; stroke: #0f766e; stroke-width: 1.5; }
       .node-b { fill: #f1f5f9; stroke: #64748b; stroke-width: 1.4; }
-      .node-title-l { font: 700 11.8px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #1e3a8a; }
-      .node-title-r { font: 700 11.8px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #0f766e; }
+      .node-title-l { font: 700 12px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #1e3a8a; }
+      .node-title-r { font: 700 12px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #0f766e; }
       .node-title-b { font: 700 11.6px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #334155; }
-      .node-sub { font: 400 10.2px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #475569; }
-      .v-line-l { stroke: #1e3a8a; stroke-width: 1.8; fill: none; }
-      .v-line-r { stroke: #0f766e; stroke-width: 1.8; fill: none; }
+      .node-sub { font: 400 10.3px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #475569; }
+      .v-line-l { stroke: #1e3a8a; stroke-width: 1.9; fill: none; }
+      .v-line-r { stroke: #0f766e; stroke-width: 1.9; fill: none; }
       .cut-line { stroke: #dc2626; stroke-width: 1.6; stroke-dasharray: 4 3; fill: none; }
       .cut-badge { fill: #fef2f2; stroke: #fca5a5; stroke-width: 1.1; }
       .cut-badge-txt { font: 700 10px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #b91c1c; }
-      .infra-plm { fill: #eff6ff; stroke: #3b82f6; stroke-width: 1.5; }
-      .infra-cae { fill: #f0fdfa; stroke: #14b8a6; stroke-width: 1.5; }
-      .infra-hdr-plm { font: 700 12.6px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #1e3a8a; }
-      .infra-hdr-cae { font: 700 12.6px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #0f766e; }
-      .infra-sub { font: 400 10.6px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #334155; }
-      .link-v { stroke: #94a3b8; stroke-width: 1.4; stroke-dasharray: 3 3; fill: none; }
+      .dir-lbl { font: 600 9.8px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #64748b; }
       .bottom-box { fill: #fef2f2; stroke: #fca5a5; stroke-width: 1.4; }
-      .bottom-title { font: 700 12.4px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #991b1b; }
-      .bottom-body { font: 400 11.1px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #1e293b; }
-      .dir-lbl { font: 600 9.6px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #64748b; }
+      .bottom-title { font: 700 12.2px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #991b1b; }
+      .bottom-body { font: 400 11.2px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #1e293b; }
     </style>
     <marker id="arr-navy" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto">
       <polygon points="0 0, 7 3, 0 6" fill="#1e3a8a"/>
@@ -47,18 +40,17 @@
     </marker>
   </defs>
 
-  <rect x="4" y="4" width="752" height="470" rx="12" class="bg"/>
-  <text x="28" y="36" class="title">V 字モデルを支える基盤の分断と、双方向フィードバックの停滞</text>
-  <text x="28" y="57" class="subtitle">PLM は本来 V 字全体を支える基盤、vCAE / HPC / SPDM は設計・検証の双方を支える解析基盤</text>
+  <rect x="4" y="4" width="752" height="360" rx="12" class="bg"/>
+  <text x="28" y="36" class="title">V 字モデルにおける双方向フィードバックのデータ分断</text>
+  <text x="28" y="57" class="subtitle">左→右の確認だけでなく、右→左の評価フィードバックもデータで辿れない構造</text>
 
-  <!-- Upper Zone: V-model process -->
+  <!-- Main V-model box -->
   <rect x="24" y="72" width="712" height="218" rx="10" class="section-box"/>
-  <text x="40" y="92" class="side-lbl-l">左：定義・分解（要件・設計）</text>
-  <text x="720" y="92" text-anchor="end" class="side-lbl-r">右：検証・品質保証（V&amp;V）</text>
+  <text x="40" y="93" class="side-lbl-l">左：定義・分解（要件・設計）</text>
+  <text x="720" y="93" text-anchor="end" class="side-lbl-r">右：検証・品質保証（V&amp;V）</text>
 
-  <!-- Center bidirectional label -->
-  <rect x="282" y="79" width="196" height="20" rx="10" class="cut-badge"/>
-  <text x="380" y="93" text-anchor="middle" class="cut-badge-txt">双方向ともデータで辿れない（×）</text>
+  <rect x="282" y="80" width="196" height="20" rx="10" class="cut-badge"/>
+  <text x="380" y="94" text-anchor="middle" class="cut-badge-txt">双方向ともデータで辿れない（×）</text>
 
   <!-- Left V-model arrows -->
   <path d="M 118 148 L 154 162" class="v-line-l" marker-end="url(#arr-navy)"/>
@@ -100,8 +92,8 @@
   <rect x="322" y="254" width="116" height="28" rx="6" class="node-b"/>
   <text x="380" y="272" text-anchor="middle" class="node-title-b">試作・実装</text>
 
-  <!-- Bidirectional disconnected links between Left & Right -->
-  <!-- Row 1: Requirements <-> QA -->
+  <!-- Bidirectional disconnected links -->
+  <!-- Row 1 -->
   <line x1="246" y1="122" x2="365" y2="122" class="cut-line"/>
   <line x1="395" y1="122" x2="514" y2="122" class="cut-line" marker-end="url(#arr-red-r)"/>
   <line x1="514" y1="133" x2="395" y2="133" class="cut-line"/>
@@ -111,7 +103,7 @@
   <text x="306" y="117" text-anchor="middle" class="dir-lbl">影響確認 →</text>
   <text x="454" y="144" text-anchor="middle" class="dir-lbl">← 評価フィードバック</text>
 
-  <!-- Row 2: System design <-> Physical test -->
+  <!-- Row 2 -->
   <line x1="290" y1="180" x2="365" y2="180" class="cut-line"/>
   <line x1="395" y1="180" x2="470" y2="180" class="cut-line" marker-end="url(#arr-red-r)"/>
   <line x1="470" y1="191" x2="395" y2="191" class="cut-line"/>
@@ -121,7 +113,7 @@
   <text x="326" y="175" text-anchor="middle" class="dir-lbl">検証依頼 →</text>
   <text x="428" y="203" text-anchor="middle" class="dir-lbl">← 不具合・手戻り</text>
 
-  <!-- Row 3: Detail design/ECN <-> Virtual validation -->
+  <!-- Row 3 -->
   <line x1="334" y1="234" x2="366" y2="234" class="cut-line"/>
   <line x1="394" y1="234" x2="426" y2="234" class="cut-line" marker-end="url(#arr-red-r)"/>
   <line x1="426" y1="244" x2="394" y2="244" class="cut-line"/>
@@ -129,32 +121,8 @@
   <circle cx="380" cy="239" r="9.5" fill="#ffffff" stroke="#dc2626" stroke-width="1.3"/>
   <path d="M 376.5 235.5 L 383.5 242.5 M 383.5 235.5 L 376.5 242.5" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round"/>
 
-  <!-- Vertical hints from V-model to backbone layer -->
-  <path d="M 190 290 L 190 314" class="link-v"/>
-  <path d="M 570 290 L 570 314" class="link-v"/>
-  <text x="380" y="307" text-anchor="middle" class="dir-lbl">本来は両基盤が V 字全体を横断して支える</text>
-
-  <!-- Lower Zone: Two Disconnected Backbone Infrastructures -->
-  <rect x="24" y="316" width="330" height="72" rx="9" class="infra-plm"/>
-  <text x="40" y="339" class="infra-hdr-plm">PLM 基盤（管理・ビジネスプロセス）</text>
-  <text x="40" y="358" class="infra-sub">要件・BOM・CAD・変更通知（ECN / ECO）の版管理</text>
-  <text x="40" y="375" class="infra-sub">※V 字全体（さらに量産・保守）を横断する背骨</text>
-
-  <!-- Disconnect between PLM and SPDM -->
-  <line x1="354" y1="352" x2="406" y2="352" class="cut-line"/>
-  <circle cx="380" cy="352" r="11" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
-  <path d="M 375 347 L 385 357 M 385 347 L 375 357" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/>
-  <rect x="357" y="324" width="46" height="17" rx="4" class="cut-badge"/>
-  <text x="380" y="336" text-anchor="middle" style="font: 700 9.6px 'Hiragino Sans', sans-serif; fill: #b91c1c;">分断</text>
-
-  <rect x="406" y="316" width="330" height="72" rx="9" class="infra-cae"/>
-  <text x="422" y="339" class="infra-hdr-cae">vCAE / HPC / SPDM 基盤（解析・検証）</text>
-  <text x="422" y="358" class="infra-sub">解析モデル・計算条件・結果・評価プロセスの管理</text>
-  <text x="422" y="375" class="infra-sub">※設計時の性能予測（左）と仮想検証（右）の双方で利用</text>
-
-  <!-- Bottom Takeaway Box -->
-  <rect x="24" y="402" width="712" height="60" rx="8" class="bottom-box"/>
-  <text x="42" y="424" class="bottom-title">両基盤の分断によって生じる「双方向の人手照合」</text>
-  <text x="42" y="442" class="bottom-body">左→右（仕様変更がどの解析・品質リスクに影響するか）だけでなく、右→左（評価の不具合・条件差をどの設計・要件へ</text>
-  <text x="42" y="456" class="bottom-body">戻すべきか）もデータで辿れず、確認待ちと手戻りのたびに人手の突き合わせが発生します。</text>
+  <!-- Bottom takeaway -->
+  <rect x="24" y="304" width="712" height="50" rx="8" class="bottom-box"/>
+  <text x="42" y="325" class="bottom-title">設計変更（左→右）と評価フィードバック（右→左）のたびに人手照合が発生</text>
+  <text x="42" y="343" class="bottom-body">部門間で ID・版・根拠が結び付いていないため、影響範囲の確認と手戻りの原因特定に待ち時間が生じます。</text>
 </svg>
