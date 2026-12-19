@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="760" height="400" role="img" aria-labelledby="title desc">
+  <title id="title">白書が示す2つの方向性：図面のナレッジグラフ化と製造AX拠点構想</title>
+  <desc id="desc">2026年版ものづくり白書第1部第4章第3節で紹介されているダイキン工業と日立製作所の協創事例（設備図面のナレッジグラフ化＋OTデータ＋分析プロセス）と、経済産業省の製造AX拠点構想・内閣官房のAIロボティクス戦略の概念を左右に並べた図</desc>
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; }
+      .title { font: 700 18px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #0f172a; }
+      .subtitle { font: 400 12px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #475569; }
+      .panel-l { fill: #f0fdfa; stroke: #5eead4; stroke-width: 1.4; }
+      .panel-r { fill: #eff6ff; stroke: #93c5fd; stroke-width: 1.4; }
+      .hdr-l { fill: #0f766e; }
+      .hdr-r { fill: #1e40af; }
+      .hdr-txt { font: 700 12.8px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #ffffff; }
+      .hdr-sub { font: 400 10.5px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #e2e8f0; }
+      .node { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; }
+      .node-hl-l { fill: #ccfbf1; stroke: #14b8a6; stroke-width: 1.4; }
+      .node-hl-r { fill: #dbeafe; stroke: #3b82f6; stroke-width: 1.4; }
+      .node-title { font: 700 11.8px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #0f172a; }
+      .node-body { font: 400 10.6px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #334155; }
+      .arr-l { stroke: #0f766e; stroke-width: 1.8; fill: none; }
+      .arr-r { stroke: #1e40af; stroke-width: 1.8; fill: none; }
+      .foot-bar { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .foot-txt { font: 400 11.2px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #334155; }
+    </style>
+    <marker id="m-teal" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+      <polygon points="0 0, 7 2.5, 0 5" fill="#0f766e"/>
+    </marker>
+    <marker id="m-blue" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+      <polygon points="0 0, 7 2.5, 0 5" fill="#1e40af"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="752" height="392" rx="12" class="bg"/>
+  <text x="28" y="38" class="title">2026年版ものづくり白書が示す「構造化 × AI 接続」の 2 つの例</text>
+  <text x="28" y="59" class="subtitle">第1部 第4章 第3節の事例・構想をもとに作成した概念図（各取り組みと本記事の OSS は独立）</text>
+
+  <!-- Left Panel: Daikin x Hitachi -->
+  <rect x="24" y="76" width="346" height="256" rx="10" class="panel-l"/>
+  <rect x="24" y="76" width="346" height="44" rx="10" class="hdr-l"/>
+  <rect x="24" y="106" width="346" height="14" class="hdr-l"/>
+  <text x="40" y="96" class="hdr-txt">企業内での構造化（協創事例）</text>
+  <text x="40" y="112" class="hdr-sub">ダイキン工業 × 日立製作所：設備故障診断 AI エージェント</text>
+
+  <rect x="40" y="134" width="146" height="48" rx="6" class="node"/>
+  <text x="113" y="154" text-anchor="middle" class="node-title">工場の設備図面</text>
+  <text x="113" y="170" text-anchor="middle" class="node-body">構造をナレッジグラフ化</text>
+
+  <rect x="206" y="134" width="148" height="48" rx="6" class="node"/>
+  <text x="280" y="154" text-anchor="middle" class="node-title">OTデータ・保全記録</text>
+  <text x="280" y="170" text-anchor="middle" class="node-body">＋原因分析プロセス</text>
+
+  <path d="M 113 182 L 113 200 L 176 200" class="arr-l"/>
+  <path d="M 280 182 L 280 200 L 218 200" class="arr-l"/>
+  <path d="M 197 200 L 197 210" class="arr-l" marker-end="url(#m-teal)"/>
+
+  <rect x="40" y="213" width="314" height="48" rx="6" class="node-hl-l"/>
+  <text x="197" y="233" text-anchor="middle" class="node-title" style="fill:#0f766e;">関係性（図面構造）× 現場知識の統合</text>
+  <text x="197" y="249" text-anchor="middle" class="node-body">過去の保全記録だけでは解けない新規故障へ対応</text>
+
+  <path d="M 197 261 L 197 275" class="arr-l" marker-end="url(#m-teal)"/>
+
+  <rect x="40" y="278" width="314" height="42" rx="6" class="node"/>
+  <text x="197" y="296" text-anchor="middle" class="node-title">設備故障診断を支援・海外拠点の育成加速</text>
+  <text x="197" y="311" text-anchor="middle" class="node-body">熟練者の暗黙知を組織の知として共有</text>
+
+  <!-- Right Panel: Manufacturing AX Hub / AI Robotics Strategy -->
+  <rect x="390" y="76" width="346" height="256" rx="10" class="panel-r"/>
+  <rect x="390" y="76" width="346" height="44" rx="10" class="hdr-r"/>
+  <rect x="390" y="106" width="346" height="14" class="hdr-r"/>
+  <text x="406" y="96" class="hdr-txt">企業・現場をまたぐ基盤（政策構想）</text>
+  <text x="406" y="112" class="hdr-sub">経済産業省「製造AX拠点」構想・AIロボティクス戦略</text>
+
+  <rect x="406" y="134" width="98" height="48" rx="6" class="node"/>
+  <text x="455" y="154" text-anchor="middle" class="node-title">メーカー A</text>
+  <text x="455" y="170" text-anchor="middle" class="node-body">装置・加工データ</text>
+
+  <rect x="514" y="134" width="98" height="48" rx="6" class="node"/>
+  <text x="563" y="154" text-anchor="middle" class="node-title">メーカー B</text>
+  <text x="563" y="170" text-anchor="middle" class="node-body">稼働・現場データ</text>
+
+  <rect x="622" y="134" width="98" height="48" rx="6" class="node"/>
+  <text x="671" y="154" text-anchor="middle" class="node-title">協力工場群</text>
+  <text x="671" y="170" text-anchor="middle" class="node-body">多様な現場情報</text>
+
+  <path d="M 455 182 L 455 200 L 542 200" class="arr-r"/>
+  <path d="M 563 182 L 563 210" class="arr-r" marker-end="url(#m-blue)"/>
+  <path d="M 671 182 L 671 200 L 584 200" class="arr-r"/>
+
+  <rect x="406" y="213" width="314" height="48" rx="6" class="node-hl-r"/>
+  <text x="563" y="233" text-anchor="middle" class="node-title" style="fill:#1e40af;">統合された製造データベース整備</text>
+  <text x="563" y="249" text-anchor="middle" class="node-body">異種メーカーのデータを集め、AI 学習・検証の土台にする</text>
+
+  <path d="M 563 261 L 563 275" class="arr-r" marker-end="url(#m-blue)"/>
+
+  <rect x="406" y="278" width="314" height="42" rx="6" class="node"/>
+  <text x="563" y="296" text-anchor="middle" class="node-title">製造プラットフォーム・AIモデルの展開</text>
+  <text x="563" y="311" text-anchor="middle" class="node-body">効率化・省人化・中小企業への技術波及を後押し</text>
+
+  <!-- Bottom connection bar -->
+  <rect x="24" y="344" width="712" height="36" rx="8" class="foot-bar"/>
+  <text x="380" y="366" text-anchor="middle" class="foot-txt">共通する論点：過去のログ単体ではなく、<tspan style="font-weight:700; fill:#0f172a;">構造化された関係性（図面・BOM・現場データ）</tspan>を土台に AI を安全に接続する</text>
+</svg>
