@@ -16,7 +16,7 @@ published: false
 | パート | 種別 | 主な対象 | 内容 |
 |---|---|---|---|
 | **第 1 部（本記事）** | `idea` | 経営層・事業責任者・PdM・コンサルタント | 製造業のデータ分断、白書・業界動向、公開データ選定理由、SaaS との役割分担、検証結果と到達点 |
-| [第 2 部（エンジニア編）](https://zenn.dev/yohei/articles/2026-12-19-priora-ontographia-large-snapshot-vs-text2cypher) | `tech` | エンジニア・アーキテクト | 評価の全体像と再現条件、Priora 圧縮設計、Ontographia 実行例、72 問定量評価と限界 |
+| [第 2 部（エンジニア編）](https://zenn.dev/yohei/articles/2026-12-19-priora-ontographia-72q-eval) | `tech` | エンジニア・アーキテクト | 評価の全体像と再現条件、Priora 圧縮設計、Ontographia 実行例、72 問定量評価と限界 |
 
 ※本記事は特定の企業事例ではなく、製造業全般に共通する構造的課題と技術的アプローチを一般化して記述しています。
 :::
@@ -139,4 +139,4 @@ published: false
 - **答えが静かに間違う** → AI に直接検索させず事前検証と決定論的クエリ生成を通す仕組み（Ontographia）により、安全でない検索記述を構造的に **0 件** に抑え、今回の各モデル 1 回実行（n=1）で難問・ひっかけ 20 問の正例は **2 モデルとも 12/12 全問正解** となりました。
 - **「該当なし」を誤解する** → 実データとの照合を組み込むことで、今回の各モデル 1 回実行（n=1）における**ハード評価の負例 8 問**で無言の 0 件返却（`silent_empty`）を両モデルとも **0 件** にし、負例 8 問すべて（**8/8 全件**）を安全に拒否できました。
 
-この成果は、企業内の PLM／BOM や vCAE/SPDM・品質保証データを外部クラウドへ持ち出さずに AI 活用へ繋げるための第 1 段階です。次に読むリソースとして、再現条件、実際の検索ログ、全 72 問の評価データおよび統計的な裏付けと限界をまとめた **[第 2 部（エンジニア編）](https://zenn.dev/yohei/articles/2026-12-19-priora-ontographia-large-snapshot-vs-text2cypher)** を参照してください。また、未定義語彙の拒否や組織間の部品名ずれ検知を手元とブラウザで試したい場合は、公開済みの [Ontographia と Priora の 3 つのデモ](https://zenn.dev/yohei/articles/2026-12-14-dataspace-plm-priora-demos)から動作確認できます。
+この成果は、企業内の PLM／BOM や vCAE/SPDM・品質保証データを外部クラウドへ持ち出さずに AI 活用へ繋げるための第 1 段階です。次に読むリソースとして、再現条件、実際の検索ログ、全 72 問の評価データおよび統計的な裏付けと限界をまとめた **[第 2 部（エンジニア編）](https://zenn.dev/yohei/articles/2026-12-19-priora-ontographia-72q-eval)** を参照してください。また、未定義語彙の拒否や組織間の部品名ずれ検知を手元とブラウザで試したい場合は、公開済みの [Ontographia と Priora の 3 つのデモ](https://zenn.dev/yohei/articles/2026-12-14-dataspace-plm-priora-demos)から動作確認できます。

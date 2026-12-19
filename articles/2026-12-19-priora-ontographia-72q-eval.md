@@ -15,7 +15,7 @@ published: false
 
 | パート | 種別 | 主な対象 | 内容 |
 |---|---|---|---|
-| [第 1 部（経営・事業編）](https://zenn.dev/yohei/articles/2026-12-19-manufacturing-ai-deterministic-core-business) | `idea` | 経営層・事業責任者・PdM | 認知ボトルネック、公開データ選定理由、SaaS との補完関係、検証結果と到達点 |
+| [第 1 部（経営・事業編）](https://zenn.dev/yohei/articles/2026-12-19-manufacturing-ai-verification-core) | `idea` | 経営層・事業責任者・PdM | 認知ボトルネック、公開データ選定理由、SaaS との補完関係、検証結果と到達点 |
 | **第 2 部（本記事）** | `tech` | エンジニア・アーキテクト | 評価の全体像と再現条件、Priora 圧縮設計、Ontographia 実行例、72 問定量評価と限界 |
 :::
 
@@ -328,4 +328,4 @@ ORDER BY asset_id ASC
 - [edgesentry/priora](https://github.com/edgesentry/priora)
 - [edgesentry/ontographia](https://github.com/edgesentry/ontographia)
 
-未定義語彙の実行前拒否や、組織をまたぐ部品名の誤結合防止をブラウザと CLI で試したい場合は、[LLMの存在しない語彙・組織間の部品名ずれ・改ざんされた公開データを実行前に止める——OntographiaとPrioraの3つのデモ](https://zenn.dev/yohei/articles/2026-12-14-dataspace-plm-priora-demos)から動作確認できます。また、本検証の事業上の位置付けや製造業 PLM／vCAE との接続は [第 1 部（経営・事業編）](https://zenn.dev/yohei/articles/2026-12-19-manufacturing-ai-deterministic-core-business)に戻って確認できます。
+未定義語彙の実行前拒否や、組織をまたぐ部品名の誤結合防止をブラウザと CLI で試したい場合は、[LLMの存在しない語彙・組織間の部品名ずれ・改ざんされた公開データを実行前に止める——OntographiaとPrioraの3つのデモ](https://zenn.dev/yohei/articles/2026-12-14-dataspace-plm-priora-demos)から動作確認できます。また、本検証の事業上の位置付けや製造業 PLM／vCAE との接続は [第 1 部（経営・事業編）](https://zenn.dev/yohei/articles/2026-12-19-manufacturing-ai-verification-core)に戻って確認できます。
