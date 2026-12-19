@@ -6,22 +6,27 @@ topics: ["knowledgegraph", "ontology", "cypher", "llm", "evaluation"]
 published: false
 ---
 
-約 1.6 万件の LeRobot 実データ（`Dataset` 15,866 件）を素朴にグラフへ全展開すると、約 975.5 MB・1,738,785 ノードに膨らみ、11.2 GB 超のメモリで OOM 強制終了します。さらに LLM へ Cypher を直接書かせると（`direct_text2cypher`）、パラメータ未束縛のリテラルが標準 52 問で 80〜120 件、ハード 20 問で 22〜26 件混入し、複雑な集計での誤答や実在しない固有名詞での無言 0 件返却が発生します。
+第 1 部（経営・事業編）では、製造業の設計・開発・品質データを生成 AI と繋ぐ際に起きる 3 つの実務リスク（データ肥大化で手元で動かない／複雑な検索や集計で答えが静かに間違う／存在しない名称を尋ねても「該当 0 件」と返してしまう）を整理しました。また、その対策として公開ロボティクスデータを用い、筆者が Apache 2.0 ライセンスで公開している 2 つの OSS――[edgesentry/priora](https://github.com/edgesentry/priora) と [edgesentry/ontographia](https://github.com/edgesentry/ontographia)――を組み合わせる方向性を示しました。
 
-本記事では、[edgesentry/priora](https://github.com/edgesentry/priora) の役割分担圧縮（18.9 MB・24,969 ノード・7.62 秒・約 272 MiB）と、[edgesentry/ontographia](https://github.com/edgesentry/ontographia) の `intent_first+value_linking` を組み合わせた最終構成を、同一スキーマ・同一明示拒否規約下の `direct_text2cypher` と定量比較します。途中の試行錯誤は省き、最終構成の設計、実行ログ、標準 52 問とハード 20 問の結果、そして差がつかなかった点と限界を示します。
+本記事（第 2 部）では、そのアプローチが数万件規模の実データ上で本当に機能するのかを検証した結果を、エンジニア向けに解説します。単純な全展開や、LLM に Cypher を直接書かせるベースライン方式と最終構成を同一条件で比較し、設計上の判断、実際の入出力ログ、計 72 問の評価結果、そして差がつかなかった点と限界を順に示します。
 
 :::message
 本記事は 2 部構成の第 2 部（エンジニア向け技術詳細）です。製造業のデータ分断、2026年版ものづくり白書との接続、クラウド SaaS との役割分担などの事業・設計背景は第 1 部を参照してください。
 
 | パート | 種別 | 主な対象 | 内容 |
 |---|---|---|---|
-| [第 1 部（経営・事業編）](https://zenn.dev/yohei/articles/2026-12-19-manufacturing-ai-deterministic-core-business) | `idea` | 経営層・事業責任者・PdM | 認知ボトルネック、公開データ選定理由、SaaS との補完関係、実運用への意味 |
-| **第 2 部（本記事）** | `tech` | エンジニア・アーキテクト | コミット固定の再現条件、圧縮設計、実ログ、72 問定量評価、McNemar 検定と限界 |
+| [第 1 部（経営・事業編）](https://zenn.dev/yohei/articles/2026-12-19-manufacturing-ai-deterministic-core-business) | `idea` | 経営層・事業責任者・PdM | 認知ボトルネック、公開データ選定理由、SaaS との補完関係、検証結果と到達点 |
+| **第 2 部（本記事）** | `tech` | エンジニア・アーキテクト | 評価の全体像と再現条件、Priora 圧縮設計、Ontographia 実行例、72 問定量評価と限界 |
 :::
 
-## 前提と再現条件
+## 評価の目的・全体像と再現条件
 
-`priora` および `ontographia` のバージョンはリリース番号ではなく、測定時のフルコミットハッシュで固定しています。
+今回の検証は、第 1 部で挙げた 3 つの課題が数万件規模の実データ上でも解消できるかを、次の 2 段階で確認することを目的としています。
+
+1. **スナップショットの構築・保持（Priora）**: Hugging Face の LeRobot 実データ（`Dataset` 15,866 件）と関連リポジトリをすべてグラフへ展開するベースライン構成と、関係性（Relate）と明細（Parquet）を分ける最終構成で、サイズ・メモリ・構築時間がどう変わるかを比較します。
+2. **自然言語からの検索の安全性と精度（Ontographia）**: 同じスキーマテキストと明示拒否規約を与えたうえで、LLM が Cypher を直接生成する方式（`direct_text2cypher`）、Intent JSON から Cypher を決定的生成する方式（`intent_first`）、さらに実データ照合を加えた最終構成（`intent_first+value_linking`）の 3 アームを比較します。評価は 2 つのモデル世代（`gemini-3.8-flash` と `gemini-4-helium`）で、標準 52 問（3 ドメイン）と難問・負例を含むハード評価 20 問（正例 12 問＋負例 8 問）の計 72 問を各 1 回ずつ実行しました。
+
+各ツール（`priora` / `ontographia`）のバージョンはリリース番号ではなく、測定時のフルコミットハッシュで固定しています。詳細な再現条件は次のとおりです。
 
 | 項目 | 値 |
 |---|---|
