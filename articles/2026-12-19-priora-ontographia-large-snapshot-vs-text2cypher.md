@@ -26,6 +26,8 @@ published: false
 1. **スナップショットの構築・保持（Priora）**: Hugging Face の LeRobot 実データ（`Dataset` 15,866 件）と関連リポジトリをすべてグラフへ展開するベースライン構成と、関係性（Relate）と明細（Parquet）を分ける最終構成で、サイズ・メモリ・構築時間がどう変わるかを比較します。
 2. **自然言語からの検索の安全性と精度（Ontographia）**: 同じスキーマテキストと明示拒否規約を与えたうえで、LLM が Cypher を直接生成する方式（`direct_text2cypher`）、Intent JSON から Cypher を決定的生成する方式（`intent_first`）、さらに実データ照合を加えた最終構成（`intent_first+value_linking`）の 3 アームを比較します。評価は 2 つのモデル世代（`gemini-3.8-flash` と `gemini-4-helium`）で、標準 52 問（3 ドメイン）と難問・負例を含むハード評価 20 問（正例 12 問＋負例 8 問）の計 72 問を各 1 回ずつ実行しました。
 
+![評価全体の流れ（Stage 1: Prioraによるスナップショット構築・圧縮検証、Stage 2: Ontographiaによる3アーム・計72問のライブ定量比較）](/images/2026-12-19-evaluation-overview-flow.png)
+
 各ツール（`priora` / `ontographia`）のバージョンはリリース番号ではなく、測定時のフルコミットハッシュで固定しています。詳細な再現条件は次のとおりです。
 
 | 項目 | 値 |

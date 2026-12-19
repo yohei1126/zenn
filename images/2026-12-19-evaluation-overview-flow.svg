@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" width="760" height="340" role="img" aria-labelledby="title desc">
+  <title id="title">評価全体の流れ（2段階・計72問ライブ評価）</title>
+  <desc id="desc">Stage 1でPrioraによるスナップショット構築・圧縮を比較し、固定されたスナップショットと同一スキーマ条件のもとで、Stage 2としてOntographiaの3アームを2モデル世代・計72問で定量比較するフロー図</desc>
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; }
+      .title { font: 700 18px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #0f172a; }
+      .subtitle { font: 400 12px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #475569; }
+      .stage1 { fill: #f0fdfa; stroke: #5eead4; stroke-width: 1.4; }
+      .stage2 { fill: #eff6ff; stroke: #93c5fd; stroke-width: 1.4; }
+      .stage1-lbl { font: 700 12px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #0f766e; }
+      .stage2-lbl { font: 700 12px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #1e40af; }
+      .node { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; }
+      .node-teal { fill: #ccfbf1; stroke: #14b8a6; stroke-width: 1.4; }
+      .node-blue { fill: #dbeafe; stroke: #3b82f6; stroke-width: 1.4; }
+      .node-title { font: 700 12px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #0f172a; }
+      .node-body { font: 400 10.6px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #334155; }
+      .arr-teal { stroke: #0f766e; stroke-width: 1.8; fill: none; }
+      .arr-blue { stroke: #1e40af; stroke-width: 1.8; fill: none; }
+      .arr-gray { stroke: #475569; stroke-width: 1.8; fill: none; }
+      .conn-txt { font: 600 10.6px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #334155; }
+      .foot-bar { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.1; }
+      .foot-txt { font: 400 10.8px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #334155; }
+    </style>
+    <marker id="m-teal" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+      <polygon points="0 0, 7 2.5, 0 5" fill="#0f766e"/>
+    </marker>
+    <marker id="m-blue" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+      <polygon points="0 0, 7 2.5, 0 5" fill="#1e40af"/>
+    </marker>
+    <marker id="m-gray" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+      <polygon points="0 0, 7 2.5, 0 5" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="752" height="332" rx="12" class="bg"/>
+  <text x="28" y="36" class="title">評価全体の流れ（2段階・計72問ライブ評価）</text>
+  <text x="28" y="56" class="subtitle">Priora で構築・圧縮を検証し、固定したスナップショット上で Ontographia の 3 アームを同一条件比較</text>
+
+  <!-- Stage 1 -->
+  <rect x="24" y="70" width="712" height="96" rx="10" class="stage1"/>
+  <text x="40" y="90" class="stage1-lbl">Stage 1：スナップショット構築・圧縮検証（Priora）</text>
+
+  <rect x="40" y="98" width="200" height="56" rx="6" class="node"/>
+  <text x="140" y="119" text-anchor="middle" class="node-title">1. 公開データ収集</text>
+  <text x="140" y="135" text-anchor="middle" class="node-body">LeRobot Dataset 15,866 件</text>
+  <text x="140" y="148" text-anchor="middle" class="node-body">モデル・ロボット記述リポジトリ</text>
+
+  <line x1="240" y1="126" x2="269" y2="126" class="arr-teal" marker-end="url(#m-teal)"/>
+
+  <rect x="272" y="98" width="216" height="56" rx="6" class="node"/>
+  <text x="380" y="119" text-anchor="middle" class="node-title">2. 同一元データで比較構築</text>
+  <text x="380" y="135" text-anchor="middle" class="node-body">全展開ベースライン（OOM検証）</text>
+  <text x="380" y="148" text-anchor="middle" class="node-body">vs 役割分担（Relate + Parquet）</text>
+
+  <line x1="488" y1="126" x2="517" y2="126" class="arr-teal" marker-end="url(#m-teal)"/>
+
+  <rect x="520" y="98" width="200" height="56" rx="6" class="node-teal"/>
+  <text x="620" y="119" text-anchor="middle" class="node-title" style="fill:#0f766e;">3. 圧縮・計測結果</text>
+  <text x="620" y="135" text-anchor="middle" class="node-body">large-20261218（18.9 MB）</text>
+  <text x="620" y="148" text-anchor="middle" class="node-body">24,969 ノード・7.62 秒・約272 MiB</text>
+
+  <!-- Connector Stage 1 -> Stage 2 -->
+  <line x1="380" y1="166" x2="380" y2="195" class="arr-gray" marker-end="url(#m-gray)"/>
+  <text x="394" y="185" class="conn-txt">固定スナップショット・同一スキーマ・同一拒否規約を供給</text>
+
+  <!-- Stage 2 -->
+  <rect x="24" y="198" width="712" height="96" rx="10" class="stage2"/>
+  <text x="40" y="218" class="stage2-lbl">Stage 2：自然言語検索の 3 アーム定量比較（Ontographia）</text>
+
+  <rect x="40" y="226" width="200" height="56" rx="6" class="node"/>
+  <text x="140" y="247" text-anchor="middle" class="node-title">4. 質問セット（計72問）</text>
+  <text x="140" y="263" text-anchor="middle" class="node-body">標準 52 問（3 ドメイン）</text>
+  <text x="140" y="276" text-anchor="middle" class="node-body">ハード 20 問（正例12＋負例8）</text>
+
+  <line x1="240" y1="254" x2="269" y2="254" class="arr-blue" marker-end="url(#m-blue)"/>
+
+  <rect x="272" y="226" width="216" height="56" rx="6" class="node"/>
+  <text x="380" y="247" text-anchor="middle" class="node-title">5. 2モデル × 3アーム実行</text>
+  <text x="380" y="263" text-anchor="middle" class="node-body">gemini-3.8-flash / gemini-4-helium</text>
+  <text x="380" y="276" text-anchor="middle" class="node-body">direct_text2cypher / intent_first(+VL)</text>
+
+  <line x1="488" y1="254" x2="517" y2="254" class="arr-blue" marker-end="url(#m-blue)"/>
+
+  <rect x="520" y="226" width="200" height="56" rx="6" class="node-blue"/>
+  <text x="620" y="247" text-anchor="middle" class="node-title" style="fill:#1e40af;">6. 採点・安全性監査</text>
+  <text x="620" y="263" text-anchor="middle" class="node-body">Exact / Entity集合一致 / 安全拒否</text>
+  <text x="620" y="276" text-anchor="middle" class="node-body">未束縛リテラル件数・silent_empty</text>
+
+  <!-- Footer bar -->
+  <rect x="24" y="302" width="712" height="24" rx="6" class="foot-bar"/>
+  <text x="380" y="318" text-anchor="middle" class="foot-txt">再現性条件：フルコミットハッシュ固定 ／ temperature=0.0 ／ 各モデル 1 回限り（リトライなし）／ schema_text_sha256 完全一致</text>
+</svg>
