@@ -96,6 +96,8 @@ published: false
 
 手元での実行・分析基盤としては、グラフ照会に **Neo4j** が開発する組み込みグラフデータベース **[Relate](https://github.com/relatedb/relate)** を組み込んでいます。また、Priora が出力する列指向テーブル（Parquet）は、**DuckDB Labs** が開発する分析エンジン **DuckDB** などの汎用ツールから直接参照する運用とも相性のよい形式です。なお、**Priora / Ontographia（筆者開発）、Relate（Neo4j）、DuckDB（DuckDB Labs）はいずれも開発元が別**であり、それぞれを独立した OSS として組み合わせて活用する構成です。
 
+この **Priora / Ontographia ＋ Relate ＋ DuckDB** の組み合わせは、特定のサーバー環境に依存しません。手元の **CLI**、**ブラウザ**、**クラウド上のデータパイプライン**のいずれでも同じ検証ロジックを動かせる、ポータビリティの高い構成です。
+
 ![クラウドSaaSと決定論的検証コアの役割分担](/images/2026-12-19-manufacturing-ai-verification-core-architecture.png)
 
 この構成は、Snowflake、Databricks、Neo4j Aura といったクラウド SaaS を否定するものではありません。全社規模のデータ蓄積、大規模な並列計算、組織横断のガバナンスや BI には、クラウド SaaS が適しています。一方で、製造業の設計・開発・検証の現場には、クラウドだけでは埋めきれない「手元・オフライン・実行前検証」の領域があります。
