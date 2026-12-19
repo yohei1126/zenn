@@ -1,5 +1,5 @@
 ---
-title: "なぜ公開ロボティクスデータで製造AIの「検証コア」を作るのか——認知ボトルネック解消に向けた事業・設計論（第1部）"
+title: "製造業の「認知ボトルネック」を解消するAI検証基盤——データ分断と生成AIの限界に向き合う事業・設計論（第1部）"
 emoji: "🧭"
 type: "idea"
 topics: ["manufacturing", "plm", "ontology", "knowledgegraph", "ai"]
