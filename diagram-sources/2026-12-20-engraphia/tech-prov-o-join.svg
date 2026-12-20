@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 436" width="820" height="436" role="img" aria-labelledby="title desc">
-  <title id="title">engraphia と ontographia の 2 つの W3C PROV-O グラフ結合</title>
+  <title id="title">engraphia の評価来歴と ontographia のクエリ来歴群の統合</title>
   <desc id="desc">engraphia側の来歴（元ファイル、共通ノードIRI、#evaluation、#verdict）とontographia側のクエリ来歴（#intent、#validation、#query、#execution、#answer）をprov:usedとprov:wasDerivedFromで1:1に結合する図</desc>
   <defs>
     <style>
@@ -39,7 +39,7 @@
   </defs>
 
   <rect x="4" y="4" width="812" height="428" rx="12" class="bg"/>
-  <text x="24" y="32" class="title">W3C PROV-O グラフの 1:1 結合（--prov-joined 出力構造）</text>
+  <text x="24" y="32" class="title">評価来歴とクエリ来歴群の統合（--prov-joined 出力構造）</text>
   <text x="24" y="51" class="subtitle">矢印の向きは RDF トリプルの主語 → 目的語（subject --predicate--&gt; object）と一致させています</text>
 
   <!-- Left Group: engraphia -->
@@ -81,7 +81,7 @@
 
   <!-- Right Group: ontographia -->
   <rect x="476" y="68" width="320" height="314" rx="10" class="group-otg"/>
-  <text x="492" y="90" class="group-lbl-otg">ontographia 側来歴（#231）</text>
+  <text x="492" y="90" class="group-lbl-otg">ontographia 側来歴群（#231・クエリ×3）</text>
 
   <!-- #intent -->
   <rect x="504" y="102" width="264" height="38" rx="7" class="node-otg"/>

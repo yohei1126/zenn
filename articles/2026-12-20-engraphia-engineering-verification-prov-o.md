@@ -1,12 +1,12 @@
 ---
-title: "ReqIF・STEP AP242・CalculiX を完全オフラインで検証し、W3C PROV-O で根拠をつなぐ engraphia の設計"
+title: "ReqIF・STEP AP242・CalculiX をオフライン実行で検証し、W3C PROV-O で根拠をつなぐ engraphia の設計"
 emoji: "🔗"
 type: "tech"
 topics: ["rust", "ontology", "graph", "cae", "provenance"]
 published: false
 ---
 
-設計要件の合否判定と監査証跡の役割分担については、ビジネス・製造業 DX 担当者向けの姉妹記事（idea 記事）で整理しました。本記事は、その考え方を完全オフラインの OSS として実装した `engraphia`（commit `5ca98a74`、Epic #1 / #2〜#7 完了時点）と、`ontographia`（commit `f354418a`、#231）のクエリ来歴を結合した設計と検証の記録です。
+設計要件の合否判定と監査証跡の役割分担については、ビジネス・製造業 DX 担当者向けの姉妹記事（idea 記事）で整理しました。本記事は、その考え方を OSS として実装した `engraphia`（commit `5ca98a74`、Epic #1 / #2〜#7 完了時点）と、`ontographia`（commit `f354418a`、#231）のクエリ来歴を統合した設計と検証の記録です。初回に依存クレートを取得（`cargo fetch --locked`）すれば、ビルド・テスト・CLI 検証は外部通信なしで完結します。
 
 対象データは ReqIF の要件定義、STEP AP242 の CAD 製品構造、CalculiX の CAE 解析結果の 3 形式です。これらを明示マッピングと LinkML オントロジーで組込みグラフ DB（Relate）へ格納し、固定 Intent JSON から決定論的に生成した Cypher 25 クエリで合否を判定したうえで、2 系統の W3C PROV-O 来歴グラフを 1 本の RDF Turtle へ結合します。
 
@@ -46,6 +46,8 @@ CI 上では CalculiX（`ccx`）を実行しません。代わりに、生成済
 
 `plate.dat` の `TIP` 節点変位（`vx = ±5.260949E-03`、`vy = ±6.753911E-06`、`vz = -1.404739E-01 mm`）から計算される最大変位ノルムは `0.14057238068413694 mm` です。
 
+グラフの `Analysis` ノード本体（`src/graph.rs`）には、`input_file` / `input_sha256`、`dat_file` / `dat_sha256`、`frd_file` / `frd_sha256` の 3 ファイルすべてのハッシュを保持しています。一方、ノード共通の代表出典 3 点セット（`source_file` / `source_identifier` / `source_sha256`）は入力デック `analysis.input_file`（`samples/calculix/plate.inp`）を指す実装です。そのため後述の CLI 出力 JSON と PROV-O グラフでは、最大変位の計算元は `plate.dat` でありながら `source_file` は `samples/calculix/plate.inp` と表示されます。また、`.frd` は再生成時のヘッダ日時でハッシュが変わるため、数値の再現性とファイル単位のハッシュ固定は分けて扱う必要があります。
+
 ### ID の推測結合を禁じ、`mapping.json` で明示する理由
 
 STEP・ReqIF・CalculiX の 3 形式には、互いを参照する共通 ID が存在しません。たとえば STEP の板部品は `PRODUCT` エンティティ `#20`（`ENG-PLATE`）、ReqIF の要件は `SPEC-OBJECT` の `ENG-REQ-001`、CalculiX の解析ケースは `*HEADING` と `.frd` の `1U` ヘッダにある `ENG-CCX-PLATE-STATIC-001` です。
@@ -55,6 +57,8 @@ STEP・ReqIF・CalculiX の 3 形式には、互いを参照する共通 ID が�
 グラフ構築時には、入力ファイル由来の辺（`has_part` / `has_attribute` / `has_boundary_condition`）にはその元ファイルのパス・内部識別子・SHA-256 を、`mapping.json` 由来の辺には `samples/mapping.json`・決定論的なエントリ識別子・同ファイルの SHA-256 を格納します。
 
 この設計は欠落データの扱いにもそのまま反映されます。リブ部品 `ENG-RIB`（`#30`）に適用される要件 `ENG-REQ-003` は、閾値（`MaxDisplacementMm`）も検証用の解析ケース（`analysis_verifies_requirement`）も持ちません。`engraphia` はこれを推測で補完したり黙って `pass` / `fail` に倒したりせず、グラフ構築時の `UnlinkedReport` と回答時の `not_evaluated` として出力します。
+
+なお、`mapping.json` 自体に誤りや改訂漏れが混入する運用リスクは残ります。`src/mapping.rs` は、指定された STEP の参照鎖（`PRODUCT` → `PRODUCT_DEFINITION_FORMATION` → `PRODUCT_DEFINITION` → `NEXT_ASSEMBLY_USAGE_OCCURRENCE`）、ReqIF の `SPEC-OBJECT` と閾値、解析ケース ID の入力・結果ファイル内での実在を自動検証します。ただし「実在する別の正しい部品に誤って紐づけていないか」「設計改訂後にリンクが古くなっていないか」といった意味上の妥当性は自動判定できないため、マッピング定義のレビューや改訂追従の仕組みが運用上の課題として残ります。
 
 ## オントロジー拘束クエリと決定論的な合否判定
 
@@ -207,16 +211,16 @@ ORDER BY analysis.id ASC
 }
 ```
 
-## 2 つの W3C PROV-O グラフの 1:1 結合
+## engraphia の評価来歴と ontographia のクエリ来歴群の統合
 
-`engraphia` の #6 では、入力ファイルと合否判定を結ぶ W3C PROV-O グラフを出力できるようにしました。続く #7 では、`ontographia`（`f354418a`、#231）が追加したクエリ単位の W3C PROV-O 来歴を `--prov-joined` で 1 本の RDF Turtle に結合しています。
+`engraphia` の #6 では、入力ファイルと合否判定を結ぶ W3C PROV-O グラフを出力できるようにしました。続く #7 では、`ontographia`（`f354418a`、#231）が追加したクエリ単位の W3C PROV-O 来歴を `--prov-joined` で 1 本の RDF Turtle に統合しています。
 
-2 つのグラフが担う範囲は次のとおりです。
+厳密には 1:1 ではなく、要件 1 件の評価来歴に対して、実行した 3 本の Intent クエリそれぞれの来歴サブグラフを束ねてマージする構造です。2 つの側が担う範囲は次のとおりです。
 
-- **`engraphia` 側の来歴**: 元ファイル（`engraphia:filePath` / `engraphia:sha256`）→ 各ノード（要件・部品・解析）→ `#evaluation` アクティビティ → `#verdict` エンティティ（`engraphia:verdict`）
-- **`ontographia` 側の来歴**: 3 本のクエリ実行それぞれについて、`#intent`（`otg:contentJson` / `otg:contentHash`）→ `#validation`（`otg:validationStatus`）→ `#query`（`otg:cypher` / `otg:parametersJson`）→ `#execution` → `#answer`（`otg:contentHash` / `otg:rowCount`）
+- **`engraphia` 側の評価来歴**: 元ファイル（`engraphia:filePath` / `engraphia:sha256`）→ 各ノード（要件・部品・解析）→ `#evaluation` アクティビティ → `#verdict` エンティティ（`engraphia:verdict`）
+- **`ontographia` 側のクエリ来歴群**: 3 本のクエリ実行それぞれについて、`#intent`（`otg:contentJson` / `otg:contentHash`）→ `#validation`（`otg:validationStatus`）→ `#query`（`otg:cypher` / `otg:parametersJson`）→ `#execution` → `#answer`（`otg:contentHash` / `otg:rowCount`）
 
-![W3C PROV-O グラフの 1:1 結合（--prov-joined 出力構造）](/images/2026-12-20-engraphia/tech-prov-o-join.png)
+![engraphia の評価来歴と ontographia のクエリ来歴群の統合（--prov-joined 出力構造）](/images/2026-12-20-engraphia/tech-prov-o-join.png)
 
 結合の仕組みはシンプルです。`src/prov.rs` が `ontographia-core::prov` の `priora_snapshot_iri` と `priora_node_iri` をそのまま呼び出して共通の IRI を作り、`src/query_prov.rs` の `emit_joined_provenance` が `src/turtle_merge.rs` を使って 2 つのグラフを `BTreeMap` / `BTreeSet` ベースの単一グラフへマージします。そのうえで、各クエリの `#answer` IRI に対して `#evaluation` から `prov:used`、`#verdict` から `prov:wasDerivedFrom` を張ります。
 
@@ -224,7 +228,7 @@ ORDER BY analysis.id ASC
 
 ### 実測した結合 Turtle の抜粋（`ENG-REQ-001`）
 
-`--prov-joined --generated-at 2026-12-20T00:00:00Z` を付けて実行すると、212 行・22,057 バイトの Turtle が出力されます（`rio_turtle` でのパースおよび重複トリプルなしを `tests/joined_provenance.rs` で検証済み）。以下は `#evaluation`、`#verdict`、および `analyses_verifying_requirement.json` に対応する 1 クエリ分の抜粋です。
+`--prov-joined --generated-at 2026-12-20T00:00:00Z` を付けて実行すると、212 行・22,057 バイトの Turtle が出力されます（`rio_turtle` でのパースおよび重複トリプルなしを `tests/joined_provenance.rs` で検証済み）。以下は `#evaluation`、`#verdict`、および `analyses_verifying_requirement.json` に対応する 1 クエリ分の抜粋です（`otg:cypher` の `RETURN` 節は実出力のまま 1 行で記載しているため、画面幅によっては横スクロールになります）。
 
 ```turtle
 @prefix prov: <http://www.w3.org/ns/prov#> .
@@ -287,7 +291,7 @@ GitHub Actions（`.github/workflows/ci.yml`）では、`cargo fetch --locked` �
 
 ## 手元での再現コマンド
 
-依存クレートをロックファイル通りに取得した後、外部通信なしでテストと CLI 実行を確認できます。
+依存クレートをロックファイル通りに取得した後、外部通信なしでテストと CLI 実行を確認できます（CalculiX の `.dat` / `.frd` はリポジトリに同梱された事前生成ファイルを使うため、`ccx` のインストールは不要です）。
 
 ```bash
 git clone https://github.com/edgesentry/engraphia.git

@@ -24,7 +24,7 @@
   </defs>
 
   <rect x="4" y="4" width="792" height="240" rx="12" class="bg"/>
-  <text x="24" y="32" class="title">engraphia オフライン検証パイプライン（commit 5ca98a74）</text>
+  <text x="24" y="32" class="title">engraphia 検証パイプライン（commit 5ca98a74）</text>
   <text x="776" y="32" text-anchor="end" class="sub">ontographia commit f354418a</text>
 
   <!-- Step 1 -->
@@ -74,5 +74,5 @@
 
   <!-- Footer -->
   <line x1="24" y1="200" x2="776" y2="200" class="foot-line"/>
-  <text x="24" y="222" class="foot">外部通信なし・LLM 呼び出しなし。欠落リンクは推測せず UnlinkedReport と not_evaluated で明示（71 テスト通過・macOS ローカル実測）。</text>
+  <text x="24" y="222" class="foot">実行・テスト時は外部通信なし／LLM 不使用（依存取得後。CalculiX 結果は事前生成）。欠落は not_evaluated で明示（71 テスト通過）。</text>
 </svg>
