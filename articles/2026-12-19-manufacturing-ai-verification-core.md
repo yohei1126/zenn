@@ -94,9 +94,11 @@ published: false
 | **[Priora](https://github.com/edgesentry/priora)** | Apache 2.0 | データの圧縮・構造化エンジン | 検索・検証に必要な関係性と出典を手元グラフに残し、肥大化しやすい明細・長大配列・矛盾履歴は省略または Parquet 側へ分離する |
 | **[Ontographia](https://github.com/edgesentry/ontographia)** | Apache 2.0 | 決定論的な検証・実行制御エンジン | AI が出力した検索要求の構文・語彙・実在値を事前検査し、不安全な処理や曖昧な検索を遮断する |
 
-手元での実行・分析基盤としては、グラフ照会に **Neo4j** が開発する組み込みグラフデータベース **[Relate](https://github.com/relatedb/relate)** を組み込んでいます。また、Priora が出力する列指向テーブル（Parquet）は、**DuckDB Labs** が開発する分析エンジン **DuckDB** などの汎用ツールから直接参照する運用とも相性のよい形式です。なお、**Priora / Ontographia（筆者開発）、Relate（Neo4j）、DuckDB（DuckDB Labs）はいずれも開発元が別**であり、それぞれを独立した OSS として組み合わせて活用する構成です。
+手元での実行・分析基盤としては、グラフ照会に **Neo4j** が開発する組み込みグラフデータベース **[Relate](https://github.com/relatedb/relate)** を組み込んでいます。Relate は Neo4j と同じく **Cypher 25** と互換性があり、Ontographia も Cypher 25 をサポートしているため、手元では Relate で検証しつつ、クラウド上では **Neo4j Aura** と組み合わせて使うこともできます。
 
-この **Priora / Ontographia ＋ Relate ＋ DuckDB** の組み合わせは、特定のサーバー環境に依存しません。手元の **CLI**、**ブラウザ**、**クラウド上のデータパイプライン**のいずれでも同じ検証ロジックを動かせる、ポータビリティの高い構成です。
+また、Priora は明細や補助テーブルを **Parquet** および **DuckDB** 形式で保存・参照する設計を想定しています。Parquet と **DuckDB Labs** が開発する分析エンジン **DuckDB** は、AWS でも Amazon Athena の DuckDB エンジンや Aurora PostgreSQL など、データ分析エンジンの中核として採用されている技術です。なお、**Priora / Ontographia（筆者開発）、Relate（Neo4j）、DuckDB（DuckDB Labs）はいずれも開発元が別**であり、それぞれを独立した OSS として組み合わせて活用する構成です。
+
+この **Priora / Ontographia ＋ Relate ＋ DuckDB** の組み合わせは、特定のサーバー環境に依存しません。手元の **CLI（ローカル）**、**ブラウザ**、**クラウド上のデータパイプライン**のいずれでも同じデータ形式と検証ロジックを動かせる、ポータビリティの高い構成です。
 
 ![クラウドSaaSと決定論的検証コアの役割分担](/images/2026-12-19-manufacturing-ai-verification-core-architecture.png)
 
