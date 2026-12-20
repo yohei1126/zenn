@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 460" width="760" height="460" role="img" aria-labelledby="title desc">
+  <title id="title">Priora スナップショット設計：全展開ベースラインと最終構成の比較</title>
+  <desc id="desc">約1.6万件のLeRobot実データを全展開すると975.5MB・174万ノード・11.2GB超OOMになるのに対し、RelateとParquetの役割分担と明示的省略により18.9MB・24,969ノード・ビルド7.62秒・ピーク約272MiBに圧縮される比較図</desc>
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; }
+      .title { font: 700 18.5px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #0f172a; }
+      .subtitle { font: 400 12.5px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #475569; }
+      .card-base { fill: #fef2f2; stroke: #fca5a5; stroke-width: 1.4; }
+      .card-final { fill: #f0fdfa; stroke: #2dd4bf; stroke-width: 1.5; }
+      .hdr-base { fill: #b91c1c; }
+      .hdr-final { fill: #0f766e; }
+      .hdr-txt { font: 700 13.5px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #ffffff; }
+      .metric-lbl { font: 600 11.5px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #475569; }
+      .metric-val-base { font: 700 15px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #991b1b; }
+      .metric-val-final { font: 700 14.5px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #0f766e; }
+      .metric-sub { font: 400 11px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #475569; }
+      .bar-bg { fill: #e2e8f0; }
+      .bar-base { fill: #dc2626; }
+      .bar-final { fill: #0d9488; }
+      .split-box { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .split-relate { fill: #eff6ff; stroke: #60a5fa; stroke-width: 1.3; }
+      .split-parquet { fill: #fffbeb; stroke: #f59e0b; stroke-width: 1.3; }
+      .box-title { font: 700 13px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #0f172a; }
+      .box-body { font: 400 11.5px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #334155; }
+      .mono { font: 600 11px "Menlo", "Monaco", monospace; fill: #1e293b; }
+      .badge { font: 700 12px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #0f766e; }
+    </style>
+  </defs>
+
+  <rect x="4" y="4" width="752" height="452" rx="12" class="bg"/>
+  <text x="28" y="38" class="title">Priora スナップショット圧縮比較（large-20261218）</text>
+  <text x="28" y="59" class="subtitle">Dataset 15,866 件の実データ：全展開ベースライン vs Relate / Parquet 役割分担＋明示的省略</text>
+
+  <!-- Left Card: Baseline -->
+  <rect x="28" y="76" width="326" height="190" rx="10" class="card-base"/>
+  <rect x="28" y="76" width="326" height="36" rx="10" class="hdr-base"/>
+  <rect x="28" y="98" width="326" height="14" class="hdr-base"/>
+  <text x="44" y="99" class="hdr-txt">全展開ベースライン（グラフへ全投入）</text>
+
+  <text x="44" y="135" class="metric-lbl">総バンドルサイズ</text>
+  <text x="44" y="156" class="metric-val-base">975.5 MB（975,462,134 B）</text>
+  <rect x="44" y="164" width="290" height="10" rx="5" class="bar-bg"/>
+  <rect x="44" y="164" width="290" height="10" rx="5" class="bar-base"/>
+
+  <text x="44" y="198" class="metric-lbl">ノード数</text>
+  <text x="186" y="198" class="metric-lbl">ビルド結果 / ピーク RSS</text>
+  <text x="44" y="219" class="metric-val-base">1,738,785</text>
+  <text x="186" y="219" class="metric-val-base">OOM（11.2 GB 超）</text>
+  <text x="44" y="246" class="metric-sub">エッジ数・ビルド時間はメモリ不足で未完</text>
+
+  <!-- Center Arrow / Badge -->
+  <rect x="360" y="137" width="40" height="20" rx="4" fill="#ccfbf1" stroke="#5eead4" stroke-width="1"/>
+  <text x="380" y="151" text-anchor="middle" style="font: 700 11px 'Hiragino Sans', sans-serif; fill: #0f766e;">1/52</text>
+  <polygon points="370,164 390,173 370,182" fill="#0f766e"/>
+
+  <!-- Right Card: Final -->
+  <rect x="406" y="76" width="326" height="190" rx="10" class="card-final"/>
+  <rect x="406" y="76" width="326" height="36" rx="10" class="hdr-final"/>
+  <rect x="406" y="98" width="326" height="14" class="hdr-final"/>
+  <text x="422" y="99" class="hdr-txt">最終構成（役割分担＋明示的省略）</text>
+
+  <text x="422" y="135" class="metric-lbl">総バンドルサイズ（約 52 分の 1）</text>
+  <text x="422" y="156" class="metric-val-final">18.9 MB（18,898,770 B）</text>
+  <rect x="422" y="164" width="290" height="10" rx="5" class="bar-bg"/>
+  <rect x="422" y="164" width="7" height="10" rx="3" class="bar-final"/>
+
+  <text x="422" y="198" class="metric-lbl">ノード / エッジ数</text>
+  <text x="572" y="198" class="metric-lbl">ビルド時間 / ピーク RSS</text>
+  <text x="422" y="219" class="metric-val-final">24,969 / 24,955</text>
+  <text x="572" y="219" class="metric-val-final">7.62 秒 / 272 MiB</text>
+  <text x="422" y="246" class="metric-sub">コールド CLI: 5.41〜6.41 秒（explain 0.20 秒）</text>
+
+  <!-- Bottom Role Split -->
+  <rect x="28" y="284" width="704" height="150" rx="10" class="split-box"/>
+  <text x="44" y="308" class="box-title">最終構成における Relate と Parquet の役割分担（欠落・黙殺を防ぐ明示記録）</text>
+
+  <rect x="44" y="320" width="328" height="98" rx="8" class="split-relate"/>
+  <text x="60" y="343" class="box-title" style="fill:#1e40af;">Relate（組み込みグラフ：構造・出典）</text>
+  <text x="60" y="364" class="box-body">・ノード 24,969：Dataset 15,866 / Task 7,927</text>
+  <text x="60" y="381" class="box-body">　Model 1,072 / SimulationAsset 82 / Robot 22</text>
+  <text x="60" y="399" class="box-body">・エッジ 24,955：全件に <tspan class="mono">asserting_source</tspan> 付与</text>
+
+  <rect x="388" y="320" width="328" height="98" rx="8" class="split-parquet"/>
+  <text x="404" y="343" class="box-title" style="fill:#b45309;">Parquet（列指向テーブル：明細・省略・矛盾）</text>
+  <text x="404" y="364" class="box-body">・50 タスク超：<tspan class="mono">tasks_omitted</tspan>（185 件）を記録</text>
+  <text x="404" y="381" class="box-body">・2,000 B 超配列：<tspan class="mono">state</tspan> 16 件 / <tspan class="mono">action</tspan> 1 件</text>
+  <text x="404" y="399" class="box-body">・ソース間矛盾 208 件：<tspan class="mono">conflicts.parquet</tspan></text>
+</svg>

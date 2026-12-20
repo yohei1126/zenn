@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 406" width="760" height="406" role="img" aria-labelledby="title desc">
+  <title id="title">PLM と vCAE → HPC → SPDM → 品質保証（QA）の関係と分断ポイント</title>
+  <desc id="desc">技術側の処理・証跡の流れ（vCAE → HPC → SPDM → 品質保証）と再利用ループ、およびそれらと管理基盤のPLMが分断されている構造を示す図</desc>
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; }
+      .title { font: 700 18px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #0f172a; }
+      .subtitle { font: 400 11.8px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #475569; }
+      .plm-box { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.6; }
+      .plm-hdr { font: 700 13.5px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #1e3a8a; }
+      .plm-sub { font: 400 11px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #334155; }
+      .chip { fill: #ffffff; stroke: #93c5fd; stroke-width: 1.2; }
+      .chip-txt { font: 600 10.6px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #1e3a8a; }
+      .tech-bg { fill: #f0fdfa; stroke: #5eead4; stroke-width: 1.2; stroke-dasharray: 5 3; }
+      .tech-lbl { font: 700 11.4px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #0f766e; }
+      .step-box { fill: #ffffff; stroke: #0f766e; stroke-width: 1.5; }
+      .step-box-spdm { fill: #ccfbf1; stroke: #0f766e; stroke-width: 1.7; }
+      .step-title { font: 700 13px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #0f766e; }
+      .step-sub { font: 400 10.2px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #334155; }
+      .flow-arr { stroke: #0f766e; stroke-width: 2; fill: none; }
+      .loop-arr { stroke: #0d9488; stroke-width: 1.5; stroke-dasharray: 4 3; fill: none; }
+      .loop-lbl { font: 600 9.8px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #0f766e; }
+      .cut-line { stroke: #dc2626; stroke-width: 1.7; stroke-dasharray: 5 4; fill: none; }
+      .cut-badge { fill: #fef2f2; stroke: #fca5a5; stroke-width: 1.2; }
+      .cut-badge-txt { font: 700 10.4px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #b91c1c; }
+      .bottom-box { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.3; }
+      .bottom-title { font: 700 12.2px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #0f172a; }
+      .bottom-body { font: 400 11.1px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; fill: #334155; }
+    </style>
+    <marker id="arr-teal" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#0f766e"/>
+    </marker>
+    <marker id="arr-loop" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+      <polygon points="0 0, 7 2.5, 0 5" fill="#0d9488"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="752" height="398" rx="12" class="bg"/>
+  <text x="28" y="36" class="title">PLM と vCAE → HPC → SPDM → 品質保証の関係と分断ポイント</text>
+  <text x="28" y="57" class="subtitle">技術側の流れは繋がっていても、管理基盤（PLM）との間に ID・版・出典の壁がある構造</text>
+
+  <!-- Top: PLM Backbone -->
+  <rect x="24" y="76" width="712" height="74" rx="10" class="plm-box"/>
+  <text x="42" y="100" class="plm-hdr">PLM 基盤（管理・ビジネスプロセス領域：V 字モデル全体を横断）</text>
+  <text x="42" y="117" class="plm-sub">製品ライフサイクル全体の ID・版・承認履歴を統合管理するバックボーン</text>
+  <rect x="42" y="124" width="132" height="20" rx="5" class="chip"/>
+  <text x="108" y="138" text-anchor="middle" class="chip-txt">要件・仕様管理</text>
+  <rect x="184" y="124" width="142" height="20" rx="5" class="chip"/>
+  <text x="255" y="138" text-anchor="middle" class="chip-txt">部品表（BOM）</text>
+  <rect x="336" y="124" width="148" height="20" rx="5" class="chip"/>
+  <text x="410" y="138" text-anchor="middle" class="chip-txt">変更通知（ECN / ECO）</text>
+  <rect x="494" y="124" width="118" height="20" rx="5" class="chip"/>
+  <text x="553" y="138" text-anchor="middle" class="chip-txt">CAD・設計版</text>
+  <rect x="622" y="124" width="98" height="20" rx="5" class="chip"/>
+  <text x="671" y="138" text-anchor="middle" class="chip-txt">調達先情報</text>
+
+  <!-- Disconnect Band -->
+  <line x1="24" y1="176" x2="210" y2="176" class="cut-line"/>
+  <line x1="550" y1="176" x2="736" y2="176" class="cut-line"/>
+  <rect x="214" y="164" width="332" height="24" rx="12" class="cut-badge"/>
+  <text x="380" y="180" text-anchor="middle" class="cut-badge-txt">×  基盤間の分断（人手の転記・ID の突き合わせが発生）</text>
+
+  <!-- Bottom Tech Pipeline Container -->
+  <rect x="24" y="202" width="712" height="130" rx="10" class="tech-bg"/>
+  <text x="42" y="222" class="tech-lbl">量産前の技術・検証の流れ（設計時のフロントローディングと仮想検証・妥当性確認の双方で利用）</text>
+
+  <!-- Step 1: vCAE -->
+  <rect x="40" y="234" width="148" height="62" rx="8" class="step-box"/>
+  <text x="114" y="258" text-anchor="middle" class="step-title">vCAE</text>
+  <text x="114" y="275" text-anchor="middle" class="step-sub">解析モデル作成・</text>
+  <text x="114" y="289" text-anchor="middle" class="step-sub">境界条件の設定</text>
+
+  <path d="M 188 265 L 214 265" class="flow-arr" marker-end="url(#arr-teal)"/>
+
+  <!-- Step 2: HPC -->
+  <rect x="216" y="234" width="148" height="62" rx="8" class="step-box"/>
+  <text x="290" y="258" text-anchor="middle" class="step-title">HPC</text>
+  <text x="290" y="275" text-anchor="middle" class="step-sub">大規模計算・並列</text>
+  <text x="290" y="289" text-anchor="middle" class="step-sub">シミュレーション実行</text>
+
+  <path d="M 364 265 L 390 265" class="flow-arr" marker-end="url(#arr-teal)"/>
+
+  <!-- Step 3: SPDM -->
+  <rect x="392" y="234" width="154" height="62" rx="8" class="step-box-spdm"/>
+  <text x="469" y="258" text-anchor="middle" class="step-title">SPDM</text>
+  <text x="469" y="275" text-anchor="middle" class="step-sub">条件・結果・履歴・</text>
+  <text x="469" y="289" text-anchor="middle" class="step-sub">ワークフロー管理</text>
+
+  <path d="M 546 265 L 572 265" class="flow-arr" marker-end="url(#arr-teal)"/>
+
+  <!-- Step 4: QA -->
+  <rect x="574" y="234" width="146" height="62" rx="8" class="step-box"/>
+  <text x="647" y="258" text-anchor="middle" class="step-title">品質保証（QA）</text>
+  <text x="647" y="275" text-anchor="middle" class="step-sub">妥当性確認・合否</text>
+  <text x="647" y="289" text-anchor="middle" class="step-sub">判定・監査証跡</text>
+
+  <!-- Loop back from SPDM to vCAE / HPC -->
+  <path d="M 469 296 L 469 309 L 114 309 L 114 298" class="loop-arr" marker-end="url(#arr-loop)"/>
+  <path d="M 290 309 L 290 298" class="loop-arr" marker-end="url(#arr-loop)"/>
+  <text x="292" y="324" text-anchor="middle" class="loop-lbl">SPDM からモデル・計算条件・履歴を再利用／再実行</text>
+
+  <!-- Bottom takeaway -->
+  <rect x="24" y="344" width="712" height="46" rx="8" class="bottom-box"/>
+  <text x="42" y="363" class="bottom-title">ポイント：技術側のパイプライン（vCAE → HPC → SPDM → QA）だけでなく、PLM との双方向接続が必要</text>
+  <text x="42" y="380" class="bottom-body">設計変更（PLM）から関連する解析・根拠（SPDM / QA）を辿れ、評価結果から設計要件へ戻せる関係性づくりが課題です。</text>
+</svg>
