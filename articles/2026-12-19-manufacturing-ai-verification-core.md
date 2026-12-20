@@ -3,7 +3,7 @@ title: "製造業の「認知ボトルネック」を解消するAI検証基盤�
 emoji: "🧭"
 type: "idea"
 topics: ["manufacturing", "plm", "ontology", "knowledgegraph", "ai"]
-published: false
+published: true
 ---
 
 製造業で生成 AI を設計・開発や品質保証に活かそうとしても、多くの現場で同じ壁に突き当たります。必要なデータが部門ごとに分断されていてAIに渡せないこと、そしてAIに渡しても「もっともらしい誤答」や「静かな見落とし」を業務判断として信用できないことです。
