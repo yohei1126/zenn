@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 248" width="800" height="248" role="img" aria-labelledby="title desc">
+  <title id="title">engraphia オフライン検証パイプライン</title>
+  <desc id="desc">STEP AP242・ReqIF・CalculiXとmapping.jsonを入力し、LinkML+Relate、固定Intent+ontographiaのCypher 25、Rustでの合否判定と結合W3C PROV-O出力へ進む4段階の決定論的パイプライン</desc>
+  <defs>
+    <style>
+      text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .bg { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.5; }
+      .title { font-size: 15.5px; font-weight: 700; fill: #0f172a; }
+      .sub { font-size: 11px; fill: #475569; }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; }
+      .card-hl { fill: #f0fdfa; stroke: #0f766e; stroke-width: 1.8; }
+      .step { font-size: 10.5px; font-weight: 700; fill: #0f766e; }
+      .name { font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .desc { font-size: 10.5px; fill: #475569; }
+      .code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.8px; fill: #1e3a8a; }
+      .arr { stroke: #64748b; stroke-width: 1.8; fill: none; }
+      .foot-line { stroke: #cbd5e1; stroke-width: 1.2; stroke-dasharray: 4 3; }
+      .foot { font-size: 11px; fill: #475569; }
+    </style>
+    <marker id="arr-p" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="792" height="240" rx="12" class="bg"/>
+  <text x="24" y="32" class="title">engraphia 検証パイプライン（commit 5ca98a74）</text>
+  <text x="776" y="32" text-anchor="end" class="sub">ontographia commit f354418a</text>
+
+  <!-- Step 1 -->
+  <rect x="24" y="50" width="168" height="132" rx="8" class="card"/>
+  <text x="36" y="72" class="step">1. 入力と明示結合</text>
+  <text x="36" y="94" class="name">3 形式 + mapping</text>
+  <text x="36" y="116" class="desc">STEP AP242 / ReqIF</text>
+  <text x="36" y="132" class="desc">CalculiX (.inp/.dat/.frd)</text>
+  <text x="36" y="150" class="desc">SHA-256 付き</text>
+  <text x="36" y="166" class="code">samples/mapping.json</text>
+
+  <path d="M 194 116 L 212 116" class="arr" marker-end="url(#arr-p)"/>
+
+  <!-- Step 2 -->
+  <rect x="216" y="50" width="168" height="132" rx="8" class="card"/>
+  <text x="228" y="72" class="step">2. グラフ構築</text>
+  <text x="228" y="94" class="name">LinkML + Relate</text>
+  <text x="228" y="116" class="desc">engineering.linkml.yaml</text>
+  <text x="228" y="132" class="desc">でスキーマ拘束し、</text>
+  <text x="228" y="150" class="desc">全ノード・辺に元ファイルと</text>
+  <text x="228" y="166" class="desc">SHA-256 を保持</text>
+
+  <path d="M 386 116 L 404 116" class="arr" marker-end="url(#arr-p)"/>
+
+  <!-- Step 3 -->
+  <rect x="408" y="50" width="168" height="132" rx="8" class="card"/>
+  <text x="420" y="72" class="step">3. 決定論的クエリ</text>
+  <text x="420" y="94" class="name">Intent + ontographia</text>
+  <text x="420" y="116" class="desc">3 本の Intent JSON から</text>
+  <text x="420" y="132" class="code">$param_0</text>
+  <text x="476" y="132" class="desc">バインドの</text>
+  <text x="420" y="150" class="code">Cypher 25</text>
+  <text x="480" y="150" class="desc">を生成し</text>
+  <text x="420" y="166" class="desc">組込み Relate で実行</text>
+
+  <path d="M 578 116 L 596 116" class="arr" marker-end="url(#arr-p)"/>
+
+  <!-- Step 4 -->
+  <rect x="600" y="50" width="176" height="132" rx="8" class="card-hl"/>
+  <text x="612" y="72" class="step">4. 判定と来歴結合</text>
+  <text x="612" y="94" class="name">Verdict + PROV-O</text>
+  <text x="612" y="116" class="desc">Rust で pass / fail /</text>
+  <text x="612" y="132" class="desc">not_evaluated を判定し</text>
+  <text x="612" y="150" class="code">--prov-joined</text>
+  <text x="698" y="150" class="desc">で両グラフを</text>
+  <text x="612" y="166" class="desc">1 本の RDF Turtle に結合</text>
+
+  <!-- Footer -->
+  <line x1="24" y1="200" x2="776" y2="200" class="foot-line"/>
+  <text x="24" y="222" class="foot">実行・テスト時は外部通信なし／LLM 不使用（依存取得後。CalculiX 結果は事前生成）。欠落は not_evaluated で明示（71 テスト通過）。</text>
+</svg>
