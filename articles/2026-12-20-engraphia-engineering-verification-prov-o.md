@@ -6,140 +6,15 @@ topics: ["rust", "ontology", "graph", "cae", "provenance"]
 published: false
 ---
 
-ReqIF の要件定義、STEP AP242 の CAD 製品構造、CalculiX の CAE 解析結果は、それぞれ別ファイル・別 ID で存在します。この 3 種をそのまま LLM に渡して「この要件は満たしているか」と尋ねると、ID の推測結合や根拠のたどれない合否判定が混入します。
+設計要件の合否判定と監査証跡の役割分担については、ビジネス・製造業 DX 担当者向けの姉妹記事（idea 記事）で整理しました。本記事は、その考え方を完全オフラインの OSS として実装した `engraphia`（commit `5ca98a74`、Epic #1 / #2〜#7 完了時点）と、`ontographia`（commit `f354418a`、#231）のクエリ来歴を結合した設計と検証の記録です。
 
-そこで、明示マッピングと LinkML オントロジーで異種 3 ファイルを組込みグラフデータベース Relate に格納し、固定の Intent JSON から `ontographia`（commit `f354418a`）が決定論的に生成した Cypher 25 クエリを実行したうえで、合否判定（`pass` / `fail` / `not_evaluated`）と 2 系統の W3C PROV-O 来歴グラフの結合までを完全オフラインで通す `engraphia`（commit `5ca98a74`、Epic #1 / #2〜#7 完了時点）を Rust で実装しました。
+対象データは ReqIF の要件定義、STEP AP242 の CAD 製品構造、CalculiX の CAE 解析結果の 3 形式です。これらを明示マッピングと LinkML オントロジーで組込みグラフ DB（Relate）へ格納し、固定 Intent JSON から決定論的に生成した Cypher 25 クエリで合否を判定したうえで、2 系統の W3C PROV-O 来歴グラフを 1 本の RDF Turtle へ結合します。
 
 ## 異種 3 ファイルから結合 PROV-O までの全体構成
 
 `engraphia` は外部 API や常駐データベースに依存せず、1 コマンドの実行で回答 JSON と結合済みの RDF Turtle を出力します。処理の各段階は決定論的に設計されており、同じ入力ファイルとオプションを与えればバイト単位で同一の結果を返します。
 
-```html-embed
-<style>
-  .eng-flow {
-    --bg: #f8fafc;
-    --card: #ffffff;
-    --border: #cbd5e1;
-    --text: #0f172a;
-    --muted: #475569;
-    --accent: #0f766e;
-    --accent-bg: #f0fdfa;
-    --arrow: #64748b;
-    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 16px;
-    color: var(--text);
-    box-sizing: border-box;
-    width: 100%;
-  }
-  [data-theme="dark"] .eng-flow {
-    --bg: #0f172a;
-    --card: #1e293b;
-    --border: #334155;
-    --text: #f1f5f9;
-    --muted: #94a3b8;
-    --accent: #2dd4bf;
-    --accent-bg: #134e4a;
-    --arrow: #94a3b8;
-  }
-  .eng-flow-title {
-    font-size: 13px;
-    font-weight: 700;
-    margin: 0 0 12px;
-    color: var(--text);
-  }
-  .eng-grid {
-    display: flex;
-    align-items: stretch;
-    gap: 8px;
-  }
-  .eng-step {
-    flex: 1;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 10px;
-    font-size: 12px;
-    line-height: 1.45;
-  }
-  .eng-step.highlight {
-    border-color: var(--accent);
-    background: var(--accent-bg);
-  }
-  .eng-step-num {
-    font-size: 11px;
-    font-weight: 700;
-    color: var(--accent);
-    margin-bottom: 4px;
-  }
-  .eng-step-name {
-    font-weight: 700;
-    margin-bottom: 4px;
-  }
-  .eng-step-desc {
-    color: var(--muted);
-    font-size: 12px;
-  }
-  .eng-arrow {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--arrow);
-    font-size: 16px;
-    font-weight: 700;
-    flex-shrink: 0;
-  }
-  .eng-foot {
-    margin-top: 10px;
-    font-size: 12px;
-    color: var(--muted);
-    border-top: 1px dashed var(--border);
-    padding-top: 8px;
-  }
-  @media (max-width: 640px) {
-    .eng-grid {
-      flex-direction: column;
-      gap: 6px;
-    }
-    .eng-arrow {
-      transform: rotate(90deg);
-      font-size: 14px;
-      height: 16px;
-    }
-  }
-</style>
-<div class="eng-flow" role="img" aria-label="engraphia のオフライン検証パイプライン">
-  <div class="eng-flow-title">engraphia オフライン検証パイプライン（commit 5ca98a74）</div>
-  <div class="eng-grid">
-    <div class="eng-step">
-      <div class="eng-step-num">1. 入力と明示結合</div>
-      <div class="eng-step-name">3 形式 + mapping</div>
-      <div class="eng-step-desc">STEP AP242 / ReqIF / CalculiX と SHA-256 付き <code>mapping.json</code></div>
-    </div>
-    <div class="eng-arrow" aria-hidden="true">→</div>
-    <div class="eng-step">
-      <div class="eng-step-num">2. グラフ化</div>
-      <div class="eng-step-name">LinkML + Relate</div>
-      <div class="eng-step-desc">スキーマ拘束し、全ノード・辺に元ファイルと SHA-256 を保持</div>
-    </div>
-    <div class="eng-arrow" aria-hidden="true">→</div>
-    <div class="eng-step">
-      <div class="eng-step-num">3. 決定論的クエリ</div>
-      <div class="eng-step-name">Intent + ontographia</div>
-      <div class="eng-step-desc">3 本の Intent JSON から <code>$param_0</code> バインドの Cypher 25 を生成</div>
-    </div>
-    <div class="eng-arrow" aria-hidden="true">→</div>
-    <div class="eng-step highlight">
-      <div class="eng-step-num">4. 判定と来歴結合</div>
-      <div class="eng-step-name">Verdict + PROV-O</div>
-      <div class="eng-step-desc">Rust で合否判定し <code>--prov-joined</code> で両グラフを 1 本に結合</div>
-    </div>
-  </div>
-  <div class="eng-foot">外部通信なし・LLM 呼び出しなし。欠落リンクは推測せず <code>UnlinkedReport</code> と <code>not_evaluated</code> で明示します。</div>
-</div>
-```
+![engraphia オフライン検証パイプライン](/images/2026-12-20-engraphia/tech-pipeline.png)
 
 依存しているリポジトリと参照コミットは次の 2 本です。
 
@@ -341,34 +216,7 @@ ORDER BY analysis.id ASC
 - **`engraphia` 側の来歴**: 元ファイル（`engraphia:filePath` / `engraphia:sha256`）→ 各ノード（要件・部品・解析）→ `#evaluation` アクティビティ → `#verdict` エンティティ（`engraphia:verdict`）
 - **`ontographia` 側の来歴**: 3 本のクエリ実行それぞれについて、`#intent`（`otg:contentJson` / `otg:contentHash`）→ `#validation`（`otg:validationStatus`）→ `#query`（`otg:cypher` / `otg:parametersJson`）→ `#execution` → `#answer`（`otg:contentHash` / `otg:rowCount`）
 
-```mermaid
-flowchart LR
-  subgraph ENGRAPHIA["engraphia 側来歴 (#6)"]
-    File["元ファイル\n(STEP / ReqIF / plate.inp)"]
-    Node["共通ノード IRI\npriora_node_iri(...)"]
-    Eval["#evaluation\n(prov:Activity)"]
-    Verdict["#verdict\n(engraphia:verdict)"]
-    Node -->|"prov:wasDerivedFrom"| File
-    Eval -->|"prov:used"| Node
-    Verdict -->|"prov:wasGeneratedBy"| Eval
-  end
-
-  subgraph OTG["ontographia 側来歴 (#231)"]
-    Intent["#intent\n(otg:contentJson)"]
-    Val["#validation\n(otg:validationStatus)"]
-    Query["#query\n(otg:cypher)"]
-    Exec["#execution\n(prov:Activity)"]
-    Ans["#answer\n(otg:contentHash)"]
-    Val -.->|"validation-activity 経由"| Intent
-    Query -->|"prov:wasDerivedFrom"| Val
-    Exec -->|"prov:used"| Query
-    Ans -->|"prov:wasGeneratedBy"| Exec
-  end
-
-  Eval -->|"prov:used"| Ans
-  Verdict -->|"prov:wasDerivedFrom"| Ans
-  Exec -->|"prov:used"| Node
-```
+![W3C PROV-O グラフの 1:1 結合（--prov-joined 出力構造）](/images/2026-12-20-engraphia/tech-prov-o-join.png)
 
 結合の仕組みはシンプルです。`src/prov.rs` が `ontographia-core::prov` の `priora_snapshot_iri` と `priora_node_iri` をそのまま呼び出して共通の IRI を作り、`src/query_prov.rs` の `emit_joined_provenance` が `src/turtle_merge.rs` を使って 2 つのグラフを `BTreeMap` / `BTreeSet` ベースの単一グラフへマージします。そのうえで、各クエリの `#answer` IRI に対して `#evaluation` から `prov:used`、`#verdict` から `prov:wasDerivedFrom` を張ります。
 

@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 410" width="800" height="410" role="img" aria-labelledby="title desc">
+  <title id="title">設計レビューにおける AI との役割分担の全体像</title>
+  <desc id="desc">別々のファイルで管理された要件書・3D CAD・強度解析結果を、明示的な紐づけ・固定条件の検索・決まった計算による判定・一本の監査証跡の4段階に分けて処理する流れを示す図</desc>
+  <defs>
+    <style>
+      text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif; }
+      .bg { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; }
+      .title { font-size: 18px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-size: 12px; font-weight: 400; fill: #475569; }
+      .band-src { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .band-title { font-size: 11.5px; font-weight: 700; fill: #334155; }
+      .card-file { fill: #eff6ff; stroke: #1e3a8a; stroke-width: 1.4; }
+      .card-file-title { font-size: 12.5px; font-weight: 700; fill: #1e3a8a; }
+      .card-file-sub { font-size: 10.5px; fill: #475569; }
+      .step-box { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.4; }
+      .step-box-hl { fill: #f0fdfa; stroke: #0f766e; stroke-width: 1.8; }
+      .step-num { font-size: 10.5px; font-weight: 700; fill: #0f766e; }
+      .step-num-navy { font-size: 10.5px; font-weight: 700; fill: #1e3a8a; }
+      .step-title { font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .step-desc { font-size: 10.8px; fill: #475569; }
+      .arrow { stroke: #64748b; stroke-width: 1.8; fill: none; }
+      .arrow-teal { stroke: #0f766e; stroke-width: 1.8; fill: none; }
+      .avoid-box { fill: #fffbeb; stroke: #f59e0b; stroke-width: 1.3; }
+      .avoid-title { font-size: 11.5px; font-weight: 700; fill: #92400e; }
+      .avoid-item-title { font-size: 11px; font-weight: 700; fill: #78350f; }
+      .avoid-item-desc { font-size: 10.2px; fill: #451a03; }
+    </style>
+    <marker id="arr-slate" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#64748b"/>
+    </marker>
+    <marker id="arr-teal" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#0f766e"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="792" height="402" rx="12" class="bg"/>
+  <text x="28" y="36" class="title">設計レビューでAIと処理の役割を分ける全体像</text>
+  <text x="28" y="56" class="subtitle">推測に頼らず、紐づけ・検索・判定・記録の各工程を決定的に分けることで根拠を辿れる構成</text>
+
+  <!-- Input files band -->
+  <rect x="24" y="74" width="752" height="90" rx="9" class="band-src"/>
+  <text x="40" y="94" class="band-title">現場にある別々のファイル（ID も管理場所もバラバラ）</text>
+
+  <rect x="40" y="106" width="218" height="46" rx="7" class="card-file"/>
+  <text x="149" y="126" text-anchor="middle" class="card-file-title">要件書</text>
+  <text x="149" y="142" text-anchor="middle" class="card-file-sub">性能上限・対象条件（例：0.20 mm 以下）</text>
+
+  <rect x="291" y="106" width="218" height="46" rx="7" class="card-file"/>
+  <text x="400" y="126" text-anchor="middle" class="card-file-title">3D CAD データ</text>
+  <text x="400" y="142" text-anchor="middle" class="card-file-sub">部品の構成・形状・製品番号</text>
+
+  <rect x="542" y="106" width="218" height="46" rx="7" class="card-file"/>
+  <text x="651" y="126" text-anchor="middle" class="card-file-title">強度解析結果</text>
+  <text x="651" y="142" text-anchor="middle" class="card-file-sub">計算条件・最大たわみ量（例：0.14 mm）</text>
+
+  <!-- Down arrows to steps -->
+  <path d="M 149 164 L 149 182" class="arrow" marker-end="url(#arr-slate)"/>
+  <path d="M 400 164 L 400 182" class="arrow" marker-end="url(#arr-slate)"/>
+  <path d="M 651 164 L 651 182" class="arrow" marker-end="url(#arr-slate)"/>
+
+  <!-- 4 Process steps -->
+  <rect x="24" y="186" width="170" height="106" rx="8" class="step-box"/>
+  <text x="38" y="208" class="step-num-navy">STEP 1</text>
+  <text x="38" y="228" class="step-title">紐づけを明示する</text>
+  <text x="38" y="249" class="step-desc">名前が似ていても推測せず</text>
+  <text x="38" y="265" class="step-desc">「どの要件・部品・解析か」を</text>
+  <text x="38" y="281" class="step-desc">対応表で明示的に結ぶ</text>
+
+  <path d="M 196 239 L 214 239" class="arrow" marker-end="url(#arr-slate)"/>
+
+  <rect x="218" y="186" width="170" height="106" rx="8" class="step-box"/>
+  <text x="232" y="208" class="step-num-navy">STEP 2</text>
+  <text x="232" y="228" class="step-title">条件を固定して調べる</text>
+  <text x="232" y="249" class="step-desc">毎回同じ手順と条件で</text>
+  <text x="232" y="265" class="step-desc">関係する部品や解析結果を</text>
+  <text x="232" y="281" class="step-desc">取り出す</text>
+
+  <path d="M 390 239 L 408 239" class="arrow" marker-end="url(#arr-slate)"/>
+
+  <rect x="412" y="186" width="170" height="106" rx="8" class="step-box"/>
+  <text x="426" y="208" class="step-num">STEP 3</text>
+  <text x="426" y="228" class="step-title">決まった計算で判定</text>
+  <text x="426" y="249" class="step-desc">AIの言い換えに任せず</text>
+  <text x="426" y="265" class="step-desc">数値比較で合格・不合格を出し</text>
+  <text x="426" y="281" class="step-desc">欠落は「未評価」と返す</text>
+
+  <path d="M 584 239 L 602 239" class="arrow-teal" marker-end="url(#arr-teal)"/>
+
+  <rect x="606" y="186" width="170" height="106" rx="8" class="step-box-hl"/>
+  <text x="620" y="208" class="step-num">STEP 4</text>
+  <text x="620" y="228" class="step-title">監査証跡を一本で残す</text>
+  <text x="620" y="249" class="step-desc">合否の判定結果から</text>
+  <text x="620" y="265" class="step-desc">調べた条件と元のファイルまで</text>
+  <text x="620" y="281" class="step-desc">一つの記録として繋ぐ</text>
+
+  <!-- Bottom box: 3 failures prevented -->
+  <rect x="24" y="310" width="752" height="78" rx="9" class="avoid-box"/>
+  <text x="40" y="331" class="avoid-title">生成 AI に丸投げすると起きる 3 つの失敗を、仕組み側で防ぐ</text>
+
+  <text x="40" y="352" class="avoid-item-title">① 推測による誤結合</text>
+  <text x="40" y="369" class="avoid-item-desc">→ 対応表にある関係だけを結ぶ（STEP 1）</text>
+
+  <text x="292" y="352" class="avoid-item-title">② 根拠の辿れない合否</text>
+  <text x="292" y="369" class="avoid-item-desc">→ 条件・計算・元ファイルを接続（STEP 2〜4）</text>
+
+  <text x="548" y="352" class="avoid-item-title">③ 欠落データの当て推量</text>
+  <text x="548" y="369" class="avoid-item-desc">→ 無理に答えず「未評価」を返す（STEP 3）</text>
+</svg>

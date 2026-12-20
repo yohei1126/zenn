@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 436" width="820" height="436" role="img" aria-labelledby="title desc">
+  <title id="title">engraphia と ontographia の 2 つの W3C PROV-O グラフ結合</title>
+  <desc id="desc">engraphia側の来歴（元ファイル、共通ノードIRI、#evaluation、#verdict）とontographia側のクエリ来歴（#intent、#validation、#query、#execution、#answer）をprov:usedとprov:wasDerivedFromで1:1に結合する図</desc>
+  <defs>
+    <style>
+      text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif; }
+      .bg { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; }
+      .title { font-size: 16.5px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-size: 11px; fill: #475569; }
+      .group-eng { fill: #f8fafc; stroke: #1e3a8a; stroke-width: 1.4; stroke-dasharray: 5 3; }
+      .group-otg { fill: #f8fafc; stroke: #0f766e; stroke-width: 1.4; stroke-dasharray: 5 3; }
+      .group-lbl-eng { font-size: 12px; font-weight: 700; fill: #1e3a8a; }
+      .group-lbl-otg { font-size: 12px; font-weight: 700; fill: #0f766e; }
+      .node-eng { fill: #eff6ff; stroke: #1e3a8a; stroke-width: 1.4; }
+      .node-shared { fill: #fef3c7; stroke: #b45309; stroke-width: 1.7; }
+      .node-otg { fill: #f0fdfa; stroke: #0f766e; stroke-width: 1.4; }
+      .node-verdict { fill: #dcfce7; stroke: #15803d; stroke-width: 1.7; }
+      .node-t { font-size: 11.8px; font-weight: 700; fill: #0f172a; }
+      .node-s { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.6px; fill: #475569; }
+      .edge-eng { stroke: #1e3a8a; stroke-width: 1.5; fill: none; }
+      .edge-otg { stroke: #0f766e; stroke-width: 1.5; fill: none; }
+      .edge-otg-dash { stroke: #0f766e; stroke-width: 1.4; stroke-dasharray: 4 3; fill: none; }
+      .edge-join { stroke: #b45309; stroke-width: 1.9; fill: none; }
+      .pred-bg { fill: #ffffff; opacity: 0.96; }
+      .pred { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.2px; font-weight: 700; fill: #334155; }
+      .pred-join { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.4px; font-weight: 700; fill: #92400e; }
+      .legend-box { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1.1; }
+      .legend-txt { font-size: 10.5px; fill: #334155; }
+    </style>
+    <marker id="arr-navy" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto">
+      <polygon points="0 0, 7 3, 0 6" fill="#1e3a8a"/>
+    </marker>
+    <marker id="arr-teal" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto">
+      <polygon points="0 0, 7 3, 0 6" fill="#0f766e"/>
+    </marker>
+    <marker id="arr-amber" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#b45309"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="812" height="428" rx="12" class="bg"/>
+  <text x="24" y="32" class="title">W3C PROV-O グラフの 1:1 結合（--prov-joined 出力構造）</text>
+  <text x="24" y="51" class="subtitle">矢印の向きは RDF トリプルの主語 → 目的語（subject --predicate--&gt; object）と一致させています</text>
+
+  <!-- Left Group: engraphia -->
+  <rect x="24" y="68" width="320" height="314" rx="10" class="group-eng"/>
+  <text x="40" y="90" class="group-lbl-eng">engraphia 側来歴（#6）</text>
+
+  <!-- File -->
+  <rect x="52" y="108" width="264" height="48" rx="7" class="node-eng"/>
+  <text x="184" y="128" text-anchor="middle" class="node-t">元ファイル</text>
+  <text x="184" y="145" text-anchor="middle" class="node-s">STEP / ReqIF / plate.inp</text>
+
+  <!-- Shared Node IRI -->
+  <rect x="52" y="188" width="264" height="48" rx="7" class="node-shared"/>
+  <text x="184" y="208" text-anchor="middle" class="node-t">共通ノード IRI（結合点）</text>
+  <text x="184" y="225" text-anchor="middle" class="node-s">priora_node_iri(...)</text>
+
+  <!-- #evaluation -->
+  <rect x="52" y="264" width="264" height="42" rx="7" class="node-eng"/>
+  <text x="184" y="282" text-anchor="middle" class="node-t">#evaluation</text>
+  <text x="184" y="298" text-anchor="middle" class="node-s">prov:Activity</text>
+
+  <!-- #verdict -->
+  <rect x="52" y="330" width="264" height="38" rx="7" class="node-verdict"/>
+  <text x="184" y="346" text-anchor="middle" class="node-t">#verdict</text>
+  <text x="184" y="361" text-anchor="middle" class="node-s">engraphia:verdict</text>
+
+  <!-- Left edges -->
+  <path d="M 184 188 L 184 158" class="edge-eng" marker-end="url(#arr-navy)"/>
+  <rect x="116" y="164" width="136" height="16" rx="3" class="pred-bg"/>
+  <text x="184" y="176" text-anchor="middle" class="pred">prov:wasDerivedFrom</text>
+
+  <path d="M 184 264 L 184 238" class="edge-eng" marker-end="url(#arr-navy)"/>
+  <rect x="148" y="243" width="72" height="15" rx="3" class="pred-bg"/>
+  <text x="184" y="254" text-anchor="middle" class="pred">prov:used</text>
+
+  <path d="M 184 330 L 184 308" class="edge-eng" marker-end="url(#arr-navy)"/>
+  <rect x="122" y="311" width="124" height="14" rx="3" class="pred-bg"/>
+  <text x="184" y="321" text-anchor="middle" class="pred">prov:wasGeneratedBy</text>
+
+  <!-- Right Group: ontographia -->
+  <rect x="476" y="68" width="320" height="314" rx="10" class="group-otg"/>
+  <text x="492" y="90" class="group-lbl-otg">ontographia 側来歴（#231）</text>
+
+  <!-- #intent -->
+  <rect x="504" y="102" width="264" height="38" rx="7" class="node-otg"/>
+  <text x="636" y="118" text-anchor="middle" class="node-t">#intent</text>
+  <text x="636" y="132" text-anchor="middle" class="node-s">otg:contentJson</text>
+
+  <!-- #validation -->
+  <rect x="504" y="156" width="264" height="38" rx="7" class="node-otg"/>
+  <text x="636" y="172" text-anchor="middle" class="node-t">#validation</text>
+  <text x="636" y="186" text-anchor="middle" class="node-s">otg:validationStatus</text>
+
+  <!-- #query -->
+  <rect x="504" y="210" width="264" height="38" rx="7" class="node-otg"/>
+  <text x="636" y="226" text-anchor="middle" class="node-t">#query</text>
+  <text x="636" y="240" text-anchor="middle" class="node-s">otg:cypher</text>
+
+  <!-- #execution -->
+  <rect x="504" y="264" width="264" height="38" rx="7" class="node-otg"/>
+  <text x="636" y="280" text-anchor="middle" class="node-t">#execution</text>
+  <text x="636" y="294" text-anchor="middle" class="node-s">prov:Activity</text>
+
+  <!-- #answer -->
+  <rect x="504" y="328" width="264" height="40" rx="7" class="node-otg"/>
+  <text x="636" y="345" text-anchor="middle" class="node-t">#answer</text>
+  <text x="636" y="360" text-anchor="middle" class="node-s">otg:contentHash / rowCount</text>
+
+  <!-- Right edges (subject -> object going upward) -->
+  <path d="M 636 156 L 636 142" class="edge-otg-dash" marker-end="url(#arr-teal)"/>
+  <text x="646" y="152" class="pred">validation-activity 経由</text>
+
+  <path d="M 636 210 L 636 196" class="edge-otg" marker-end="url(#arr-teal)"/>
+  <text x="646" y="206" class="pred">prov:wasDerivedFrom</text>
+
+  <path d="M 636 264 L 636 250" class="edge-otg" marker-end="url(#arr-teal)"/>
+  <text x="646" y="260" class="pred">prov:used</text>
+
+  <path d="M 636 328 L 636 304" class="edge-otg" marker-end="url(#arr-teal)"/>
+  <rect x="574" y="308" width="124" height="14" rx="3" class="pred-bg"/>
+  <text x="636" y="318" text-anchor="middle" class="pred">prov:wasGeneratedBy</text>
+
+  <!-- Cross-graph JOIN edges -->
+  <!-- #execution -> Shared Node IRI (prov:used) -->
+  <path d="M 504 280 C 440 280, 410 212, 318 212" class="edge-join" marker-end="url(#arr-amber)"/>
+  <rect x="372" y="228" width="76" height="16" rx="3" class="pred-bg"/>
+  <text x="410" y="240" text-anchor="middle" class="pred-join">prov:used</text>
+
+  <!-- #evaluation -> #answer (prov:used) -->
+  <path d="M 316 290 C 390 290, 430 338, 502 338" class="edge-join" marker-end="url(#arr-amber)"/>
+  <rect x="372" y="303" width="76" height="16" rx="3" class="pred-bg"/>
+  <text x="410" y="315" text-anchor="middle" class="pred-join">prov:used</text>
+
+  <!-- #verdict -> #answer (prov:wasDerivedFrom) -->
+  <path d="M 316 354 L 502 354" class="edge-join" marker-end="url(#arr-amber)"/>
+  <rect x="348" y="359" width="124" height="16" rx="3" class="pred-bg"/>
+  <text x="410" y="371" text-anchor="middle" class="pred-join">prov:wasDerivedFrom</text>
+
+  <!-- Legend -->
+  <rect x="24" y="392" width="772" height="30" rx="6" class="legend-box"/>
+  <line x1="42" y1="407" x2="68" y2="407" class="edge-join"/>
+  <text x="76" y="411" class="legend-txt">2 グラフの結合エッジ（BTreeMap / BTreeSet で単一 Turtle に決定論的マージ）</text>
+  <rect x="520" y="400" width="16" height="14" rx="3" class="node-shared"/>
+  <text x="542" y="411" class="legend-txt">両側で共有するノード IRI</text>
+</svg>
