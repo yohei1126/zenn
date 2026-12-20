@@ -3,7 +3,7 @@ title: "製造業の「認知ボトルネック」を解消するAI検証基盤�
 emoji: "⚙️"
 type: "tech"
 topics: ["knowledgegraph", "ontology", "cypher", "llm", "evaluation"]
-published: false
+published: true
 ---
 
 第 1 部（経営・事業編）では、製造業の設計・開発・品質データを生成 AI と繋ぐ際に起きる 3 つの実務リスク（データ肥大化で手元で動かない／複雑な検索や集計で答えが静かに間違う／存在しない名称を尋ねても「該当 0 件」と返してしまう）を整理しました。また、その対策として公開ロボティクスデータを用い、筆者が Apache 2.0 ライセンスで公開している 2 つの OSS――[edgesentry/priora](https://github.com/edgesentry/priora) と [edgesentry/ontographia](https://github.com/edgesentry/ontographia)――を組み合わせる方向性を示しました。
