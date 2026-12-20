@@ -1,5 +1,5 @@
 ---
-title: "ReqIF・STEP AP242・CalculiX をオフライン実行で検証し、W3C PROV-O で根拠をつなぐ engraphia の設計"
+title: "ReqIF・STEP AP242・CalculiX をオフラインで検証し、W3C PROV-O で根拠をつなぐ engraphia の設計"
 emoji: "🔗"
 type: "tech"
 topics: ["rust", "ontology", "graph", "cae", "provenance"]
